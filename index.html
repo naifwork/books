@@ -671,11 +671,17 @@
       }
       /* Hide bottom curtain bar on mobile until opened via bottom nav */
       .bottom-curtain:not(.open) {
-        transform: translateY(120%);
+        transform: translateY(115%);
+        opacity: 0;
+        visibility: hidden;
         pointer-events: none;
       }
       .bottom-curtain.open {
         z-index: 990;
+        opacity: 1;
+        visibility: visible;
+        max-height: 78vh;
+        max-height: 78dvh;
       }
       .built-by-footer { margin: 14px auto 10px; padding: 10px; font-size: 0.78rem; }
     }
@@ -2129,31 +2135,36 @@
       right: 0;
       bottom: 0;
       z-index: 900;
-      background: rgba(7, 28, 21, 0.94);
+      display: flex;
+      flex-direction: column;
+      max-height: 82vh;
+      max-height: 82dvh;
+      background: rgba(7, 28, 21, 0.96);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-top: 1.5px solid var(--border-bright);
       border-radius: 22px 22px 0 0;
       box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0.22s ease;
       max-width: 1320px;
       margin: 0 auto;
     }
 
     .bottom-curtain-handle-bar {
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 8px 16px 11px;
+      padding: 8px 14px 10px;
       cursor: pointer;
       user-select: none;
       touch-action: none;
     }
     .drag-pill-bar {
-      width: 44px;
-      height: 5px;
+      width: 42px;
+      height: 4px;
       border-radius: 99px;
-      background: rgba(110, 231, 183, 0.5);
+      background: rgba(110, 231, 183, 0.55);
       margin-bottom: 7px;
     }
     .curtain-trigger-row {
@@ -2161,39 +2172,83 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
     .curtain-trigger-title {
       font-family: var(--font-ar-badge);
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: #ecfdf5;
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .curtain-trigger-title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .curtain-count-badge {
       background: linear-gradient(135deg, #10b981, #0ea5e9);
       color: #03150e;
       font-family: var(--font-en);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .curtain-close-btn {
+      display: none;
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 4px 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+    .bottom-curtain.open .curtain-close-btn {
+      display: inline-flex;
+    }
+    .bottom-curtain.open #bottomCurtainStateText {
+      display: none;
     }
 
     .bottom-curtain-content {
       display: none;
-      max-height: 74vh;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 6px 16px 24px;
+      overscroll-behavior: contain;
+      padding: 8px 14px calc(22px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid rgba(16, 185, 129, 0.22);
       -webkit-overflow-scrolling: touch;
     }
     .bottom-curtain.open .bottom-curtain-content {
       display: block;
       animation: fadeSlide 0.22s ease;
+    }
+
+    @media (max-width: 899px) {
+      .bottom-curtain {
+        max-height: 78vh;
+        max-height: 78dvh;
+      }
+      .bottom-curtain:not(.open) {
+        transform: translateY(115%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .bottom-curtain.open {
+        z-index: 990;
+        opacity: 1;
+        visibility: visible;
+      }
+      .curtain-trigger-title { font-size: 0.88rem; }
+      #bottomCurtainStateText { display: none; }
     }
 
     .curtain-inner-grid {
@@ -2345,24 +2400,44 @@
 
     .toast {
       position: fixed;
-      bottom: 72px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(120px);
-      background: #06281e;
+      transform: translateX(-50%) translateY(-16px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: rgba(6, 40, 30, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--emerald-light);
       color: #fff;
-      padding: 10px 20px;
-      border-radius: 99px;
+      padding: 9px 16px;
+      border-radius: 14px;
       font-family: var(--font-ar-badge);
       font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-      transition: transform 0.28s ease;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
       z-index: 2000;
-      max-width: 92vw;
+      width: max-content;
+      max-width: min(92vw, 420px);
       text-align: center;
+      cursor: pointer;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    @media (max-width: 899px) {
+      .toast {
+        top: 60px;
+        font-size: 0.82rem;
+        padding: 8px 14px;
+      }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -2625,10 +2700,11 @@
     <div class="curtain-trigger-row">
       <div class="curtain-trigger-title">
         <span id="bottomCurtainArrow">🔼</span>
-        <span>ستارة الشروحات الإضافية والاستفسار الذكي</span>
+        <span class="curtain-trigger-title-text">الشروحات الإضافية والاستفسار الذكي</span>
         <span id="extraNotesCountBadge" class="curtain-count-badge">0</span>
       </div>
       <span id="bottomCurtainStateText" style="font-family:var(--font-ar-badge); font-size:0.82rem; color:var(--text-muted); white-space:nowrap;">اسحب أو اضغط للفتح</span>
+      <button id="closeBottomCurtainBtn" type="button" class="btn btn-sm btn-danger curtain-close-btn" aria-label="إغلاق الستارة">✕ إغلاق</button>
     </div>
   </div>
 
@@ -3240,6 +3316,7 @@
     bottomCurtainHandle: document.getElementById("bottomCurtainHandle"),
     bottomCurtainArrow: document.getElementById("bottomCurtainArrow"),
     bottomCurtainStateText: document.getElementById("bottomCurtainStateText"),
+    closeBottomCurtainBtn: document.getElementById("closeBottomCurtainBtn"),
     extraNotesCountBadge: document.getElementById("extraNotesCountBadge"),
     extraNotesContainer: document.getElementById("extraNotesContainer"),
     studentQuestionInput: document.getElementById("studentQuestionInput"),
@@ -3295,14 +3372,20 @@
     return safe;
   }
 
+  function hideToast() {
+    clearTimeout(window._elapToastTimer);
+    els.toast.classList.remove("show");
+  }
+
   function showToast(msg) {
     els.toast.textContent = msg;
     els.toast.classList.add("show");
     clearTimeout(window._elapToastTimer);
     window._elapToastTimer = setTimeout(() => {
       els.toast.classList.remove("show");
-    }, 3400);
+    }, 2600);
   }
+  els.toast.addEventListener("click", hideToast);
 
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5589,6 +5672,7 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   let curtainSwiped = false;
 
   els.bottomCurtainHandle.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("#closeBottomCurtainBtn")) return;
     curtainDragging = true;
     curtainSwiped = false;
     curtainDragStartY = e.clientY;
@@ -5618,7 +5702,15 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   els.bottomCurtainHandle.addEventListener("pointerup", endCurtainDrag);
   els.bottomCurtainHandle.addEventListener("pointercancel", endCurtainDrag);
 
-  els.bottomCurtainHandle.addEventListener("click", () => {
+  if (els.closeBottomCurtainBtn) {
+    els.closeBottomCurtainBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setBottomCurtainOpen(false);
+    });
+  }
+
+  els.bottomCurtainHandle.addEventListener("click", (e) => {
+    if (e.target.closest("#closeBottomCurtainBtn")) return;
     if (curtainSwiped) {
       curtainSwiped = false;
       return;
