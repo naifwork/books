@@ -272,25 +272,78 @@
       box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
     }
 
+    .mobile-top-actions { display: none; }
+
     @media (max-width: 899px) {
-      .container { padding: 10px 10px; }
-      .app-header { padding: 11px 12px; border-radius: 16px; gap: 9px; margin-bottom: 10px; }
-      .brand-icon { width: 40px; height: 40px; border-radius: 11px; }
-      .brand-title h1 { font-size: 1.15rem; }
-      .brand-title p { font-size: 0.78rem; }
-      .header-controls { width: 100%; gap: 7px; }
-      .voice-control-box { width: 100%; justify-content: space-between; padding: 4px 8px; gap: 6px; }
-      .voice-select { flex: 1; max-width: none; min-width: 110px; font-size: 0.78rem; }
-      .header-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
-      .header-quick-actions .btn { min-height: 42px; font-size: 0.86rem; padding: 7px 10px; }
-    }
-    @media (max-width: 520px) {
-      .container { padding: 8px 7px; }
-      .curtain-header { padding: 11px 13px; }
-      .curtain-body { padding: 12px 11px; }
-      .studio-box { padding: 12px; }
+      body { padding-bottom: 84px; }
+      .container { padding: 6px 6px; }
+      .app-header {
+        padding: 8px 10px;
+        border-radius: 14px;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-wrap: nowrap;
+      }
+      .brand-area { gap: 8px; min-width: 0; flex: 1; }
+      .brand-icon { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-icon svg { width: 20px; height: 20px; }
+      .brand-title { min-width: 0; }
+      .brand-title h1 {
+        font-size: 1.02rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand-title p { display: none; }
+      .header-controls { display: none; }
+      .mobile-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .mobile-icon-btn {
+        font-family: var(--font-ar-badge);
+        min-width: 40px;
+        height: 40px;
+        padding: 0 9px;
+        border-radius: 11px;
+        border: 1px solid var(--border-emerald);
+        background: rgba(16, 185, 129, 0.14);
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-decoration: none;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-icon-btn:active { transform: scale(0.95); }
+      .mobile-icon-btn.btn-primary-mini {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-color: #34d399;
+        color: #03150e;
+      }
+      .mobile-count-pill {
+        font-family: var(--font-en);
+        font-size: 0.72rem;
+        background: rgba(251, 191, 36, 0.92);
+        color: #1c1002;
+        padding: 0 5px;
+        border-radius: 99px;
+        line-height: 1.35;
+      }
+      .curtain-wrapper { border-radius: 15px; margin-bottom: 10px; }
+      .curtain-header { padding: 10px 12px; min-height: 44px; }
+      .curtain-hint { display: none; }
+      .curtain-body { padding: 10px 10px; }
+      .studio-box { padding: 11px; }
       .quick-copy-row { gap: 7px; }
-      .quick-copy-row .btn { font-size: 0.86rem; padding: 8px 10px; }
+      .quick-copy-row .btn { font-size: 0.85rem; padding: 8px 10px; }
     }
     @media (min-width: 900px) {
       .header-quick-actions { display: flex; align-items: center; gap: 8px; }
@@ -577,10 +630,360 @@
         flex-shrink: 0;
       }
     }
+    .slices-column { display: none; min-width: 0; }
+
     @media (max-width: 899px) {
+      .mobile-sticky-dock { display: none !important; }
+      .workspace-grid { gap: 10px; }
+      .workspace-grid[data-mobile-view="slices"] .slices-column { display: block; }
+      .workspace-grid[data-mobile-view="slices"] .live-book-column,
+      .workspace-grid[data-mobile-view="slices"] .cards-column { display: none; }
+
+      .workspace-grid[data-mobile-view="book"] .live-book-column { display: block; }
+      .workspace-grid[data-mobile-view="book"] .slices-column,
       .workspace-grid[data-mobile-view="book"] .cards-column { display: none; }
+
+      .workspace-grid[data-mobile-view="cards"] .cards-column { display: block; }
+      .workspace-grid[data-mobile-view="cards"] .slices-column,
       .workspace-grid[data-mobile-view="cards"] .live-book-column { display: none; }
-      .workspace-grid[data-mobile-view="split"] .live-book-column { display: none; }
+
+      /* Hide desktop-heavy chrome on mobile full-book view (edge-to-edge clarity!) */
+      .live-book-column.board-card {
+        padding: 8px 4px;
+        border-radius: 14px;
+        background: rgba(6, 22, 16, 0.72);
+      }
+      .live-book-column .panel-head { display: none; }
+      .live-book-column .vision-sliders-bar { display: none; }
+      .live-book-column .book-toolbar {
+        padding: 6px;
+        margin-bottom: 8px;
+        border-radius: 12px;
+        gap: 6px;
+      }
+      .live-book-column .book-toolbar .desktop-only-tool { display: none; }
+      .live-book-column .book-toolbar .mobile-tools-trigger { display: inline-flex; }
+      .live-book-column .book-viewport {
+        padding: 2px;
+        border-radius: 10px;
+        max-height: 75vh;
+        border-color: rgba(52, 211, 153, 0.18);
+      }
+      /* Hide bottom curtain bar on mobile until opened via bottom nav */
+      .bottom-curtain:not(.open) {
+        transform: translateY(120%);
+        pointer-events: none;
+      }
+      .bottom-curtain.open {
+        z-index: 990;
+      }
+      .built-by-footer { margin: 14px auto 10px; padding: 10px; font-size: 0.78rem; }
+    }
+
+    @media (min-width: 900px) {
+      .mobile-tools-trigger { display: none !important; }
+      .workspace-grid.desktop-slices-mode {
+        grid-template-columns: 1fr;
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      .workspace-grid.desktop-slices-mode .slices-column { display: block; }
+      .workspace-grid.desktop-slices-mode .live-book-column,
+      .workspace-grid.desktop-slices-mode .cards-column { display: none; }
+    }
+
+    /* ============================================================
+       CROPPED SECTION SLICES FEED (تقصيص الصفحة قسمًا بقسم)
+       ============================================================ */
+    .slices-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-emerald);
+      border-radius: 15px;
+    }
+    .slices-page-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      flex: 1;
+      min-width: 0;
+    }
+    .slices-feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .slice-card {
+      background: rgba(6, 22, 16, 0.88);
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .slice-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background: rgba(16, 185, 129, 0.09);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .slice-head-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .slice-num-pill {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(56, 189, 248, 0.24));
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .slice-label-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slice-crop-btn {
+      font-family: var(--font-ar-badge);
+      min-height: 32px;
+      padding: 3px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      background: rgba(4, 16, 12, 0.72);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .slice-crop-btn.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+
+    /* Cropped Image Viewport — Exact Pure-CSS Aspect Ratio & Zero Overlay Drift */
+    .slice-img-window {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #020b08;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.18);
+    }
+    .slice-full-canvas {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      container-type: inline-size;
+      user-select: none;
+    }
+    .slice-book-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .slice-overlays-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      --overlay-opacity: 0.88;
+    }
+
+    /* Optional Per-Slice Crop Fine-Tuner */
+    .slice-crop-tuner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(251, 191, 36, 0.09);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.78rem;
+      color: #fef3c7;
+    }
+    .slice-crop-tuner.open { display: flex; }
+    .crop-nudge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .crop-nudge-btn {
+      font-family: var(--font-ar-badge);
+      min-width: 34px;
+      min-height: 32px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(6, 22, 16, 0.85);
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Slice Action Row (1 Clean Row right under the cropped image) */
+    .slice-action-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 9px;
+      background: rgba(4, 15, 11, 0.74);
+    }
+    .slice-action-bar .btn {
+      flex: 1;
+      min-height: 42px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+
+    /* Inline Reason / Translation Toast Inside a Specific Slice */
+    .slice-inline-note {
+      display: none;
+      margin: 0 9px 9px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(6, 36, 26, 0.94), rgba(8, 32, 42, 0.92));
+      border: 1px solid var(--border-bright);
+      animation: fadeSlide 0.16s ease;
+    }
+    .slice-inline-note.visible { display: block; }
+
+    /* Expandable Translation & Explanation Drawer Inside Each Slice */
+    .slice-details-drawer {
+      display: none;
+      padding: 10px 10px 12px;
+      border-top: 1px solid rgba(16, 185, 129, 0.2);
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(3, 13, 10, 0.65);
+    }
+    .slice-details-drawer.open { display: flex; animation: fadeSlide 0.18s ease; }
+
+    /* ============================================================
+       NATIVE MOBILE BOTTOM NAVIGATION BAR (< 900px)
+       ============================================================ */
+    .mobile-bottom-nav {
+      display: none;
+    }
+    @media (max-width: 899px) {
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 860;
+        height: 62px;
+        padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+        background: rgba(5, 22, 16, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-bright);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.52);
+      }
+      .mnav-btn {
+        font-family: var(--font-ar-badge);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        border-radius: 11px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+        transition: 0.15s ease;
+      }
+      .mnav-btn .mnav-ico { font-size: 1.12rem; line-height: 1; }
+      .mnav-btn.active {
+        background: rgba(16, 185, 129, 0.22);
+        border-color: rgba(52, 211, 153, 0.55);
+        color: #fff;
+      }
+      .mnav-badge {
+        position: absolute;
+        top: 2px;
+        left: 16%;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 99px;
+        background: #38bdf8;
+        color: #03150e;
+        font-family: var(--font-en);
+        font-size: 0.65rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* Mobile Settings Bottom Sheet */
+    .settings-sheet-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .settings-group-card {
+      background: rgba(4, 15, 11, 0.85);
+      border: 1px solid var(--border-emerald);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .settings-group-title {
+      font-family: var(--font-ar-badge);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--emerald-light);
+    }
+    .settings-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .settings-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald-light);
     }
 
     .board-card {
@@ -1176,6 +1579,33 @@
       font-size: 0.85rem;
       line-height: 1.62;
       color: #fef3c7;
+    }
+
+    /* Mobile: Turn Floating Popover into Thumb-Friendly Bottom Sheet */
+    @media (max-width: 899px) {
+      .book-floating-popover {
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-height: 74vh;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        padding: 14px 15px calc(18px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -16px 44px rgba(0, 0, 0, 0.72);
+      }
+      .floating-audio-player {
+        bottom: 68px;
+        width: calc(100vw - 12px);
+        padding: 7px 10px;
+        border-radius: 14px;
+      }
+      .floating-audio-player .audio-player-btns .btn {
+        min-height: 36px;
+        padding: 4px 9px;
+        font-size: 0.78rem;
+      }
     }
 
     /* Floating Integrated Audio Player Bar (Pause / Resume / Full Stop) */
@@ -1968,8 +2398,15 @@
       </div>
       <div class="header-quick-actions">
         <button id="openLibraryBtn" type="button" class="btn">📚 محفوظاتي (<span id="savedCountBadge">0</span>)</button>
-        <a href="https://naifwork.github.io/Elap/" class="btn btn-sky" title="العودة إلى معمل اللغة الإنجليزية التفاعلي">🏠 المعمل الرئيسي</a>
+        <a href="https://naifwork.github.io/Elap/" target="_blank" rel="noopener noreferrer" class="btn btn-sky" title="العودة إلى معمل اللغة الإنجليزية التفاعلي">🏠 المعمل الرئيسي</a>
       </div>
+    </div>
+
+    <!-- Compact Single-Row Actions for Mobile (< 900px) -->
+    <div class="mobile-top-actions">
+      <button id="mobileReadAllBtn" type="button" class="mobile-icon-btn btn-primary-mini" title="قراءة الصفحة كاملة" aria-label="قراءة الصفحة كاملة">🔊</button>
+      <button id="mobileLibraryBtn" type="button" class="mobile-icon-btn" title="محفوظاتي" aria-label="محفوظاتي">📚<span id="mobileSavedCount" class="mobile-count-pill">0</span></button>
+      <button id="mobileSettingsBtn" type="button" class="mobile-icon-btn" title="الصوت وإعدادات العرض" aria-label="الصوت وإعدادات العرض">⚙️</button>
     </div>
   </header>
 
@@ -2035,12 +2472,12 @@
     </div>
   </section>
 
-  <!-- ==================== MOBILE STICKY SWITCHER & MINI-PREVIEW ==================== -->
+  <!-- ==================== LEGACY DOCK KEPT FOR COMPATIBILITY (Hidden on Mobile) ==================== -->
   <div id="mobileStickyDock" class="mobile-sticky-dock">
     <div class="mobile-switcher-bar" role="tablist" aria-label="التبديل بين الكتاب والشرح">
-      <button type="button" class="switch-btn active" data-mobile-mode="book" role="tab">📖 الكتاب</button>
+      <button type="button" class="switch-btn active" data-mobile-mode="slices" role="tab">✂️ مجزّأ</button>
+      <button type="button" class="switch-btn" data-mobile-mode="book" role="tab">📖 الكتاب</button>
       <button type="button" class="switch-btn" data-mobile-mode="cards" role="tab">💡 الشرح</button>
-      <button type="button" class="switch-btn" data-mobile-mode="split" role="tab">📌 معاينة + شرح</button>
     </div>
 
     <div id="mobileMiniPreview" class="mobile-mini-preview">
@@ -2060,10 +2497,24 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN TWO-COLUMN WORKSPACE ==================== -->
-  <div id="workspaceGrid" class="workspace-grid" data-mobile-view="book">
+  <!-- ==================== MAIN WORKSPACE (Slices / Full Book / Cards) ==================== -->
+  <div id="workspaceGrid" class="workspace-grid" data-mobile-view="slices">
 
-    <!-- ==================== 2. LIVE BOOK PANEL ==================== -->
+    <!-- ==================== 2A. CROPPED SECTION SLICES FEED (Default on Mobile!) ==================== -->
+    <section id="slicesFeedPanel" class="slices-column" aria-label="عرض الصفحة مقصوصة قسمًا بقسم">
+      <div class="slices-top-bar">
+        <div style="min-width:0; flex:1;">
+          <div id="slicesPageTitle" class="slices-page-title">عنوان الصفحة</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-shrink:0;">
+          <button id="slicesSaveBtn" type="button" class="btn btn-sm btn-primary" style="min-height:36px; padding:4px 10px; font-size:0.8rem;">💾 حفظ</button>
+          <button id="slicesExitDesktopBtn" type="button" class="btn btn-sm btn-sky desktop-only-tool" style="min-height:36px; padding:4px 10px; font-size:0.8rem; display:none;">🖥️ عرض العمودين</button>
+        </div>
+      </div>
+      <div id="slicesFeedList" class="slices-feed-list"></div>
+    </section>
+
+    <!-- ==================== 2B. LIVE BOOK PANEL ==================== -->
     <section id="liveBookPanel" class="board-card live-book-column" aria-label="لوحة الكتاب الحي">
       <div class="panel-head">
         <h2>📖 الكتاب الحي</h2>
@@ -2072,15 +2523,16 @@
 
       <!-- Horizontal Touch-Friendly Toolbar -->
       <div class="book-toolbar" aria-label="أدوات صورة الكتاب">
-        <button id="readFullPageBtn" type="button" class="btn btn-sm btn-primary" title="قراءة أقسام الصفحة بالتتابع من الأعلى للأسفل">🔊 قراءة الصفحة كاملة</button>
+        <button id="readFullPageBtn" type="button" class="btn btn-sm btn-primary" title="قراءة أقسام الصفحة بالتتابع من الأعلى للأسفل">🔊 قراءة الصفحة</button>
         <button id="toggleSolutionsBtn" type="button" class="btn btn-sm btn-amber">👁️ إظهار / إخفاء الكل</button>
-        <button id="choiceStyleBtn" type="button" class="btn btn-sm btn-sky" title="تغيير شكل تحديد الخيار الصحيح">⭕ دائرة</button>
-        <button id="toggleDragModeBtn" type="button" class="btn btn-sm">✋ ضبط الأماكن</button>
-        <span class="toolbar-divider" aria-hidden="true"></span>
-        <button id="rotateBtn" type="button" class="btn btn-sm" title="تدوير الصورة 90 درجة">↻ تدوير 90°</button>
-        <button id="zoomOutBtn" type="button" class="btn btn-sm" title="تصغير">🔍 -</button>
-        <button id="zoomResetBtn" type="button" class="btn btn-sm" title="إعادة الحجم الافتراضي">↺ <span id="zoomLabel" class="en-text">100%</span></button>
-        <button id="zoomInBtn" type="button" class="btn btn-sm" title="تكبير">🔍 +</button>
+        <button id="mobileBookToolsBtn" type="button" class="btn btn-sm btn-sky mobile-tools-trigger">🛠️ أدوات</button>
+        <button id="choiceStyleBtn" type="button" class="btn btn-sm btn-sky desktop-only-tool" title="تغيير شكل تحديد الخيار الصحيح">⭕ دائرة</button>
+        <button id="toggleDragModeBtn" type="button" class="btn btn-sm desktop-only-tool">✋ ضبط الأماكن</button>
+        <span class="toolbar-divider desktop-only-tool" aria-hidden="true"></span>
+        <button id="rotateBtn" type="button" class="btn btn-sm desktop-only-tool" title="تدوير الصورة 90 درجة">↻ تدوير 90°</button>
+        <button id="zoomOutBtn" type="button" class="btn btn-sm desktop-only-tool" title="تصغير">🔍 -</button>
+        <button id="zoomResetBtn" type="button" class="btn btn-sm desktop-only-tool" title="إعادة الحجم الافتراضي">↺ <span id="zoomLabel" class="en-text">100%</span></button>
+        <button id="zoomInBtn" type="button" class="btn btn-sm desktop-only-tool" title="تكبير">🔍 +</button>
       </div>
 
       <!-- Vision & Transparency Sliders -->
@@ -2135,8 +2587,8 @@
         <div id="miniReasonWhyText" class="mini-reason-why"></div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:0.8rem; color:var(--text-secondary);">
-        <span>🎧 المس السماعة لقائمة القراءة • ✍️ المس الحلول لاختيار حل 1 أو 2 أو الكل</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; font-size:0.78rem; color:var(--text-secondary);">
+        <span>🎧 المس السماعة للاستماع والترجمة • ✍️ المس الحلول لاختيار حل 1 أو 2 أو الكل</span>
         <button id="stopSpeechBtn" type="button" class="btn btn-sm btn-danger" style="min-height:32px; padding:3px 10px; font-size:0.78rem; display:none;">⏹️ إيقاف الصوت</button>
       </div>
     </section>
@@ -2150,6 +2602,7 @@
         <p id="pageSummaryDisplay" class="page-summary-text"></p>
         <div class="page-meta-actions">
           <button id="savePageBtn" type="button" class="btn btn-sm btn-primary">💾 حفظ في محفوظاتي</button>
+          <button id="desktopSliceToggleBtn" type="button" class="btn btn-sm btn-amber desktop-only-tool">✂️ عرض مجزّأ</button>
           <button id="expandAllCardsBtn" type="button" class="btn btn-sm">📂 فتح / طيّ الكل</button>
           <button id="reopenStudioBtn" type="button" class="btn btn-sm btn-sky">⚡ صفحة جديدة</button>
         </div>
@@ -2209,6 +2662,78 @@
     </div>
   </div>
 </aside>
+
+<!-- ==================== NATIVE MOBILE BOTTOM NAVIGATION BAR ==================== -->
+<nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="شريط التنقل السريع">
+  <button type="button" class="mnav-btn active" data-mnav="slices">
+    <span class="mnav-ico">✂️</span>
+    <span>مجزّأ</span>
+  </button>
+  <button type="button" class="mnav-btn" data-mnav="book">
+    <span class="mnav-ico">📖</span>
+    <span>الصفحة كاملة</span>
+  </button>
+  <button type="button" class="mnav-btn" data-mnav="notes">
+    <span class="mnav-ico">✨</span>
+    <span>ملاحظات</span>
+    <span id="mobileNotesBadge" class="mnav-badge">0</span>
+  </button>
+  <button type="button" class="mnav-btn" data-mnav="studio">
+    <span class="mnav-ico">➕</span>
+    <span>صفحة جديدة</span>
+  </button>
+</nav>
+
+<!-- ==================== MOBILE AUDIO & DISPLAY TOOLS MODAL ==================== -->
+<div id="mobileSettingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mobileSettingsTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="mobileSettingsTitle" class="ar-badge-font" style="color:#fff; font-size:1.08rem;">⚙️ الصوت وأدوات العرض</h3>
+      <button id="closeMobileSettingsBtn" type="button" class="btn btn-sm" style="min-height:36px;">✕ إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-sheet-grid">
+        <div class="settings-group-card">
+          <span class="settings-group-title">🔊 إعدادات النطق الإنجليزي</span>
+          <select id="mVoiceSelect" style="width:100%; font-family:var(--font-en); font-size:0.84rem;" aria-label="اختر الصوت"></select>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="mSpeedBtn" type="button" class="btn btn-sm">⚡ السرعة: 1.0x</button>
+            <button id="mSampleVoiceBtn" type="button" class="btn btn-sm btn-sky">🎧 استماع لعينة</button>
+          </div>
+        </div>
+
+        <div class="settings-group-card">
+          <span class="settings-group-title">🎨 شكل الحلول والوضوح</span>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="mChoiceStyleBtn" type="button" class="btn btn-sm btn-sky">⭕ دائرة</button>
+            <button id="mToggleDragBtn" type="button" class="btn btn-sm">✋ ضبط الأماكن</button>
+          </div>
+          <label class="settings-slider-row">
+            <span style="min-width:74px;">💧 الشفافية</span>
+            <input id="mOpacitySlider" type="range" min="35" max="100" value="88" />
+            <span id="mOpacityVal" class="slider-val">88%</span>
+          </label>
+          <label class="settings-slider-row">
+            <span style="min-width:74px;">☀️ السطوع</span>
+            <input id="mBrightnessSlider" type="range" min="55" max="175" value="100" />
+            <span id="mBrightnessVal" class="slider-val">100%</span>
+          </label>
+          <label class="settings-slider-row">
+            <span style="min-width:74px;">◐ التباين</span>
+            <input id="mContrastSlider" type="range" min="60" max="190" value="100" />
+            <span id="mContrastVal" class="slider-val">100%</span>
+          </label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="mRotateBtn" type="button" class="btn btn-sm">↻ تدوير 90°</button>
+            <button id="mResetVisionBtn" type="button" class="btn btn-sm btn-amber">↺ افتراضي</button>
+          </div>
+        </div>
+
+        <a href="https://naifwork.github.io/Elap/" target="_blank" rel="noopener noreferrer" class="btn btn-sky" style="width:100%;">🏠 العودة إلى المعمل الرئيسي (ELAP)</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ==================== SAVED LIBRARY MODAL ==================== -->
 <div id="libraryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
@@ -2273,6 +2798,7 @@
      * \`"checkmark"\` للاختيار من متعدد أو الصح والخطأ (يظهر كدائرة/مربع/خط شفاف فوق الخيار الصحيح).
      * \`"note_button"\` للأسئلة المفتوحة الطويلة جداً التي لا تتسع لسطر واحد.
    - ضع \`"audioPin": { "x": ..., "y": ... }\` بجانب عنوان القسم، وإذا احتوى القسم على تمارين أو حلول (\`overlays\`) ضع \`"solutionPin": { "x": ..., "y": ... }\` بجانب أيقونة الاستماع بفارق واضح (مثلاً أصغر بـ 8 درجات في \`x\`) حتى لا يتراكبا.
+   - حدد لكل قسم نطاق القص العمودي \`"crop": { "top": ..., "bottom": ... }\` (نسبة مئوية من \`0\` إلى \`100\` تمثل بداية القسم من الأعلى ونهايته من الأسفل في الصورة) ليتمكن التطبيق من عرض كل تمرين أو فقرة مقصوصة كبطاقة مستقلة ومريحة للقراءة على الجوال.
 5. الشروحات الإضافية للستارة السفلية (\`extraNotes\`): ضع فيها الفروق اللغوية الدقيقة، الأخطاء الشائعة في تمارين هذه الصفحة، وأي تذكير بقاعدة سابقة تعتمد عليها الصفحة.
 6. ضع أي كلمة أو مصطلح إنجليزي داخل النصوص العربية بين أقواس مربعة مثل [Present Perfect] لتظهر بتنسيق مميز.
 
@@ -2286,6 +2812,7 @@
       "type": "grammar | reading | conversation | exercise | writing",
       "label": "عنوان القسم بالعربية كما في الصفحة",
       "questionHeader": "رأس السؤال أو التعليمة الإنجليزية فقط مثل: B. Complete the sentences...",
+      "crop": { "top": 13.5, "bottom": 35.0 },
       "audioPin": { "x": 90.0, "y": 18.0 },
       "solutionPin": { "x": 81.5, "y": 18.0 },
       "items": [
@@ -2401,6 +2928,7 @@
         type: "reading",
         label: "1. القراءة: صباح في المكتبة (A Morning at the Library)",
         questionHeader: "1. READING — A Morning at the Library",
+        crop: { top: 13.4, bottom: 35.2 },
         audioPin: { x: 89.5, y: 17 },
         solutionPin: null,
         items: [
@@ -2425,6 +2953,7 @@
         type: "grammar",
         label: "2. التركيز النحوي: المضارع البسيط (Present Simple)",
         questionHeader: "2. GRAMMAR FOCUS — Present Simple: Adding -s / -es with He, She, It",
+        crop: { top: 36.2, bottom: 53.6 },
         audioPin: { x: 89.5, y: 40 },
         solutionPin: null,
         items: [
@@ -2446,6 +2975,7 @@
         type: "exercise",
         label: "3. التمارين: أكمل الفراغ واختر الإجابة الصحيحة",
         questionHeader: "A. Complete the sentences with the correct form of the verb. B. Choose the correct answer.",
+        crop: { top: 54.6, bottom: 80.0 },
         audioPin: { x: 89.5, y: 58 },
         solutionPin: { x: 81.5, y: 58 },
         items: [
@@ -2495,6 +3025,7 @@
         type: "writing",
         label: "4. الكتابة: اكتب جملتين عن روتينك الصباحي",
         questionHeader: "Write two short sentences about your own morning routine:",
+        crop: { top: 80.8, bottom: 95.8 },
         audioPin: { x: 89.5, y: 84.5 },
         solutionPin: { x: 81.5, y: 84.5 },
         items: [
@@ -2581,7 +3112,13 @@
     zoom: 1,
     brightness: 100,
     contrast: 100,
-    mobileMode: "book", // "book" | "cards" | "split"
+    mobileMode: "slices", // "slices" | "book" | "cards" | "split"
+    desktopSlicesMode: false,
+    imageNaturalW: 800,
+    imageNaturalH: 1060,
+    openSliceDetails: {}, // sIdx -> boolean
+    openCropTuner: {}, // sIdx -> boolean
+    sliceInlineNotes: {}, // sIdx -> { badge, answer, bodyHtml, speakText }
     miniCollapsed: false,
     allCardsExpanded: true,
     revealedOverrides: {}, // overlayId -> boolean
@@ -2607,6 +3144,11 @@
     openLibraryBtn: document.getElementById("openLibraryBtn"),
     savedCountBadge: document.getElementById("savedCountBadge"),
 
+    mobileReadAllBtn: document.getElementById("mobileReadAllBtn"),
+    mobileLibraryBtn: document.getElementById("mobileLibraryBtn"),
+    mobileSavedCount: document.getElementById("mobileSavedCount"),
+    mobileSettingsBtn: document.getElementById("mobileSettingsBtn"),
+
     studioCurtain: document.getElementById("inputStudioCurtain"),
     studioHeaderToggle: document.getElementById("studioHeaderToggle"),
     studioArrow: document.getElementById("studioArrow"),
@@ -2626,6 +3168,12 @@
     loadDemoBtn: document.getElementById("loadDemoBtn"),
 
     workspaceGrid: document.getElementById("workspaceGrid"),
+    slicesFeedPanel: document.getElementById("slicesFeedPanel"),
+    slicesPageTitle: document.getElementById("slicesPageTitle"),
+    slicesSaveBtn: document.getElementById("slicesSaveBtn"),
+    slicesExitDesktopBtn: document.getElementById("slicesExitDesktopBtn"),
+    slicesFeedList: document.getElementById("slicesFeedList"),
+
     liveBookPanel: document.getElementById("liveBookPanel"),
     mobileMiniPreview: document.getElementById("mobileMiniPreview"),
     miniBookImg: document.getElementById("miniBookImg"),
@@ -2636,6 +3184,7 @@
     bookStatsLabel: document.getElementById("bookStatsLabel"),
     readFullPageBtn: document.getElementById("readFullPageBtn"),
     toggleSolutionsBtn: document.getElementById("toggleSolutionsBtn"),
+    mobileBookToolsBtn: document.getElementById("mobileBookToolsBtn"),
     choiceStyleBtn: document.getElementById("choiceStyleBtn"),
     toggleDragModeBtn: document.getElementById("toggleDragModeBtn"),
     rotateBtn: document.getElementById("rotateBtn"),
@@ -2681,6 +3230,7 @@
     pageTitleDisplay: document.getElementById("pageTitleDisplay"),
     pageSummaryDisplay: document.getElementById("pageSummaryDisplay"),
     savePageBtn: document.getElementById("savePageBtn"),
+    desktopSliceToggleBtn: document.getElementById("desktopSliceToggleBtn"),
     expandAllCardsBtn: document.getElementById("expandAllCardsBtn"),
     reopenStudioBtn: document.getElementById("reopenStudioBtn"),
     sectionsList: document.getElementById("sectionsList"),
@@ -2694,6 +3244,25 @@
     extraNotesContainer: document.getElementById("extraNotesContainer"),
     studentQuestionInput: document.getElementById("studentQuestionInput"),
     copyQuestionWithPageBtn: document.getElementById("copyQuestionWithPageBtn"),
+
+    mobileBottomNav: document.getElementById("mobileBottomNav"),
+    mobileNotesBadge: document.getElementById("mobileNotesBadge"),
+
+    mobileSettingsModal: document.getElementById("mobileSettingsModal"),
+    closeMobileSettingsBtn: document.getElementById("closeMobileSettingsBtn"),
+    mVoiceSelect: document.getElementById("mVoiceSelect"),
+    mSpeedBtn: document.getElementById("mSpeedBtn"),
+    mSampleVoiceBtn: document.getElementById("mSampleVoiceBtn"),
+    mChoiceStyleBtn: document.getElementById("mChoiceStyleBtn"),
+    mToggleDragBtn: document.getElementById("mToggleDragBtn"),
+    mOpacitySlider: document.getElementById("mOpacitySlider"),
+    mOpacityVal: document.getElementById("mOpacityVal"),
+    mBrightnessSlider: document.getElementById("mBrightnessSlider"),
+    mBrightnessVal: document.getElementById("mBrightnessVal"),
+    mContrastSlider: document.getElementById("mContrastSlider"),
+    mContrastVal: document.getElementById("mContrastVal"),
+    mRotateBtn: document.getElementById("mRotateBtn"),
+    mResetVisionBtn: document.getElementById("mResetVisionBtn"),
 
     libraryModal: document.getElementById("libraryModal"),
     closeLibraryBtn: document.getElementById("closeLibraryBtn"),
@@ -2781,6 +3350,12 @@
   /* ============================================================
      6. INTEGRATED SPEECH PLAYER (Queue + Pause / Resume / Stop + Full Page)
      ============================================================ */
+  function syncVoiceSelectMirrors() {
+    if (!els.mVoiceSelect) return;
+    els.mVoiceSelect.innerHTML = els.voiceSelect.innerHTML;
+    els.mVoiceSelect.value = els.voiceSelect.value;
+  }
+
   function loadVoices() {
     if (!("speechSynthesis" in window)) return;
     const all = window.speechSynthesis.getVoices();
@@ -2792,6 +3367,7 @@
       const opt = document.createElement("option");
       opt.textContent = "Default Browser Voice";
       els.voiceSelect.appendChild(opt);
+      syncVoiceSelectMirrors();
       return;
     }
     state.availableVoices.forEach((voice, idx) => {
@@ -2806,6 +3382,7 @@
     if (prevVal && els.voiceSelect.options[prevVal]) {
       els.voiceSelect.value = prevVal;
     }
+    syncVoiceSelectMirrors();
   }
 
   if ("speechSynthesis" in window) {
@@ -2818,6 +3395,7 @@
     const nextIdx = (rates.indexOf(state.speechRate) + 1) % rates.length;
     state.speechRate = rates[nextIdx];
     els.speedBtn.textContent = state.speechRate + "x";
+    if (els.mSpeedBtn) els.mSpeedBtn.textContent = `⚡ السرعة: ${state.speechRate}x`;
     showToast(`سرعة النطق: ${state.speechRate}x`);
   }
 
@@ -2831,6 +3409,7 @@
       els.floatingAudioPlayer.classList.remove("visible");
       els.stopSpeechBtn.style.display = "none";
       els.readFullPageBtn.classList.remove("is-active");
+      if (els.mobileReadAllBtn) els.mobileReadAllBtn.classList.remove("is-active");
       return;
     }
 
@@ -3038,6 +3617,7 @@
       return;
     }
     els.readFullPageBtn.classList.add("is-active");
+    if (els.mobileReadAllBtn) els.mobileReadAllBtn.classList.add("is-active");
     playSpeechQueue(queue);
     showToast("🔊 بدأت قراءة الصفحة كاملة من الأعلى للأسفل");
   }
@@ -3055,6 +3635,7 @@
     els.studioHintBadge.textContent = shouldOpen
       ? "اضغط لطيّ الاستوديو والتركيز على الصفحة"
       : "اضغط لفتح الاستوديو وتفكيك صفحة جديدة";
+    if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
   }
 
   function handleLocalImageFile(file) {
@@ -3212,11 +3793,21 @@
           })).filter(k => k.en || k.ar)
         : [];
 
+      let crop = null;
+      if (sec.crop && sec.crop.top !== undefined && sec.crop.bottom !== undefined) {
+        const cTop = Math.max(0, Math.min(92, Number(sec.crop.top)));
+        const cBot = Math.max(cTop + 6, Math.min(100, Number(sec.crop.bottom)));
+        if (Number.isFinite(cTop) && Number.isFinite(cBot)) {
+          crop = { top: Number(cTop.toFixed(1)), bottom: Number(cBot.toFixed(1)) };
+        }
+      }
+
       return {
         order: Number(sec.order) || (idx + 1),
         type: normalizedType,
         label: String(sec.label || `القسم ${idx + 1}`),
         questionHeader,
+        crop,
         audioPin: { x: pinX, y: pinY },
         solutionPin,
         items,
@@ -3227,6 +3818,35 @@
         overlays
       };
     }).sort((a, b) => a.order - b.order);
+
+    // Smart automatic vertical crop fallback when legacy JSON lacks explicit crop bounds
+    sections.forEach((sec, idx) => {
+      if (sec.crop) return;
+      const ys = [sec.audioPin.y];
+      if (sec.solutionPin) ys.push(sec.solutionPin.y);
+      sec.overlays.forEach(ov => ys.push(ov.y));
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+
+      const nextSec = sections[idx + 1];
+      let nextAnchorY = 98.5;
+      if (nextSec) {
+        const nextYs = [nextSec.audioPin.y];
+        if (nextSec.crop) nextYs.push(nextSec.crop.top);
+        nextSec.overlays.forEach(ov => nextYs.push(ov.y));
+        nextAnchorY = Math.min(...nextYs) - 1.8;
+      }
+
+      const top = Math.max(0, Number((minY - 3.6).toFixed(1)));
+      const naturalBottom = Math.max(maxY + 6.5, top + 16);
+      const cappedBottom = nextSec
+        ? Math.max(maxY + 4.2, Math.min(naturalBottom, Math.max(top + 11, nextAnchorY)))
+        : Math.min(100, Math.max(naturalBottom, 96));
+      sec.crop = {
+        top,
+        bottom: Math.min(100, Math.max(top + 8, Number(cappedBottom.toFixed(1))))
+      };
+    });
 
     const extra = raw.extraNotes || {};
     const pb = extra.prerequisiteBridge || {};
@@ -3259,18 +3879,38 @@
   function applyBookImageSource(url) {
     els.bookImage.src = url;
     els.miniBookImg.src = url;
+    document.querySelectorAll(".slice-book-img").forEach(img => { img.src = url; });
     applyVisionTransforms();
   }
 
   function applyVisionTransforms() {
-    els.bookImage.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
-    els.miniBookImg.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+    const filterCss = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+    els.bookImage.style.filter = filterCss;
+    els.miniBookImg.style.filter = filterCss;
+    document.querySelectorAll(".slice-book-img").forEach(img => { img.style.filter = filterCss; });
+
     els.brightnessVal.textContent = `${state.brightness}%`;
     els.contrastVal.textContent = `${state.contrast}%`;
     els.opacityVal.textContent = `${state.overlayOpacity}%`;
+    els.brightnessSlider.value = String(state.brightness);
+    els.contrastSlider.value = String(state.contrast);
+    els.opacitySlider.value = String(state.overlayOpacity);
+
+    if (els.mOpacitySlider) {
+      els.mOpacitySlider.value = String(state.overlayOpacity);
+      els.mOpacityVal.textContent = `${state.overlayOpacity}%`;
+      els.mBrightnessSlider.value = String(state.brightness);
+      els.mBrightnessVal.textContent = `${state.brightness}%`;
+      els.mContrastSlider.value = String(state.contrast);
+      els.mContrastVal.textContent = `${state.contrast}%`;
+    }
+
     const opVal = String((state.overlayOpacity / 100).toFixed(2));
     els.overlaysLayer.style.setProperty("--overlay-opacity", opVal);
     els.miniOverlaysLayer.style.setProperty("--overlay-opacity", opVal);
+    document.querySelectorAll(".slice-overlays-layer").forEach(layer => {
+      layer.style.setProperty("--overlay-opacity", opVal);
+    });
     els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
 
     els.bookCanvasSizer.style.width = `${state.zoom * 100}%`;
@@ -3328,9 +3968,15 @@
     els.dragModeBanner.classList.toggle("visible", state.dragMode);
     els.toggleDragModeBtn.classList.toggle("is-active", state.dragMode);
     els.toggleDragModeBtn.textContent = state.dragMode ? "✔ إنهاء الضبط" : "✋ ضبط الأماكن";
+    if (els.mToggleDragBtn) {
+      els.mToggleDragBtn.classList.toggle("is-active", state.dragMode);
+      els.mToggleDragBtn.textContent = state.dragMode ? "✔ إنهاء الضبط" : "✋ ضبط الأماكن";
+    }
 
     els.toggleSolutionsBtn.textContent = visibleCount > 0 ? "🙈 إخفاء كل الحلول" : "👁️ إظهار كل الحلول";
     els.toggleSolutionsBtn.classList.toggle("is-active", visibleCount === 0 && totalAnswers > 0);
+
+    renderSlicesFeed();
   }
 
   function createAudioPinElement(sec, sIdx, isMini) {
@@ -3387,7 +4033,7 @@
       : state.choiceMarkerStyle;
 
     const isVisible = state.dragMode || state.visibleOverlayIds.has(ov.id);
-    const isActiveReason = state.activeReasonOverlay && state.activeReasonOverlay.ov.id === ov.id;
+    const isActiveReason = Boolean(state.activeReasonOverlay && state.activeReasonOverlay.ov && state.activeReasonOverlay.ov.id === ov.id);
 
     btn.className = `answer-overlay ${isChoiceMarker ? `overlay-type-checkmark marker-${markerVariant}` : `overlay-type-${ov.displayType}`}`
       + (isVisible ? "" : " hidden-solution")
@@ -3536,6 +4182,13 @@
     pop.classList.add("open");
     els.popoverBackdrop.classList.add("open");
 
+    // On mobile (< 900px), CSS renders the popover as a thumb-friendly bottom sheet
+    if (window.innerWidth < 900) {
+      pop.style.left = "";
+      pop.style.top = "";
+      return;
+    }
+
     const rect = lastPopoverAnchor ? lastPopoverAnchor.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, right: window.innerWidth / 2, bottom: window.innerHeight / 2, width: 0, height: 0 };
     const popW = pop.offsetWidth || 310;
     const popH = pop.offsetHeight || 220;
@@ -3659,28 +4312,69 @@
     positionFloatingPopover(anchorEl);
   }
 
+  function renderSliceInlineNote(sIdx) {
+    const box = document.getElementById(`slice-inline-note-${sIdx}`);
+    if (!box) return;
+    const note = state.sliceInlineNotes[sIdx];
+    if (!note) {
+      box.classList.remove("visible");
+      box.innerHTML = "";
+      return;
+    }
+    box.classList.add("visible");
+    box.innerHTML = `
+      <div class="mini-reason-top">
+        <span style="font-family:var(--font-ar-badge); font-size:0.82rem; font-weight:800; color:var(--emerald-light);">${escapeHtml(note.badge)}</span>
+        <div style="display:flex; gap:5px;">
+          ${note.speakText ? `<button type="button" class="speak-btn" data-speak-text="${escapeHtml(note.speakText)}" style="width:30px; height:30px; font-size:0.85rem;" title="استمع">🔊</button>` : ""}
+          <button type="button" class="btn btn-sm" data-slice-action="close-note" data-s-idx="${sIdx}" style="min-height:30px; padding:2px 8px; font-size:0.74rem;">✕</button>
+        </div>
+      </div>
+      ${note.answer ? `<div class="mini-reason-answer" style="margin-top:4px;"><span style="flex:1;">${escapeHtml(note.answer)}</span></div>` : ""}
+      ${note.bodyHtml ? `<div class="mini-reason-why" style="margin-top:4px;">${note.bodyHtml}</div>` : ""}
+    `;
+  }
+
   function showMiniReasonSheet(sIdx, oIdx, ov) {
     const sec = state.pageData.sections[sIdx];
     if (!sec || !ov) return;
     state.activeReasonOverlay = { kind: "solution", sIdx, oIdx, ov };
-    els.miniReasonBadge.textContent = `✍️ حل ${oIdx + 1} — ${sec.label}`;
-    els.miniReasonAnswerText.textContent = ov.answerText || "";
-    els.miniReasonWhyText.innerHTML = ov.why
+    const whyHtml = ov.why
       ? `<strong style="color:#fde68a;">لماذا؟</strong> ${formatBidiText(ov.why)}`
       : (ov.questionRef ? formatBidiText(ov.questionRef) : "إجابة صحيحة ومطابقة للقاعدة.");
+    els.miniReasonBadge.textContent = `✍️ حل ${oIdx + 1} — ${sec.label}`;
+    els.miniReasonAnswerText.textContent = ov.answerText || "";
+    els.miniReasonWhyText.innerHTML = whyHtml;
     els.miniReasonSheet.classList.add("visible");
+
+    state.sliceInlineNotes[sIdx] = {
+      badge: `✍️ حل ${oIdx + 1}`,
+      answer: ov.answerText || "",
+      bodyHtml: whyHtml,
+      speakText: ov.answerText || ""
+    };
+    renderSliceInlineNote(sIdx);
   }
 
   function showMiniTranslationSheet(sIdx, item) {
     const sec = state.pageData.sections[sIdx];
     if (!sec || !item) return;
     state.activeReasonOverlay = { kind: "item", sIdx, item };
-    els.miniReasonBadge.textContent = `🌐 ترجمة فقرة ${item.num} — ${sec.label}`;
-    els.miniReasonAnswerText.textContent = item.en || "";
-    els.miniReasonWhyText.innerHTML = item.ar
+    const trHtml = item.ar
       ? `<strong style="color:#6ee7b7;">الترجمة:</strong> ${formatBidiText(item.ar)}`
       : (sec.arabicTranslation ? `<strong style="color:#6ee7b7;">الترجمة:</strong> ${formatBidiText(sec.arabicTranslation)}` : "");
+    els.miniReasonBadge.textContent = `🌐 ترجمة فقرة ${item.num} — ${sec.label}`;
+    els.miniReasonAnswerText.textContent = item.en || "";
+    els.miniReasonWhyText.innerHTML = trHtml;
     els.miniReasonSheet.classList.add("visible");
+
+    state.sliceInlineNotes[sIdx] = {
+      badge: `🌐 ترجمة فقرة ${item.num}`,
+      answer: item.en || "",
+      bodyHtml: trHtml,
+      speakText: item.en || ""
+    };
+    renderSliceInlineNote(sIdx);
   }
 
   function hideMiniReasonSheet() {
@@ -3869,6 +4563,195 @@
   }
 
   /* ============================================================
+     10B. RENDER CROPPED SECTION SLICES FEED (Mobile-First + Desktop Optional)
+     ============================================================ */
+  function buildSectionDetailsInnerHtml(sec, sIdx) {
+    const questionHeaderHtml = sec.questionHeader
+      ? `<div class="question-header-strip">
+           <div style="flex:1; min-width:160px;">
+             <span style="font-family:var(--font-ar-badge); font-size:0.74rem; color:#7dd3fc; display:block; margin-bottom:2px;">📌 رأس السؤال / التعليمة</span>
+             <div class="question-header-en">${escapeHtml(sec.questionHeader)}</div>
+           </div>
+           <button type="button" class="btn btn-sm btn-sky speak-header-btn" data-s-idx="${sIdx}" style="min-height:34px;">🗣️ رأس السؤال</button>
+         </div>`
+      : "";
+
+    const itemsList = sec.items && sec.items.length
+      ? sec.items
+      : splitIntoSentences(sec.cleanEnglishText).map((sent, i) => ({ num: i + 1, en: sent, ar: "" }));
+
+    const itemsHtml = itemsList.length
+      ? `<div class="english-reading-box">
+           <div class="reading-box-top">
+             <span class="sub-block-title">🎧 الجمل والفقرات (${itemsList.length})</span>
+             <button type="button" class="btn btn-sm btn-primary speak-full-section-btn" data-s-idx="${sIdx}" style="min-height:34px;">🔊 قراءة الكل</button>
+           </div>
+           <div class="items-list-stack">
+             ${itemsList.map((it, itIdx) => `
+               <div class="section-item-row">
+                 <span class="item-num-badge">${escapeHtml(String(it.num))}</span>
+                 <div class="item-texts">
+                   <span class="item-en-line">${escapeHtml(it.en)}</span>
+                   ${it.ar ? `<span class="item-ar-line">${formatBidiText(it.ar)}</span>` : ""}
+                 </div>
+                 <button type="button" class="speak-btn speak-single-item-btn" data-s-idx="${sIdx}" data-item-idx="${itIdx}" title="استمع للفقرة ${escapeHtml(String(it.num))}">🔊</button>
+               </div>
+             `).join("")}
+           </div>
+         </div>`
+      : "";
+
+    const expressionsHtml = sec.keyExpressions.length
+      ? `<div class="expressions-box">
+          <span class="sub-block-title" style="color:#e9d5ff;">🔑 مفردات وتعابير مهمة</span>
+          <div class="expressions-grid">
+            ${sec.keyExpressions.map(expr => `
+              <div class="expr-item">
+                <div>
+                  <span class="expr-en">${escapeHtml(expr.en)}</span>
+                  <span class="expr-ar">${formatBidiText(expr.ar)}</span>
+                </div>
+                <button type="button" class="speak-btn" data-speak-text="${escapeHtml(expr.en)}" title="استمع">🔊</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>`
+      : "";
+
+    const overlaysHtml = sec.overlays.length
+      ? `<div class="solutions-block">
+          <span class="sub-block-title" style="color:#6ee7b7;">✅ الحلول والتعليل (${sec.overlays.length})</span>
+          ${sec.overlays.map((ov, oIdx) => `
+            <div class="question-solution-item">
+              <div class="q-item-top" style="margin-bottom:4px;">
+                <div class="q-ref-text" style="font-size:0.9rem;">${formatBidiText(ov.questionRef || `السؤال ${oIdx + 1}`)}</div>
+              </div>
+              <div class="q-answer-box" style="margin-top:4px;">
+                <div class="q-answer-row">
+                  <span class="q-answer-val">${escapeHtml(ov.answerText)}</span>
+                  <button type="button" class="speak-btn" data-speak-text="${escapeHtml(ov.answerText)}" style="width:34px; height:34px;" title="استمع للإجابة">🔊</button>
+                </div>
+                ${ov.why ? `<div class="q-why-line"><strong style="color:#fde68a;">لماذا؟</strong> ${formatBidiText(ov.why)}</div>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>`
+      : "";
+
+    return `
+      ${questionHeaderHtml}
+      ${itemsHtml}
+      ${sec.arabicTranslation ? `
+        <div class="translation-box">
+          <span class="sub-block-title" style="color:#6ee7b7;">🌐 الترجمة العربية</span>
+          <p class="body-prose">${formatBidiText(sec.arabicTranslation)}</p>
+        </div>` : ""}
+      ${sec.explanation ? `
+        <div class="explanation-box">
+          <span class="sub-block-title" style="color:#fde68a;">💡 الشرح المبسط</span>
+          <p class="body-prose">${formatBidiText(sec.explanation)}</p>
+        </div>` : ""}
+      ${expressionsHtml}
+      ${overlaysHtml}
+    `;
+  }
+
+  function renderSlicesFeed() {
+    if (!els.slicesFeedList) return;
+    els.slicesPageTitle.innerHTML = formatBidiText(state.pageData.pageTitle);
+    if (els.slicesExitDesktopBtn) {
+      els.slicesExitDesktopBtn.style.display = state.desktopSlicesMode ? "inline-flex" : "none";
+    }
+
+    const sections = state.pageData.sections || [];
+    if (!sections.length) {
+      els.slicesFeedList.innerHTML = `<div class="translation-box" style="text-align:center;">لا توجد أقسام لعرضها حالياً. اضغط «➕ صفحة جديدة» لتفكيك صفحتك.</div>`;
+      return;
+    }
+
+    const natW = state.imageNaturalW || 800;
+    const natH = state.imageNaturalH || 1060;
+    const filterCss = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+    const opVal = String((state.overlayOpacity / 100).toFixed(2));
+
+    els.slicesFeedList.innerHTML = "";
+
+    sections.forEach((sec, sIdx) => {
+      const crop = sec.crop || { top: 0, bottom: 100 };
+      const span = Math.max(8, crop.bottom - crop.top);
+      const aspectH = (natH * (span / 100)).toFixed(2);
+      const canvasHeightPct = ((100 / span) * 100).toFixed(3);
+      const canvasTopPct = (-(crop.top / span) * 100).toFixed(3);
+
+      const isTunerOpen = Boolean(state.openCropTuner[sIdx]);
+      const isDetailsOpen = Boolean(state.openSliceDetails[sIdx]);
+      const shownInSec = sec.overlays.filter(ov => state.visibleOverlayIds.has(ov.id)).length;
+
+      const card = document.createElement("article");
+      card.id = `slice-card-${sIdx}`;
+      card.className = "slice-card";
+
+      const solveBtnHtml = sec.overlays.length
+        ? `<button type="button" class="btn btn-sm ${shownInSec > 0 ? "btn-primary" : "btn-amber"}" data-slice-action="solutions" data-s-idx="${sIdx}">✍️ الحلول (${shownInSec}/${sec.overlays.length})</button>`
+        : "";
+
+      card.innerHTML = `
+        <div class="slice-card-head">
+          <div class="slice-head-title">
+            <span class="slice-num-pill">${escapeHtml(String(sec.order))}</span>
+            <span class="slice-label-text">${formatBidiText(sec.label)}</span>
+          </div>
+          <button type="button" class="slice-crop-btn ${isTunerOpen ? "active" : ""}" data-slice-action="toggle-tuner" data-s-idx="${sIdx}" title="ضبط حدود قص هذا القسم">✂️ قص</button>
+        </div>
+
+        <div class="slice-crop-tuner ${isTunerOpen ? "open" : ""}">
+          <div class="crop-nudge-group">
+            <span>أعلى:</span>
+            <button type="button" class="crop-nudge-btn" data-crop-edge="top" data-crop-delta="-2.5" data-s-idx="${sIdx}" title="توسيع للأعلى">▲+</button>
+            <button type="button" class="crop-nudge-btn" data-crop-edge="top" data-crop-delta="2.5" data-s-idx="${sIdx}" title="تضييق من الأعلى">▼−</button>
+          </div>
+          <span class="en-text" style="font-size:0.74rem; color:#fde68a;">${Math.round(crop.top)}%–${Math.round(crop.bottom)}%</span>
+          <div class="crop-nudge-group">
+            <span>أسفل:</span>
+            <button type="button" class="crop-nudge-btn" data-crop-edge="bottom" data-crop-delta="-2.5" data-s-idx="${sIdx}" title="تضييق من الأسفل">▲−</button>
+            <button type="button" class="crop-nudge-btn" data-crop-edge="bottom" data-crop-delta="2.5" data-s-idx="${sIdx}" title="توسيع للأسفل">▼+</button>
+          </div>
+        </div>
+
+        <div class="slice-img-window" style="aspect-ratio:${natW} / ${aspectH};">
+          <div class="slice-full-canvas" style="height:${canvasHeightPct}%; top:${canvasTopPct}%;">
+            <img class="slice-book-img" src="${escapeHtml(state.imageUrl)}" alt="${escapeHtml(sec.label)}" style="filter:${filterCss};" />
+            <div class="slice-overlays-layer" style="--overlay-opacity:${opVal};"></div>
+          </div>
+        </div>
+
+        <div class="slice-action-bar">
+          <button type="button" class="btn btn-sm btn-sky" data-slice-action="audio" data-s-idx="${sIdx}">🎧 استماع</button>
+          <button type="button" class="btn btn-sm ${isDetailsOpen ? "btn-amber" : ""}" data-slice-action="toggle-details" data-s-idx="${sIdx}">${isDetailsOpen ? "🙈 إخفاء الشرح" : "🌐 ترجمة وشرح"}</button>
+          ${solveBtnHtml}
+        </div>
+
+        <div id="slice-inline-note-${sIdx}" class="slice-inline-note"></div>
+
+        <div id="slice-details-${sIdx}" class="slice-details-drawer ${isDetailsOpen ? "open" : ""}">
+          ${buildSectionDetailsInnerHtml(sec, sIdx)}
+        </div>
+      `;
+
+      const layer = card.querySelector(".slice-overlays-layer");
+      sec.overlays.forEach((ov, oIdx) => {
+        const ovEl = createAnswerOverlayElement(ov, sIdx, oIdx, true);
+        layer.appendChild(ovEl);
+      });
+
+      els.slicesFeedList.appendChild(card);
+      if (state.sliceInlineNotes[sIdx]) {
+        renderSliceInlineNote(sIdx);
+      }
+    });
+  }
+
+  /* ============================================================
      11. RENDER BOTTOM CURTAIN (Extra Notes + Ask Anything)
      ============================================================ */
   function renderBottomCurtainNotes() {
@@ -3879,6 +4762,10 @@
 
     const totalNotes = (pb.needed && pb.quickReminder ? 1 : 0) + mistakes.length + tips.length;
     els.extraNotesCountBadge.textContent = String(totalNotes);
+    if (els.mobileNotesBadge) {
+      els.mobileNotesBadge.textContent = String(totalNotes);
+      els.mobileNotesBadge.style.display = totalNotes > 0 ? "inline-flex" : "none";
+    }
 
     const blocks = [];
 
@@ -3928,6 +4815,7 @@
     els.bottomCurtainHandle.setAttribute("aria-expanded", String(state.bottomCurtainOpen));
     els.bottomCurtainArrow.textContent = state.bottomCurtainOpen ? "🔽" : "🔼";
     els.bottomCurtainStateText.textContent = state.bottomCurtainOpen ? "اسحب لأسفل أو اضغط للإغلاق" : "اسحب أو اضغط للفتح";
+    syncMobileBottomNav();
   }
 
   function copyStudentQuestionWithPage() {
@@ -3961,8 +4849,20 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   }
 
   /* ============================================================
-     12. MOBILE VIEW SWITCHER & MINI-PREVIEW
+     12. MOBILE VIEW SWITCHER, BOTTOM NAV & DESKTOP SLICES MODE
      ============================================================ */
+  function syncMobileBottomNav() {
+    if (!els.mobileBottomNav) return;
+    const studioOpen = els.studioCurtain.classList.contains("open");
+    let activeKey = state.mobileMode === "book" ? "book" : "slices";
+    if (state.bottomCurtainOpen) activeKey = "notes";
+    else if (studioOpen && window.innerWidth < 900) activeKey = "studio";
+
+    els.mobileBottomNav.querySelectorAll(".mnav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mnav === activeKey);
+    });
+  }
+
   function setMobileMode(mode) {
     state.mobileMode = mode;
     els.workspaceGrid.setAttribute("data-mobile-view", mode);
@@ -3978,6 +4878,31 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     } else if (showMini) {
       els.mobileMiniPreview.classList.remove("collapsed");
     }
+    syncMobileBottomNav();
+  }
+
+  function setDesktopSlicesMode(enabled) {
+    state.desktopSlicesMode = Boolean(enabled);
+    els.workspaceGrid.classList.toggle("desktop-slices-mode", state.desktopSlicesMode);
+    if (els.slicesExitDesktopBtn) {
+      els.slicesExitDesktopBtn.style.display = state.desktopSlicesMode ? "inline-flex" : "none";
+    }
+    if (els.desktopSliceToggleBtn) {
+      els.desktopSliceToggleBtn.classList.toggle("is-active", state.desktopSlicesMode);
+    }
+  }
+
+  function openMobileSettingsModal() {
+    if (!els.mobileSettingsModal) return;
+    syncVoiceSelectMirrors();
+    if (els.mSpeedBtn) els.mSpeedBtn.textContent = `⚡ السرعة: ${state.speechRate}x`;
+    applyVisionTransforms();
+    els.mobileSettingsModal.classList.add("open");
+  }
+
+  function closeMobileSettingsModal() {
+    if (!els.mobileSettingsModal) return;
+    els.mobileSettingsModal.classList.remove("open");
   }
 
   /* ============================================================
@@ -3993,7 +4918,9 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   }
 
   function updateSavedCountBadge() {
-    els.savedCountBadge.textContent = String(getSavedPages().length);
+    const countStr = String(getSavedPages().length);
+    els.savedCountBadge.textContent = countStr;
+    if (els.mobileSavedCount) els.mobileSavedCount.textContent = countStr;
   }
 
   function createCompressedImageSnapshot() {
@@ -4093,6 +5020,9 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     state.pageData = normalizePageData(item.data);
     state.visibleOverlayIds = getAllOverlayIds(state.pageData);
     state.revealedOverrides = {};
+    state.openSliceDetails = {};
+    state.openCropTuner = {};
+    state.sliceInlineNotes = {};
     state.dragMode = false;
 
     if (item.imageDataUrl) {
@@ -4204,8 +5134,21 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
 
     if (action === "jump-card") {
       closeBookPopover();
+      const inSlices = (window.innerWidth < 900 && state.mobileMode === "slices") || (window.innerWidth >= 900 && state.desktopSlicesMode);
+      if (inSlices) {
+        state.openSliceDetails[sIdx] = true;
+        renderSlicesFeed();
+        const sliceCard = document.getElementById(`slice-card-${sIdx}`);
+        if (sliceCard) sliceCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       if (window.innerWidth < 900 && state.mobileMode === "book") {
-        setMobileMode("split");
+        setMobileMode("slices");
+        state.openSliceDetails[sIdx] = true;
+        renderSlicesFeed();
+        const sliceCard = document.getElementById(`slice-card-${sIdx}`);
+        if (sliceCard) sliceCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
       }
       focusSectionCard(sIdx);
       return;
@@ -4291,10 +5234,18 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   els.miniReasonJumpBtn.addEventListener("click", () => {
     const active = state.activeReasonOverlay;
     if (!active) return;
-    if (window.innerWidth < 900 && state.mobileMode === "book") {
-      setMobileMode("split");
+    if (window.innerWidth < 900) {
+      setMobileMode("slices");
+      state.openSliceDetails[active.sIdx] = true;
+      renderSlicesFeed();
+      const sliceCard = document.getElementById(`slice-card-${active.sIdx}`);
+      if (sliceCard) sliceCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
     }
     focusSectionCard(active.sIdx, active.ov ? active.ov.id : undefined);
+  });
+  els.voiceSelect.addEventListener("change", () => {
+    if (els.mVoiceSelect) els.mVoiceSelect.value = els.voiceSelect.value;
   });
 
   // Input Studio Events
@@ -4371,11 +5322,15 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       state.pageData = normalizePageData(parsed);
       state.visibleOverlayIds = getAllOverlayIds(state.pageData);
       state.revealedOverrides = {};
+      state.openSliceDetails = {};
+      state.openCropTuner = {};
+      state.sliceInlineNotes = {};
       state.dragMode = false;
       state.allCardsExpanded = true;
       renderAll();
       toggleStudio(false);
-      showToast("🚀 تم تفكيك الصفحة بنجاح! المس 🎧 للاستماع أو ✍️ للتحكم بالحلول.");
+      syncMobileBottomNav();
+      showToast("🚀 تم تفكيك الصفحة بنجاح! كل قسم جاهز مقصوصاً للاستماع والحل.");
       els.workspaceGrid.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       showToast("⚠️ " + err.message);
@@ -4391,12 +5346,18 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     state.imageUrl = DEMO_IMG_URL;
     state.imageFile = null;
     state.imageIsDemo = true;
+    state.imageNaturalW = 800;
+    state.imageNaturalH = 1060;
     state.revealedOverrides = {};
+    state.openSliceDetails = {};
+    state.openCropTuner = {};
+    state.sliceInlineNotes = {};
     state.dragMode = false;
     els.uploadPreviewChip.classList.remove("visible");
     applyBookImageSource(DEMO_IMG_URL);
     renderAll();
     toggleStudio(false);
+    syncMobileBottomNav();
     showToast("✨ تم تحميل الصفحة التجريبية التفاعلية!");
   });
 
@@ -4440,21 +5401,24 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     { key: "box", label: "▭ مربع", toast: "▭ نمط تحديد الاختيارات: مربع شفاف" },
     { key: "underline", label: "▁ خط", toast: "▁ نمط تحديد الاختيارات: خط تحت الإجابة" }
   ];
-  els.choiceStyleBtn.addEventListener("click", () => {
+  function cycleChoiceStyle() {
     const curIdx = CHOICE_STYLES.findIndex(s => s.key === state.choiceMarkerStyle);
     const next = CHOICE_STYLES[(curIdx + 1) % CHOICE_STYLES.length];
     state.choiceMarkerStyle = next.key;
     els.choiceStyleBtn.textContent = next.label;
+    if (els.mChoiceStyleBtn) els.mChoiceStyleBtn.textContent = next.label;
     renderOverlays();
     showToast(next.toast);
-  });
+  }
+  els.choiceStyleBtn.addEventListener("click", cycleChoiceStyle);
 
-  els.toggleDragModeBtn.addEventListener("click", () => {
+  function toggleDragModeAction() {
     closeBookPopover();
     state.dragMode = !state.dragMode;
     renderOverlays();
     showToast(state.dragMode ? "✋ اسحب أي حل أو أيقونة 🎧 / ✍️ لمكانها الدقيق فوق الصورة" : "✔ تم تثبيت أماكن الشارات بنجاح");
-  });
+  }
+  els.toggleDragModeBtn.addEventListener("click", toggleDragModeAction);
 
   els.finishDragBtn.addEventListener("click", () => {
     state.dragMode = false;
@@ -4503,18 +5467,16 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     applyVisionTransforms();
   });
 
-  els.resetVisionBtn.addEventListener("click", () => {
+  function resetVisionDefaults() {
     state.overlayOpacity = 88;
     state.brightness = 100;
     state.contrast = 100;
     state.zoom = 1;
     state.rotation = 0;
-    els.opacitySlider.value = "88";
-    els.brightnessSlider.value = "100";
-    els.contrastSlider.value = "100";
     applyVisionTransforms();
     showToast("↺ تمت إعادة إعدادات الرؤية والشفافية للوضع الافتراضي");
-  });
+  }
+  els.resetVisionBtn.addEventListener("click", resetVisionDefaults);
 
   // Cards Panel Delegated Events
   els.savePageBtn.addEventListener("click", saveCurrentPage);
@@ -4678,6 +5640,209 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       if (els.bookFloatingPopover.classList.contains("open")) closeBookPopover();
       if (state.bottomCurtainOpen) setBottomCurtainOpen(false);
       if (els.libraryModal.classList.contains("open")) closeLibraryModal();
+      if (els.mobileSettingsModal && els.mobileSettingsModal.classList.contains("open")) closeMobileSettingsModal();
+    }
+  });
+
+  // Slices Feed Delegated Events (Crop Tuner, Audio, Translation Drawer, Solutions, Inline Notes)
+  els.slicesFeedList.addEventListener("click", (e) => {
+    const nudgeBtn = e.target.closest(".crop-nudge-btn");
+    if (nudgeBtn) {
+      const sIdx = Number(nudgeBtn.dataset.sIdx);
+      const edge = nudgeBtn.dataset.cropEdge;
+      const delta = Number(nudgeBtn.dataset.cropDelta);
+      const sec = state.pageData.sections[sIdx];
+      if (!sec) return;
+      if (!sec.crop) sec.crop = { top: 0, bottom: 100 };
+      if (edge === "top") {
+        sec.crop.top = Math.max(0, Math.min(sec.crop.bottom - 8, Number((sec.crop.top + delta).toFixed(1))));
+      } else if (edge === "bottom") {
+        sec.crop.bottom = Math.min(100, Math.max(sec.crop.top + 8, Number((sec.crop.bottom + delta).toFixed(1))));
+      }
+      renderSlicesFeed();
+      return;
+    }
+
+    const sliceActionBtn = e.target.closest("[data-slice-action]");
+    if (sliceActionBtn) {
+      const action = sliceActionBtn.dataset.sliceAction;
+      const sIdx = Number(sliceActionBtn.dataset.sIdx);
+      if (action === "toggle-tuner") {
+        state.openCropTuner[sIdx] = !state.openCropTuner[sIdx];
+        renderSlicesFeed();
+        return;
+      }
+      if (action === "toggle-details") {
+        state.openSliceDetails[sIdx] = !state.openSliceDetails[sIdx];
+        renderSlicesFeed();
+        return;
+      }
+      if (action === "audio") {
+        openAudioPopover(sIdx, sliceActionBtn);
+        return;
+      }
+      if (action === "solutions") {
+        openSolutionsPopover(sIdx, sliceActionBtn);
+        return;
+      }
+      if (action === "close-note") {
+        delete state.sliceInlineNotes[sIdx];
+        renderSliceInlineNote(sIdx);
+        return;
+      }
+    }
+
+    const speakHeaderBtn = e.target.closest(".speak-header-btn");
+    if (speakHeaderBtn) {
+      const sIdx = Number(speakHeaderBtn.dataset.sIdx);
+      const sec = state.pageData.sections[sIdx];
+      if (sec && sec.questionHeader) {
+        speakEnglish(sec.questionHeader, null, `رأس القسم ${sec.order}`);
+      }
+      return;
+    }
+
+    const fullBtn = e.target.closest(".speak-full-section-btn");
+    if (fullBtn) {
+      readSectionItems(Number(fullBtn.dataset.sIdx), false);
+      return;
+    }
+
+    const singleItemBtn = e.target.closest(".speak-single-item-btn");
+    if (singleItemBtn) {
+      const sIdx = Number(singleItemBtn.dataset.sIdx);
+      const itemIdx = Number(singleItemBtn.dataset.itemIdx);
+      const sec = state.pageData.sections[sIdx];
+      const it = sec && sec.items && sec.items[itemIdx];
+      if (it && it.en) {
+        const rowEl = singleItemBtn.closest(".section-item-row");
+        playSpeechQueue([{
+          text: it.en,
+          label: `القسم ${sec.order} — فقرة ${it.num}`,
+          sIdx,
+          itemNum: it.num,
+          highlightEl: rowEl
+        }]);
+      }
+      return;
+    }
+
+    const speakBtn = e.target.closest("[data-speak-text]");
+    if (speakBtn) {
+      speakEnglish(speakBtn.dataset.speakText, null, "نطق سريع");
+    }
+  });
+
+  // Slices Top Bar & Desktop Slices Toggle
+  if (els.slicesSaveBtn) els.slicesSaveBtn.addEventListener("click", saveCurrentPage);
+  if (els.desktopSliceToggleBtn) {
+    els.desktopSliceToggleBtn.addEventListener("click", () => setDesktopSlicesMode(!state.desktopSlicesMode));
+  }
+  if (els.slicesExitDesktopBtn) {
+    els.slicesExitDesktopBtn.addEventListener("click", () => setDesktopSlicesMode(false));
+  }
+
+  // Mobile Slim Top Bar & Native Bottom Nav
+  if (els.mobileReadAllBtn) els.mobileReadAllBtn.addEventListener("click", readFullPage);
+  if (els.mobileLibraryBtn) els.mobileLibraryBtn.addEventListener("click", openLibraryModal);
+  if (els.mobileSettingsBtn) els.mobileSettingsBtn.addEventListener("click", openMobileSettingsModal);
+  if (els.mobileBookToolsBtn) els.mobileBookToolsBtn.addEventListener("click", openMobileSettingsModal);
+
+  if (els.mobileBottomNav) {
+    els.mobileBottomNav.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mnav-btn");
+      if (!btn) return;
+      const target = btn.dataset.mnav;
+      closeBookPopover();
+
+      if (target === "slices") {
+        setBottomCurtainOpen(false);
+        toggleStudio(false);
+        setMobileMode("slices");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "book") {
+        setBottomCurtainOpen(false);
+        toggleStudio(false);
+        setMobileMode("book");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "notes") {
+        setBottomCurtainOpen(!state.bottomCurtainOpen);
+      } else if (target === "studio") {
+        setBottomCurtainOpen(false);
+        const nowOpen = !els.studioCurtain.classList.contains("open");
+        toggleStudio(nowOpen);
+        syncMobileBottomNav();
+        if (nowOpen) {
+          els.studioCurtain.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
+
+  // Unified Mobile Settings Modal Bindings
+  if (els.closeMobileSettingsBtn) els.closeMobileSettingsBtn.addEventListener("click", closeMobileSettingsModal);
+  if (els.mobileSettingsModal) {
+    els.mobileSettingsModal.addEventListener("click", (e) => {
+      if (e.target === els.mobileSettingsModal) closeMobileSettingsModal();
+    });
+  }
+  if (els.mVoiceSelect) {
+    els.mVoiceSelect.addEventListener("change", (e) => {
+      els.voiceSelect.value = e.target.value;
+    });
+  }
+  if (els.mSpeedBtn) els.mSpeedBtn.addEventListener("click", toggleSpeechRate);
+  if (els.mSampleVoiceBtn) {
+    els.mSampleVoiceBtn.addEventListener("click", () => {
+      speakEnglish("Welcome to Page Decoder! Tap any headphones icon to listen clearly.", null, "عينة صوتية");
+      showToast("🎧 جاري تشغيل العينة الصوتية...");
+    });
+  }
+  if (els.mChoiceStyleBtn) els.mChoiceStyleBtn.addEventListener("click", cycleChoiceStyle);
+  if (els.mToggleDragBtn) {
+    els.mToggleDragBtn.addEventListener("click", () => {
+      closeMobileSettingsModal();
+      if (window.innerWidth < 900 && state.mobileMode !== "book") {
+        setMobileMode("book");
+      }
+      toggleDragModeAction();
+    });
+  }
+  if (els.mOpacitySlider) {
+    els.mOpacitySlider.addEventListener("input", (e) => {
+      state.overlayOpacity = Number(e.target.value);
+      applyVisionTransforms();
+    });
+  }
+  if (els.mBrightnessSlider) {
+    els.mBrightnessSlider.addEventListener("input", (e) => {
+      state.brightness = Number(e.target.value);
+      applyVisionTransforms();
+    });
+  }
+  if (els.mContrastSlider) {
+    els.mContrastSlider.addEventListener("input", (e) => {
+      state.contrast = Number(e.target.value);
+      applyVisionTransforms();
+    });
+  }
+  if (els.mRotateBtn) {
+    els.mRotateBtn.addEventListener("click", () => {
+      state.rotation = (state.rotation + 90) % 360;
+      applyVisionTransforms();
+      showToast(`↻ التدوير: ${state.rotation}°`);
+    });
+  }
+  if (els.mResetVisionBtn) els.mResetVisionBtn.addEventListener("click", resetVisionDefaults);
+
+  // Capture real uploaded image aspect ratio so cropped slices align with 0px drift
+  els.bookImage.addEventListener("load", () => {
+    const nw = els.bookImage.naturalWidth;
+    const nh = els.bookImage.naturalHeight;
+    if (nw > 0 && nh > 0 && (nw !== state.imageNaturalW || nh !== state.imageNaturalH)) {
+      state.imageNaturalW = nw;
+      state.imageNaturalH = nh;
+      renderSlicesFeed();
     }
   });
 
@@ -4759,8 +5924,13 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   /* ============================================================
      15. INITIALIZE APP
      ============================================================ */
+  setMobileMode("slices");
+  if (window.innerWidth < 900) {
+    toggleStudio(false);
+  }
   applyBookImageSource(state.imageUrl);
   renderAll();
+  syncMobileBottomNav();
 })();
 </script>
 </body>
