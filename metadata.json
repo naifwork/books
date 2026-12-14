@@ -1,0 +1,6 @@
+{
+  "name": "مفكّك الصفحات | Page Decoder",
+  "description": "قراءة، ترجمة، شرح، وحلول تفاعلية فوق صفحة الكتاب — تطبيق تعليمي تفاعلي ضمن معمل اللغة الإنجليزية التفاعلي ELAP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

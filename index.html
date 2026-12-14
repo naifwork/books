@@ -1,0 +1,4767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مفكّك الصفحات | معمل اللغة الإنجليزية التفاعلي</title>
+  <meta name="description" content="قراءة، ترجمة، شرح، وحلول تفاعلية فوق صفحة الكتاب — تطبيق تعليمي تفاعلي ضمن معمل اللغة الإنجليزية التفاعلي ELAP." />
+  <meta property="og:title" content="مفكّك الصفحات | معمل اللغة الإنجليزية التفاعلي" />
+  <meta property="og:description" content="قراءة، ترجمة، شرح، وحلول تفاعلية فوق صفحة الكتاب — يعمل محلياً دون أي API خارجي." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Alyamama:wght@300..800&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       ELAP Visual Identity — Cloned verbatim from غرفة القواعد3.html
+       ============================================================ */
+    :root {
+      --bg-dark: #05130e;
+      --bg-card: rgba(11, 38, 29, 0.72);
+      --bg-card-solid: #0a241b;
+      --bg-elevated: rgba(16, 52, 40, 0.85);
+      --border-emerald: rgba(16, 185, 129, 0.25);
+      --border-bright: rgba(52, 211, 153, 0.5);
+      --emerald-main: #10b981;
+      --emerald-light: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+
+      /* Grammar Semantic Colors */
+      --c-subj: #38bdf8;
+      --c-subj-bg: rgba(56, 189, 248, 0.14);
+      --c-aux: #fbbf24;
+      --c-aux-bg: rgba(251, 191, 36, 0.15);
+      --c-verb: #34d399;
+      --c-verb-bg: rgba(52, 211, 153, 0.15);
+      --c-obj: #c084fc;
+      --c-obj-bg: rgba(192, 132, 252, 0.15);
+      --c-prep: #fb7185;
+      --c-prep-bg: rgba(251, 113, 133, 0.14);
+      --c-err: #f87171;
+      --c-err-bg: rgba(248, 113, 113, 0.14);
+
+      /* Fonts */
+      --font-ar-main: 'Alyamama', sans-serif;
+      --font-ar-badge: 'Baloo Bhaijaan 2', sans-serif;
+      --font-en: 'ABeeZee', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-ar-main);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #040f0b 0%, #071b14 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 15.5px;
+      line-height: 1.75;
+      padding-bottom: 104px; /* Ample clearance for the fixed bottom curtain */
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #040e0a; }
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.6); }
+
+    /* Isolated English Typography & Chips */
+    .en-text, bdi[dir="ltr"] { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; }
+    .en-italic { font-family: var(--font-en); font-style: italic; direction: ltr; unicode-bidi: isolate; }
+    .en-chip {
+      display: inline-block; font-family: var(--font-en); direction: ltr; unicode-bidi: isolate;
+      background: rgba(14, 116, 144, 0.34); border: 1px solid rgba(103, 232, 249, 0.55);
+      color: #ecfeff; padding: 1px 10px; border-radius: 8px; font-size: 0.92em; font-weight: 400;
+      margin: 0 3px; vertical-align: baseline; letter-spacing: 0.25px;
+      box-shadow: 0 2px 8px rgba(6, 182, 212, 0.18);
+    }
+
+    .ar-badge-font, .btn, .studio-step-badge, .type-badge, .switch-btn, .curtain-pill {
+      font-family: var(--font-ar-badge);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 14px;
+    }
+    @media (min-width: 900px) {
+      .container { padding: 18px 22px; }
+    }
+
+    /* ============================================================
+       Header (Cloned from غرفة القواعد3.html)
+       ============================================================ */
+    .app-header {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-emerald);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .brand-area { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.2));
+      border: 1px solid var(--border-bright);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+    .brand-title h1 { font-size: 1.38rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; line-height: 1.25; }
+    .brand-title p { font-size: 0.85rem; color: var(--text-secondary); opacity: 0.9; line-height: 1.45; }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-control-box {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(5, 19, 14, 0.75);
+      border: 1px solid var(--border-emerald);
+      padding: 5px 10px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .voice-control-box label { font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap; }
+
+    select, input[type="text"], textarea {
+      font-family: var(--font-ar-main);
+      background: rgba(4, 15, 11, 0.88);
+      color: #fff;
+      border: 1px solid var(--border-emerald);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--emerald-light);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .voice-select {
+      max-width: 175px;
+      min-height: 36px;
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      padding: 5px 9px;
+    }
+    .speed-btn {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald-light);
+      border: 1px solid var(--border-emerald);
+      border-radius: 8px;
+      padding: 5px 10px;
+      min-height: 36px;
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .speed-btn:hover { background: rgba(16, 185, 129, 0.28); color: #fff; }
+
+    .sample-voice-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 5px 10px;
+      min-height: 36px;
+      font-family: var(--font-ar-badge);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .sample-voice-btn:hover { background: rgba(56, 189, 248, 0.3); color: #fff; }
+
+    /* Buttons (Mobile-first >= 44px touch targets on mobile) */
+    .btn {
+      font-family: var(--font-ar-badge);
+      border: 1px solid var(--border-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { background: rgba(16, 185, 129, 0.25); border-color: var(--emerald-light); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      color: #03150e;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); color: #02110b; }
+
+    .btn-amber {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .btn-amber:hover { background: rgba(251, 191, 36, 0.28); color: #fff; }
+
+    .btn-sky {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .btn-sky:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+
+    .btn-purple {
+      background: rgba(192, 132, 252, 0.16);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+    }
+    .btn-purple:hover { background: rgba(192, 132, 252, 0.28); color: #fff; }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.26); color: #fff; }
+
+    .btn.is-active {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.22));
+      border-color: #fbbf24;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
+
+    @media (max-width: 899px) {
+      .container { padding: 10px 10px; }
+      .app-header { padding: 11px 12px; border-radius: 16px; gap: 9px; margin-bottom: 10px; }
+      .brand-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .brand-title h1 { font-size: 1.15rem; }
+      .brand-title p { font-size: 0.78rem; }
+      .header-controls { width: 100%; gap: 7px; }
+      .voice-control-box { width: 100%; justify-content: space-between; padding: 4px 8px; gap: 6px; }
+      .voice-select { flex: 1; max-width: none; min-width: 110px; font-size: 0.78rem; }
+      .header-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
+      .header-quick-actions .btn { min-height: 42px; font-size: 0.86rem; padding: 7px 10px; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 8px 7px; }
+      .curtain-header { padding: 11px 13px; }
+      .curtain-body { padding: 12px 11px; }
+      .studio-box { padding: 12px; }
+      .quick-copy-row { gap: 7px; }
+      .quick-copy-row .btn { font-size: 0.86rem; padding: 8px 10px; }
+    }
+    @media (min-width: 900px) {
+      .header-quick-actions { display: flex; align-items: center; gap: 8px; }
+      .btn { min-height: 40px; }
+    }
+
+    /* ============================================================
+       1. Quick Input Studio Curtain
+       ============================================================ */
+    .curtain-wrapper {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-emerald);
+      border-radius: 20px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+    .curtain-header {
+      padding: 13px 18px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: rgba(16, 185, 129, 0.08);
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+    .curtain-wrapper.open .curtain-header { border-bottom-color: var(--border-emerald); }
+    .curtain-header-title {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-weight: 700; font-size: 0.98rem; color: var(--emerald-light);
+    }
+    .curtain-hint {
+      font-family: var(--font-ar-badge);
+      font-size: 0.8rem;
+      background: rgba(16, 185, 129, 0.18);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: var(--text-secondary);
+    }
+    .curtain-body { padding: 16px 18px; display: none; }
+    .curtain-wrapper.open .curtain-body { display: block; animation: fadeSlide 0.25s ease; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .studio-grid { grid-template-columns: 1fr 1.1fr; gap: 18px; }
+    }
+
+    .studio-box {
+      background: rgba(4, 16, 12, 0.68);
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .studio-step-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 700; color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 3px 12px; border-radius: 99px; width: fit-content;
+    }
+
+    /* Dropzone */
+    .upload-dropzone {
+      border: 2px dashed rgba(52, 211, 153, 0.42);
+      border-radius: 14px;
+      padding: 16px 14px;
+      background: rgba(16, 185, 129, 0.06);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 118px;
+      position: relative;
+    }
+    .upload-dropzone:hover, .upload-dropzone.drag-over {
+      border-color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .upload-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .upload-preview-chip {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(5, 22, 16, 0.9);
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      padding: 8px 12px;
+      width: 100%;
+    }
+    .upload-preview-chip.visible { display: flex; }
+    .upload-thumb {
+      width: 44px; height: 54px; object-fit: cover; border-radius: 8px;
+      border: 1px solid var(--border-emerald); flex-shrink: 0;
+    }
+    .quick-copy-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .json-textarea {
+      width: 100%;
+      min-height: 148px;
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.84rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .json-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .json-actions-row .btn-primary { flex: 1; min-width: 180px; }
+
+    /* ============================================================
+       Mobile Sticky Switcher & Collapsible Mini-Preview (< 900px)
+       ============================================================ */
+    .mobile-sticky-dock {
+      display: none;
+    }
+    @media (max-width: 899px) {
+      .mobile-sticky-dock {
+        display: block;
+        position: sticky;
+        top: 6px;
+        z-index: 420;
+        margin-bottom: 14px;
+      }
+      .mobile-switcher-bar {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(6, 24, 18, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border-bright);
+        border-radius: 14px;
+        padding: 4px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .switch-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        white-space: nowrap;
+        transition: 0.18s ease;
+      }
+      .switch-btn.active {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.24));
+        border-color: var(--emerald-light);
+        color: #fff;
+        box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25);
+      }
+
+      /* Sticky Mini-Preview */
+      .mobile-mini-preview {
+        display: none;
+        margin-top: 7px;
+        background: rgba(5, 20, 15, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border-emerald);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      }
+      .mobile-mini-preview.visible { display: block; }
+      .mini-preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 10px;
+        background: rgba(16, 185, 129, 0.1);
+        border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+      }
+      .mini-preview-body {
+        max-height: 220px;
+        overflow: auto;
+        padding: 6px;
+        text-align: center;
+        background: #030e0a;
+      }
+      .mobile-mini-preview.collapsed .mini-preview-body { display: none; }
+      .mobile-mini-preview.collapsed .mini-preview-bar { border-bottom-color: transparent; }
+
+      .mini-stage-wrap {
+        position: relative;
+        display: inline-block;
+        width: min(100%, 300px);
+        container-type: inline-size;
+      }
+      .mini-stage-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ============================================================
+       Main Workspace Grid (Mobile single / Desktop 1.05fr 1.15fr)
+       ============================================================ */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .live-book-column, .cards-column { min-width: 0; }
+    @media (min-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1.05fr 1.15fr;
+        gap: 20px;
+      }
+      .live-book-column {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100vh - 82px);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .live-book-column .panel-head,
+      .live-book-column .book-toolbar,
+      .live-book-column .vision-sliders-bar,
+      .live-book-column .drag-mode-banner {
+        flex-shrink: 0;
+      }
+      .live-book-column .book-viewport {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overscroll-behavior: contain;
+      }
+      .live-book-column .mini-reason-sheet {
+        max-height: 26vh;
+        overflow-y: auto;
+        flex-shrink: 0;
+      }
+    }
+    @media (max-width: 899px) {
+      .workspace-grid[data-mobile-view="book"] .cards-column { display: none; }
+      .workspace-grid[data-mobile-view="cards"] .live-book-column { display: none; }
+      .workspace-grid[data-mobile-view="split"] .live-book-column { display: none; }
+    }
+
+    .board-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-emerald);
+      border-radius: 18px;
+      padding: 12px 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+    }
+    @media (min-width: 900px) {
+      .board-card { padding: 20px; border-radius: 22px; }
+    }
+
+    /* ============================================================
+       2. Live Book Panel (Book Image + Toolbar + Draggable Overlays)
+       ============================================================ */
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-head h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Horizontally scrollable touch-friendly toolbar */
+    .book-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      background: rgba(4, 15, 11, 0.78);
+      border: 1px solid var(--border-emerald);
+      border-radius: 14px;
+    }
+    .book-toolbar::-webkit-scrollbar { height: 5px; }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+
+    .vision-sliders-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: rgba(4, 15, 11, 0.6);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 12px;
+    }
+    .slider-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .slider-group input[type="range"] {
+      width: 88px;
+      accent-color: var(--emerald-light);
+      cursor: pointer;
+    }
+    .slider-val {
+      font-family: var(--font-en);
+      font-variant-numeric: tabular-nums;
+      color: var(--emerald-light);
+      min-width: 38px;
+      font-size: 0.78rem;
+    }
+
+    .drag-mode-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 13px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      font-size: 0.86rem;
+    }
+    .drag-mode-banner.visible { display: flex; }
+
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      max-height: 76vh;
+      overflow: auto;
+      border-radius: 14px;
+      background: #030d09;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 600px) {
+      .book-viewport { padding: 3px; border-radius: 11px; max-height: 78vh; }
+    }
+    .book-canvas-sizer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.18s ease;
+      width: 100%;
+    }
+    .book-stage-inner {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      container-type: inline-size;
+      transform-origin: center center;
+      transition: transform 0.22s ease;
+      user-select: none;
+    }
+    .book-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 9px;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Interactive Overlay Layer (Proportional cqw scaling + customizable transparency) */
+    #overlaysLayer, .mini-overlays-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      --overlay-opacity: 0.88;
+    }
+
+    /* Audio Reading Pins — Compact & Translucent */
+    .audio-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: clamp(22px, 4.7cqw, 32px);
+      height: clamp(22px, 4.7cqw, 32px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(2, 132, 199, 0.78);
+      background: rgba(2, 132, 199, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #0369a1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(10px, 2cqw, 14px);
+      cursor: pointer;
+      opacity: var(--overlay-opacity);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+      z-index: 15;
+    }
+    .audio-pin:hover {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.12);
+      background: rgba(14, 165, 233, 0.82);
+      color: #fff;
+    }
+    .audio-pin.active-pin {
+      opacity: 1;
+      background: rgba(14, 165, 233, 0.9);
+      border-color: #fff;
+      color: #fff;
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.32);
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+    .audio-pin-order {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: clamp(13px, 2.3cqw, 16px);
+      height: clamp(13px, 2.3cqw, 16px);
+      border-radius: 50%;
+      background: rgba(2, 132, 199, 0.92);
+      border: 1px solid #e0f2fe;
+      color: #fff;
+      font-family: var(--font-en);
+      font-size: clamp(8px, 1.3cqw, 10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Solutions Control Pin (✍️) — Opens Smart Solutions Popover */
+    .solution-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: clamp(24px, 5cqw, 34px);
+      height: clamp(24px, 5cqw, 34px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(5, 150, 105, 0.88);
+      background: rgba(16, 185, 129, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #064e3b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(11px, 2.1cqw, 15px);
+      cursor: pointer;
+      opacity: var(--overlay-opacity);
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+      z-index: 16;
+    }
+    .solution-pin:hover, .solution-pin.active-pin {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.13);
+      background: rgba(16, 185, 129, 0.86);
+      border-color: #ecfdf5;
+      color: #fff;
+      box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.34);
+    }
+    .solution-pin-count {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      min-width: clamp(13px, 2.3cqw, 17px);
+      height: clamp(13px, 2.3cqw, 17px);
+      padding: 0 3px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.95);
+      border: 1px solid #fef3c7;
+      color: #1c1002;
+      font-family: var(--font-en);
+      font-size: clamp(8px, 1.3cqw, 10px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Answer Overlays — Translucent & Readable Over Printed Book Paper */
+    .answer-overlay {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 20;
+      opacity: var(--overlay-opacity);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, background 0.16s ease;
+      max-width: 82%;
+      text-align: center;
+    }
+    .answer-overlay.hidden-solution {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    /* Text Fill-in-the-Blank: Translucent highlighter-ink style (shows blank line underneath) */
+    .overlay-type-text {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: rgba(16, 185, 129, 0.16);
+      backdrop-filter: blur(1.2px);
+      -webkit-backdrop-filter: blur(1.2px);
+      border: 1.5px solid rgba(5, 150, 105, 0.68);
+      border-bottom: 2.2px solid rgba(4, 120, 87, 0.9);
+      color: #064e3b;
+      padding: clamp(1px, 0.28cqw, 3px) clamp(5px, 1.05cqw, 10px);
+      border-radius: clamp(4px, 0.9cqw, 8px);
+      font-size: clamp(9.5px, 2.25cqw, 15px);
+      font-weight: 700;
+      line-height: 1.22;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.96), 0 0 2px rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.14);
+    }
+    .overlay-type-text:hover, .overlay-type-text.active-overlay {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.07);
+      background: rgba(16, 185, 129, 0.34);
+      border-color: #059669;
+      color: #022c22;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Multiple Choice / True-False: Hollow Transparent Circle, Box, or Underline (Text Underneath Remains 100% Visible!) */
+    .overlay-type-checkmark {
+      min-width: clamp(36px, 11.2cqw, 86px);
+      height: clamp(18px, 4.1cqw, 33px);
+      padding: 0 clamp(4px, 0.9cqw, 8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+    }
+
+    /* Marker Variant 1: Translucent Circle / Oval Ring (Default) */
+    .overlay-type-checkmark.marker-circle {
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.11);
+      border: clamp(1.8px, 0.34cqw, 2.6px) solid rgba(5, 150, 105, 0.92);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 2px 10px rgba(5, 150, 105, 0.22);
+    }
+
+    /* Marker Variant 2: Translucent Highlight Box */
+    .overlay-type-checkmark.marker-box {
+      border-radius: clamp(4px, 0.8cqw, 8px);
+      background: rgba(16, 185, 129, 0.12);
+      border: clamp(1.8px, 0.34cqw, 2.5px) solid rgba(5, 150, 105, 0.92);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 2px 10px rgba(5, 150, 105, 0.2);
+    }
+
+    /* Marker Variant 3: Crisp Underline + Subtle Highlight */
+    .overlay-type-checkmark.marker-underline {
+      border-radius: 4px;
+      background: linear-gradient(180deg, transparent 52%, rgba(16, 185, 129, 0.22) 100%);
+      border: none;
+      border-bottom: clamp(2.2px, 0.42cqw, 3.2px) solid #059669;
+      box-shadow: none;
+    }
+
+    .check-corner-badge {
+      position: absolute;
+      top: clamp(-7px, -1.1cqw, -5px);
+      right: clamp(-7px, -1.1cqw, -5px);
+      width: clamp(13px, 2.3cqw, 18px);
+      height: clamp(13px, 2.3cqw, 18px);
+      border-radius: 50%;
+      background: rgba(5, 150, 105, 0.94);
+      border: 1.5px solid #ecfdf5;
+      color: #fff;
+      font-size: clamp(8px, 1.4cqw, 11px);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+
+    .overlay-type-checkmark:hover, .overlay-type-checkmark.active-overlay {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.09);
+      background: rgba(16, 185, 129, 0.24);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.34);
+    }
+
+    /* Open-Ended / Writing Note Button: Translucent Amber Glass */
+    .overlay-type-note_button {
+      font-family: var(--font-ar-badge);
+      background: rgba(245, 158, 11, 0.22);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(217, 119, 6, 0.82);
+      color: #78350f;
+      padding: clamp(1.5px, 0.35cqw, 3.5px) clamp(7px, 1.4cqw, 12px);
+      border-radius: 999px;
+      font-size: clamp(9.5px, 1.95cqw, 13.5px);
+      font-weight: 800;
+      white-space: nowrap;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.94);
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.22);
+    }
+    .overlay-type-note_button:hover, .overlay-type-note_button.active-overlay {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.34);
+    }
+
+    /* Drag Mode Styling — Crisp, Tight Guides Without Crowding Neighbors */
+    .book-stage-inner.drag-mode .audio-pin,
+    .book-stage-inner.drag-mode .solution-pin,
+    .book-stage-inner.drag-mode .answer-overlay {
+      cursor: grab;
+      touch-action: none;
+      outline: 1.5px dashed rgba(245, 158, 11, 0.88);
+      outline-offset: 1px;
+    }
+    .book-stage-inner.drag-mode .is-dragging {
+      cursor: grabbing;
+      z-index: 60 !important;
+      opacity: 1 !important;
+      transform: translate(-50%, -50%) scale(1.12) !important;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.42) !important;
+    }
+
+    /* Mini Preview automatically scales via cqw! Only hide tiny badges for clarity */
+    .mini-overlays-layer .audio-pin-order { display: none; }
+    .mini-overlays-layer .solution-pin-count { display: none; }
+    .mini-overlays-layer .check-corner-badge { display: none; }
+
+    /* Mini Answer & Reason Sheet (Below Book Viewport — Zero Overlap on Mobile) */
+    .mini-reason-sheet {
+      display: none;
+      margin-top: 10px;
+      background: linear-gradient(135deg, rgba(6, 36, 26, 0.95), rgba(8, 32, 42, 0.94));
+      border: 1.5px solid var(--border-bright);
+      border-radius: 15px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      animation: fadeSlide 0.2s ease;
+    }
+    .mini-reason-sheet.visible { display: block; }
+    .mini-reason-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .mini-reason-answer {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #fde68a;
+      font-size: 1.04rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 9px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-reason-why {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.68;
+    }
+
+    /* Smart Floating Popover Over Book Image (Audio 🎧 / Solutions ✍️) */
+    .popover-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 940;
+      display: none;
+      background: rgba(2, 10, 7, 0.24);
+    }
+    .popover-backdrop.open { display: block; }
+
+    .book-floating-popover {
+      position: fixed;
+      z-index: 960;
+      display: none;
+      width: min(326px, calc(100vw - 20px));
+      max-height: min(64vh, 420px);
+      overflow-y: auto;
+      background: rgba(6, 26, 19, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border-bright);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.22);
+      animation: fadeSlide 0.16s ease;
+    }
+    .book-floating-popover.open { display: block; }
+    .popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.22);
+    }
+    .popover-title {
+      font-family: var(--font-ar-badge);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .popover-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .popover-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .popover-num-label {
+      font-family: var(--font-ar-badge);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .popover-num-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .popover-num-btn {
+      font-family: var(--font-ar-badge);
+      min-width: 46px;
+      min-height: 42px;
+      padding: 6px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-emerald);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: 0.16s ease;
+      flex: 1 1 auto;
+    }
+    .popover-num-btn:hover {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: var(--emerald-light);
+      color: #fff;
+    }
+    .popover-num-btn.is-shown {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.28));
+      border-color: #fde68a;
+      color: #fef3c7;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Inline Translation & Explanation Panel inside 🎧 Popover */
+    .popover-trans-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(4, 18, 13, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      flex-direction: column;
+      gap: 9px;
+      animation: fadeSlide 0.16s ease;
+    }
+    .popover-trans-panel.open { display: flex; }
+    .popover-trans-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+    .popover-trans-expl {
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.85rem;
+      line-height: 1.62;
+      color: #fef3c7;
+    }
+
+    /* Floating Integrated Audio Player Bar (Pause / Resume / Full Stop) */
+    .floating-audio-player {
+      position: fixed;
+      left: 50%;
+      bottom: 64px;
+      transform: translateX(-50%) translateY(150px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 870;
+      width: min(660px, calc(100vw - 16px));
+      background: rgba(5, 25, 20, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(56, 189, 248, 0.6);
+      border-radius: 16px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+    .floating-audio-player.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .audio-player-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .audio-status-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .audio-player-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .audio-now-label {
+      font-family: var(--font-ar-badge);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-now-excerpt {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.82rem;
+      color: #ecfdf5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-player-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .audio-player-btns .btn {
+      min-height: 40px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+    }
+
+    /* Separated Question Header & Numbered Items inside Breakdown Cards */
+    .question-header-strip {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .question-header-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      color: #e0f2fe;
+      font-size: 0.96rem;
+      font-weight: 700;
+      flex: 1;
+      min-width: 180px;
+    }
+    .items-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .section-item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(6, 24, 18, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 11px;
+      padding: 9px 11px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .section-item-row.speaking-now {
+      border-color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22);
+    }
+    .item-num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .item-texts { flex: 1; min-width: 0; }
+    .item-en-line {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      color: #f8fafc;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      display: block;
+    }
+    .item-ar-line {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ============================================================
+       3. Sequential Breakdown Cards Panel
+       ============================================================ */
+    .page-meta-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-bright);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+    .page-meta-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .page-meta-banner h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .page-summary-text {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .page-meta-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .sections-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-card {
+      background: rgba(5, 21, 16, 0.8);
+      border: 1px solid var(--border-emerald);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .section-card.highlighted-card {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.26), 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-card-header {
+      width: 100%;
+      background: rgba(16, 185, 129, 0.08);
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: var(--text-primary);
+      padding: 13px 16px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: right;
+      font-family: var(--font-ar-main);
+    }
+    .section-card.open .section-card-header {
+      border-bottom-color: rgba(16, 185, 129, 0.22);
+    }
+    .section-head-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .section-order-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(56, 189, 248, 0.22));
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-label-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .type-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .type-reading { background: var(--c-subj-bg); color: var(--c-subj); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .type-conversation { background: var(--c-obj-bg); color: var(--c-obj); border: 1px solid rgba(192, 132, 252, 0.4); }
+    .type-grammar { background: var(--c-aux-bg); color: var(--c-aux); border: 1px solid rgba(251, 191, 36, 0.42); }
+    .type-exercise { background: var(--c-verb-bg); color: var(--c-verb); border: 1px solid rgba(52, 211, 153, 0.42); }
+    .type-writing { background: var(--c-prep-bg); color: var(--c-prep); border: 1px solid rgba(251, 113, 133, 0.42); }
+
+    .section-chevron {
+      color: var(--emerald-light);
+      font-size: 0.95rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .section-card.open .section-chevron { transform: rotate(180deg); }
+
+    .section-card-body {
+      display: none;
+      padding: 15px 16px;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-card.open .section-card-body { display: flex; }
+
+    /* Clean English Text Block */
+    .english-reading-box {
+      background: rgba(3, 13, 10, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .reading-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sub-block-title {
+      font-family: var(--font-ar-badge);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .en-sentences-flow {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: #f0fdfa;
+    }
+    .en-sentence-btn {
+      display: inline;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      padding: 2px 5px;
+      margin: 0 2px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .en-sentence-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #fff;
+    }
+    .en-sentence-btn.speaking-now {
+      background: rgba(16, 185, 129, 0.34);
+      color: #fef3c7;
+      box-shadow: 0 0 0 1px var(--emerald-light);
+    }
+    .sentence-tap-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* Translation & Explanation Blocks */
+    .translation-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .explanation-box {
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .body-prose {
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      line-height: 1.82;
+      margin-top: 5px;
+    }
+
+    /* Key Expressions */
+    .expressions-box {
+      background: rgba(4, 16, 12, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .expressions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .expr-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(10, 32, 25, 0.85);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .expr-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #f5d0fe;
+      font-size: 0.95rem;
+      display: block;
+    }
+    .expr-ar {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .speak-btn {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid var(--border-bright);
+      color: var(--emerald-light);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: 0.18s ease;
+      flex-shrink: 0;
+    }
+    .speak-btn:hover { background: var(--emerald-main); color: #03150e; }
+
+    /* Questions & Solutions inside Card */
+    .solutions-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .question-solution-item {
+      background: rgba(4, 15, 11, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .question-solution-item.highlighted-question {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
+      background: rgba(16, 48, 36, 0.92);
+    }
+    .q-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .q-ref-text {
+      font-size: 0.96rem;
+      color: #fff;
+      font-weight: 700;
+      flex: 1;
+      min-width: 180px;
+    }
+    .q-answer-box {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .q-answer-box.spoiler-hidden .q-spoiler-content {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .q-answer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-answer-val {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #fde68a;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+    .q-why-line {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(52, 211, 153, 0.26);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    /* ============================================================
+       4. Collapsible Bottom Curtain (Glassmorphic Draggable Sheet)
+       ============================================================ */
+    .curtain-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 10, 7, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 880;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .curtain-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bottom-curtain {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(7, 28, 21, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1.5px solid var(--border-bright);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .bottom-curtain-handle-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 16px 11px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+    .drag-pill-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(110, 231, 183, 0.5);
+      margin-bottom: 7px;
+    }
+    .curtain-trigger-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .curtain-trigger-title {
+      font-family: var(--font-ar-badge);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ecfdf5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .curtain-count-badge {
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #03150e;
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    .bottom-curtain-content {
+      display: none;
+      max-height: 74vh;
+      overflow-y: auto;
+      padding: 6px 16px 24px;
+      border-top: 1px solid rgba(16, 185, 129, 0.22);
+      -webkit-overflow-scrolling: touch;
+    }
+    .bottom-curtain.open .bottom-curtain-content {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .curtain-inner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 10px;
+    }
+    @media (min-width: 900px) {
+      .curtain-inner-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+      }
+    }
+
+    .curtain-panel-box {
+      background: rgba(4, 16, 12, 0.8);
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .curtain-panel-box h3 {
+      font-family: var(--font-ar-badge);
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--emerald-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bridge-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-list-card {
+      background: rgba(7, 25, 19, 0.86);
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      color: #fee2e2;
+      line-height: 1.7;
+    }
+    .note-list-card.tip-card {
+      border-color: rgba(251, 191, 36, 0.36);
+      color: #fef3c7;
+    }
+
+    .quick-q-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-q-chip {
+      font-family: var(--font-ar-badge);
+      min-height: 40px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .quick-q-chip:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+
+    /* ============================================================
+       Library Modal & Toast & Footer
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 10, 7, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #071f17;
+      border: 1px solid var(--border-bright);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      padding: 15px 20px;
+      background: rgba(16, 185, 129, 0.12);
+      border-bottom: 1px solid var(--border-emerald);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .saved-item-card {
+      background: rgba(4, 15, 11, 0.86);
+      border: 1px solid var(--border-emerald);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .built-by-footer {
+      max-width: 1320px;
+      margin: 28px auto 12px;
+      padding: 14px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(16, 185, 129, 0.18);
+    }
+    .built-by-footer strong {
+      font-family: var(--font-en);
+      color: var(--emerald-light);
+      font-weight: 400;
+      letter-spacing: 0.4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #06281e;
+      border: 1px solid var(--emerald-light);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-family: var(--font-ar-badge);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      transition: transform 0.28s ease;
+      z-index: 2000;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ==================== APP HEADER (ELAP Identity) ==================== -->
+  <header class="app-header">
+    <div class="brand-area">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          <path d="M9 7h6"></path>
+          <path d="M9 11h6"></path>
+          <circle cx="15.5" cy="15.5" r="2.2" stroke="#fbbf24"></circle>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>🧩 مفكّك الصفحات</h1>
+        <p>قراءة، ترجمة، شرح، وحلول تفاعلية فوق صفحة الكتاب</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="voice-control-box" title="اختر صوت النطق الإنجليزي من متصفحك وجرّب عينته">
+        <label for="voiceSelect">🔊 الصوت:</label>
+        <select id="voiceSelect" class="voice-select" aria-label="اختر الصوت الإنجليزي"></select>
+        <button id="speedBtn" type="button" class="speed-btn" title="تبديل سرعة النطق">1.0x</button>
+        <button id="sampleVoiceBtn" type="button" class="sample-voice-btn" title="استماع لعينة صوتية">🎧 عينة</button>
+      </div>
+      <div class="header-quick-actions">
+        <button id="openLibraryBtn" type="button" class="btn">📚 محفوظاتي (<span id="savedCountBadge">0</span>)</button>
+        <a href="https://naifwork.github.io/Elap/" class="btn btn-sky" title="العودة إلى معمل اللغة الإنجليزية التفاعلي">🏠 المعمل الرئيسي</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. QUICK INPUT STUDIO ==================== -->
+  <section id="inputStudioCurtain" class="curtain-wrapper open">
+    <div id="studioHeaderToggle" class="curtain-header" role="button" tabindex="0" aria-expanded="true">
+      <div class="curtain-header-title">
+        <span>⚡ استوديو الإدخال السريع (صوّر الصفحة → انسخ → فكّك)</span>
+        <span id="studioHintBadge" class="curtain-hint">ينطوي تلقائياً بعد تحليل الصفحة</span>
+      </div>
+      <span id="studioArrow" style="font-size:1.1rem; color:var(--emerald-light);">▲</span>
+    </div>
+
+    <div class="curtain-body">
+      <div class="studio-grid">
+        <!-- Step 1: Image Upload + Quick Copy -->
+        <div class="studio-box">
+          <span class="studio-step-badge">1. التقط أو ارفع صورة الصفحة وانسخها مع البرومبت</span>
+
+          <label id="uploadDropzone" class="upload-dropzone" for="bookFileInput">
+            <input type="file" id="bookFileInput" accept="image/*" aria-label="اختر صورة صفحة الكتاب" />
+            <div style="font-size:1.75rem; line-height:1;">📸</div>
+            <div style="font-weight:800; color:#fff; font-size:0.98rem;">اضغط لفتح الكاميرا أو اختيار صورة الكتاب</div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">أو اسحب الصورة وأفلتها هنا — تُعرض محلياً في جهازك فقط دون رفعها لأي خادم</div>
+          </label>
+
+          <div id="uploadPreviewChip" class="upload-preview-chip">
+            <img id="uploadThumbImg" class="upload-thumb" alt="معاينة الصورة المرفوعة" />
+            <div style="flex:1; min-width:0;">
+              <div id="uploadFileName" style="font-weight:700; color:#fff; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">جاهزة للعرض التفاعلي والنسخ</div>
+            </div>
+            <button id="clearImageBtn" type="button" class="btn btn-sm btn-danger" title="إزالة الصورة">✕</button>
+          </div>
+
+          <div class="quick-copy-row">
+            <button id="copyPromptBtn" type="button" class="btn btn-amber">📋 نسخ البرومبت</button>
+            <button id="copyImageBtn" type="button" class="btn btn-sky">🖼️ نسخ الصورة</button>
+          </div>
+          <div id="imageCopyHelper" style="font-size:0.8rem; color:var(--text-secondary); line-height:1.55;">
+            بعد نسخ البرومبت والصورة، الصقهما في الذكاء الاصطناعي (<bdi dir="ltr" class="en-chip">Ctrl + V</bdi>) ثم الصق كود الـ <bdi dir="ltr" class="en-chip">JSON</bdi> في الصندوق المقابل.
+          </div>
+        </div>
+
+        <!-- Step 2: Paste JSON & Decode -->
+        <div class="studio-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span class="studio-step-badge">2. الصق كود الـ JSON وفكّك الصفحة</span>
+            <div style="display:flex; gap:6px;">
+              <button id="pasteJsonBtn" type="button" class="btn btn-sm btn-sky">📋 لصق من الحافظة</button>
+              <button id="clearJsonBtn" type="button" class="btn btn-sm" title="مسح الصندوق">🗑️ مسح</button>
+            </div>
+          </div>
+
+          <textarea id="jsonInput" class="json-textarea" placeholder='الصق رد الذكاء الاصطناعي هنا (يستخرج النظام كود JSON الصافي تلقائياً حتى لو جاء محاطاً بنص أو علامات ```json)...'></textarea>
+
+          <div class="json-actions-row">
+            <button id="decodeNowBtn" type="button" class="btn btn-primary">🚀 فكّك الصفحة الآن</button>
+            <button id="loadDemoBtn" type="button" class="btn btn-purple">✨ صفحة تجريبية</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOBILE STICKY SWITCHER & MINI-PREVIEW ==================== -->
+  <div id="mobileStickyDock" class="mobile-sticky-dock">
+    <div class="mobile-switcher-bar" role="tablist" aria-label="التبديل بين الكتاب والشرح">
+      <button type="button" class="switch-btn active" data-mobile-mode="book" role="tab">📖 الكتاب</button>
+      <button type="button" class="switch-btn" data-mobile-mode="cards" role="tab">💡 الشرح</button>
+      <button type="button" class="switch-btn" data-mobile-mode="split" role="tab">📌 معاينة + شرح</button>
+    </div>
+
+    <div id="mobileMiniPreview" class="mobile-mini-preview">
+      <div class="mini-preview-bar">
+        <span style="font-family:var(--font-ar-badge); font-size:0.84rem; font-weight:700; color:var(--emerald-light);">📖 معاينة الكتاب المثبّتة</span>
+        <div style="display:flex; gap:6px;">
+          <button id="miniExpandBookBtn" type="button" class="btn btn-sm btn-sky" style="min-height:32px; padding:3px 9px; font-size:0.76rem;">🔍 تكبير</button>
+          <button id="miniToggleCollapseBtn" type="button" class="btn btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.76rem;">▲ طيّ</button>
+        </div>
+      </div>
+      <div class="mini-preview-body">
+        <div class="mini-stage-wrap">
+          <img id="miniBookImg" alt="معاينة مصغرة لصفحة الكتاب" />
+          <div id="miniOverlaysLayer" class="mini-overlays-layer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN TWO-COLUMN WORKSPACE ==================== -->
+  <div id="workspaceGrid" class="workspace-grid" data-mobile-view="book">
+
+    <!-- ==================== 2. LIVE BOOK PANEL ==================== -->
+    <section id="liveBookPanel" class="board-card live-book-column" aria-label="لوحة الكتاب الحي">
+      <div class="panel-head">
+        <h2>📖 الكتاب الحي</h2>
+        <span id="bookStatsLabel" style="font-size:0.82rem; color:var(--text-secondary);"></span>
+      </div>
+
+      <!-- Horizontal Touch-Friendly Toolbar -->
+      <div class="book-toolbar" aria-label="أدوات صورة الكتاب">
+        <button id="readFullPageBtn" type="button" class="btn btn-sm btn-primary" title="قراءة أقسام الصفحة بالتتابع من الأعلى للأسفل">🔊 قراءة الصفحة كاملة</button>
+        <button id="toggleSolutionsBtn" type="button" class="btn btn-sm btn-amber">👁️ إظهار / إخفاء الكل</button>
+        <button id="choiceStyleBtn" type="button" class="btn btn-sm btn-sky" title="تغيير شكل تحديد الخيار الصحيح">⭕ دائرة</button>
+        <button id="toggleDragModeBtn" type="button" class="btn btn-sm">✋ ضبط الأماكن</button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="rotateBtn" type="button" class="btn btn-sm" title="تدوير الصورة 90 درجة">↻ تدوير 90°</button>
+        <button id="zoomOutBtn" type="button" class="btn btn-sm" title="تصغير">🔍 -</button>
+        <button id="zoomResetBtn" type="button" class="btn btn-sm" title="إعادة الحجم الافتراضي">↺ <span id="zoomLabel" class="en-text">100%</span></button>
+        <button id="zoomInBtn" type="button" class="btn btn-sm" title="تكبير">🔍 +</button>
+      </div>
+
+      <!-- Vision & Transparency Sliders -->
+      <div class="vision-sliders-bar" aria-label="تحسين وضوح الصورة والشفافية">
+        <label class="slider-group">
+          <span>💧 شفافية الحل</span>
+          <input id="opacitySlider" type="range" min="35" max="100" value="88" />
+          <span id="opacityVal" class="slider-val">88%</span>
+        </label>
+        <label class="slider-group">
+          <span>☀️ السطوع</span>
+          <input id="brightnessSlider" type="range" min="55" max="175" value="100" />
+          <span id="brightnessVal" class="slider-val">100%</span>
+        </label>
+        <label class="slider-group">
+          <span>◐ التباين</span>
+          <input id="contrastSlider" type="range" min="60" max="190" value="100" />
+          <span id="contrastVal" class="slider-val">100%</span>
+        </label>
+        <button id="resetVisionBtn" type="button" class="btn btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.78rem;">↺ افتراضي</button>
+      </div>
+
+      <!-- Drag Mode Guidance Banner -->
+      <div id="dragModeBanner" class="drag-mode-banner">
+        <span>✋ <strong>وضع ضبط الأماكن مفعّل:</strong> اسحب أي شارة حل أو أيقونة 🎧 / ✍️ باللمس أو الماوس لمكانها الدقيق فوق الصورة.</span>
+        <button id="finishDragBtn" type="button" class="btn btn-sm btn-primary" style="min-height:34px;">✔ إنهاء الضبط</button>
+      </div>
+
+      <!-- Interactive Book Viewport -->
+      <div id="bookViewport" class="book-viewport">
+        <div id="bookCanvasSizer" class="book-canvas-sizer">
+          <div id="bookStageInner" class="book-stage-inner">
+            <img id="bookImage" class="book-image" alt="صفحة الكتاب التفاعلية" />
+            <div id="overlaysLayer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Answer & Reason Sheet (Appears when picking a specific solution on the book) -->
+      <div id="miniReasonSheet" class="mini-reason-sheet" aria-live="polite">
+        <div class="mini-reason-top">
+          <span id="miniReasonBadge" style="font-family:var(--font-ar-badge); font-size:0.86rem; font-weight:800; color:var(--emerald-light);">✍️ الحل المحدد</span>
+          <div style="display:flex; gap:6px;">
+            <button id="miniReasonJumpBtn" type="button" class="btn btn-sm btn-sky" style="min-height:32px; padding:3px 9px; font-size:0.76rem;">📖 عرض في الشرح</button>
+            <button id="miniReasonCloseBtn" type="button" class="btn btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.76rem;">✕</button>
+          </div>
+        </div>
+        <div class="mini-reason-answer">
+          <span id="miniReasonAnswerText" style="flex:1;"></span>
+          <button id="miniReasonSpeakBtn" type="button" class="speak-btn" style="width:34px; height:34px;" title="استمع للإجابة" aria-label="استمع للإجابة">🔊</button>
+        </div>
+        <div id="miniReasonWhyText" class="mini-reason-why"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:0.8rem; color:var(--text-secondary);">
+        <span>🎧 المس السماعة لقائمة القراءة • ✍️ المس الحلول لاختيار حل 1 أو 2 أو الكل</span>
+        <button id="stopSpeechBtn" type="button" class="btn btn-sm btn-danger" style="min-height:32px; padding:3px 10px; font-size:0.78rem; display:none;">⏹️ إيقاف الصوت</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEQUENTIAL BREAKDOWN CARDS ==================== -->
+    <section id="cardsPanel" class="board-card cards-column" aria-label="بطاقات التفكيك المتسلسلة">
+      <div class="page-meta-banner">
+        <div class="page-meta-top">
+          <h2 id="pageTitleDisplay">عنوان الصفحة</h2>
+        </div>
+        <p id="pageSummaryDisplay" class="page-summary-text"></p>
+        <div class="page-meta-actions">
+          <button id="savePageBtn" type="button" class="btn btn-sm btn-primary">💾 حفظ في محفوظاتي</button>
+          <button id="expandAllCardsBtn" type="button" class="btn btn-sm">📂 فتح / طيّ الكل</button>
+          <button id="reopenStudioBtn" type="button" class="btn btn-sm btn-sky">⚡ صفحة جديدة</button>
+        </div>
+      </div>
+
+      <div id="sectionsList" class="sections-list"></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="built-by-footer"> • <strong>Built by Naif</strong></footer>
+
+<!-- ==================== 4. COLLAPSIBLE BOTTOM CURTAIN ==================== -->
+<div id="curtainBackdrop" class="curtain-backdrop"></div>
+<aside id="bottomCurtain" class="bottom-curtain" aria-label="ستارة الشروحات الإضافية والاستفسار الذكي">
+  <div id="bottomCurtainHandle" class="bottom-curtain-handle-bar" role="button" tabindex="0" aria-expanded="false">
+    <div class="drag-pill-bar" aria-hidden="true"></div>
+    <div class="curtain-trigger-row">
+      <div class="curtain-trigger-title">
+        <span id="bottomCurtainArrow">🔼</span>
+        <span>ستارة الشروحات الإضافية والاستفسار الذكي</span>
+        <span id="extraNotesCountBadge" class="curtain-count-badge">0</span>
+      </div>
+      <span id="bottomCurtainStateText" style="font-family:var(--font-ar-badge); font-size:0.82rem; color:var(--text-muted); white-space:nowrap;">اسحب أو اضغط للفتح</span>
+    </div>
+  </div>
+
+  <div class="bottom-curtain-content">
+    <div class="curtain-inner-grid">
+      <!-- Part A: Extra Notes -->
+      <div class="curtain-panel-box">
+        <h3>✨ شروحات وملاحظات إضافية للصفحة</h3>
+        <div id="extraNotesContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <!-- Part B: Ask Anything About This Page -->
+      <div class="curtain-panel-box">
+        <h3>💬 اسأل عن أي شيء في هذه الصفحة</h3>
+        <p style="font-size:0.88rem; color:var(--text-secondary);">
+          اكتب استفسارك بالعربية أو اختر سؤالاً جاهزاً، وسيُدمج تلقائياً مع النص الإنجليزي المستخرج من الصفحة لتلصقه فوراً في الذكاء الاصطناعي:
+        </p>
+
+        <div class="quick-q-chips">
+          <button type="button" class="quick-q-chip" data-quick-q="أعطني أمثلة أكثر توضح الأفكار والقواعد في هذه الصفحة مع ترجمتها.">✨ أعطني أمثلة أكثر</button>
+          <button type="button" class="quick-q-chip" data-quick-q="اختبرني بـ 3 أسئلة جديدة مشابهة لتمارين هذه الصفحة مع ذكر الإجابات الصحيحة وسببها.">📝 اختبرني بـ 3 أسئلة</button>
+          <button type="button" class="quick-q-chip" data-quick-q="بسّط لي الشرح أكثر بأسلوب سهل جداً وتشبيهات واضحة.">💡 بسّط لي الشرح أكثر</button>
+        </div>
+
+        <textarea id="studentQuestionInput" rows="3" placeholder="اكتب سؤالك هنا بالعربية... مثال: ما الفرق بين الكلمتين في التمرين الثاني؟"></textarea>
+
+        <button id="copyQuestionWithPageBtn" type="button" class="btn btn-amber" style="width:100%;">
+          📋 انسخ سؤالي مع نص الصفحة
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ==================== SAVED LIBRARY MODAL ==================== -->
+<div id="libraryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="libraryModalTitle" class="ar-badge-font" style="color:#fff; font-size:1.15rem;">📚 محفوظاتي (الصفحات المفككة)</h3>
+      <button id="closeLibraryBtn" type="button" class="btn btn-sm" style="min-height:36px;">✕ إغلاق</button>
+    </div>
+    <div id="libraryListContainer" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- ==================== SMART FLOATING POPOVER (🎧 / ✍️) ==================== -->
+<div id="popoverBackdrop" class="popover-backdrop"></div>
+<div id="bookFloatingPopover" class="book-floating-popover" role="dialog" aria-label="قائمة التحكم السريع"></div>
+
+<!-- ==================== FLOATING INTEGRATED AUDIO PLAYER ==================== -->
+<div id="floatingAudioPlayer" class="floating-audio-player" role="region" aria-label="مشغل الصوت المتكامل">
+  <div class="audio-player-meta">
+    <div id="audioStatusIcon" class="audio-status-icon" aria-hidden="true">🔊</div>
+    <div class="audio-player-text">
+      <div class="audio-now-label">
+        <span id="audioNowStatus">يُقرأ الآن:</span>
+        <span id="audioQueueProgress" style="font-family:var(--font-en); color:#fde68a; font-size:0.76rem;"></span>
+      </div>
+      <div id="audioNowExcerpt" class="audio-now-excerpt"></div>
+    </div>
+  </div>
+  <div class="audio-player-btns">
+    <button id="audioPauseResumeBtn" type="button" class="btn btn-amber">⏸️ إيقاف مؤقت</button>
+    <button id="audioStopBtn" type="button" class="btn btn-danger">⏹️ إيقاف</button>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     1. EMBEDDED PROMPT (Separated questionHeader + Numbered items + High-Precision Coords)
+     ============================================================ */
+  const PAGE_DECODER_PROMPT = `أنت معلم لغة إنجليزية خبير ومصمم محتوى تعليمي للعرب. سأرفق لك صورة لصفحة من كتاب مدرسي أو ورقة عمل أو تمرين.
+مهمتك: تفكيك محتوى الصفحة بالكامل من الأعلى للأسفل، وفصل رأس السؤال عن الجمل/العناصر المرقمة للقراءة الصوتية، مع الترجمة والشرح المبسط، وحل جميع الأسئلة والتمارين بدقة متناهية مع تحديد إحداثيات أماكنها فوق الصورة، وإخراج النتيجة بصيغة JSON صالحة 100% فقط (بدون أي مقدمات أو شروحات خارج الكود).
+
+القواعد التربوية والتقنية الصارمة:
+1. أسلوب الشرح: اشرح بأسلوب سلس ومباشر ومبسط يفهمه أي متعلم دون تصنيف مراحل دراسية (لا تذكر ابتدائي أو متوسط أو ثانوي).
+2. شمولية المهارات: حلل كل ما في الصفحة بترتيب ظهوره من الأعلى للأسفل (قواعد، محادثة، نص قراءة، مفردات، تمارين، أو تمرين كتابة).
+3. فصل رأس السؤال وتجزئة الجمل/العناصر للقراءة الصوتية:
+   - ضع في \`"questionHeader"\` رأس السؤال أو التعليمة الإنجليزية فقط (مثل: \`B. Use the following words to complete the sentences\`) دون دمجه مع القطعة أو الجمل.
+   - ضع في \`"items"\` مصفوفة مرقّمة تحتوي على كل جملة في قطعة القراءة أو كل فقرة في التمرين على حدة بصيغة \`{ "num": 1, "en": "...", "ar": "..." }\` مع تصحيح أي أخطاء إملائية ناتجة عن رداءة التصوير ليقرأها المتصفح بوضوح. إذا كان هناك جزء مقطوع اكتب مكانه "[جزء غير واضح في الصورة]".
+   - ضع أيضاً \`"cleanEnglishText"\` يجمع نص الجمل الإنجليزية الصافية فقط (دون رأس السؤال) كمرجع سريع.
+4. دقة الإحداثيات الصارمة فوق الصورة (\`audioPin\` و \`solutionPin\` و \`overlays\`):
+   - قِس الإحداثيات \`x\` و \`y\` (من \`0\` إلى \`100\`) بدقة عالية مقارنة بأبعاد الصورة الكاملة (\`x: 0\` أقصى اليسار، \`x: 100\` أقصى اليمين، \`y: 0\` الحافة العليا، \`y: 100\` الحافة السفلى).
+   - ضع إحداثي كل حل في منتصف الفراغ (\`______\`) أو في منتصف الخيار الصحيح بالضبط، وليس في بداية السطر.
+   - لا تتجاوز القيم \`97%\` ولا تجعل إجابة تتداخل مع سطر آخر.
+   - في تمارين الكتابة المفتوحة ذات الأسطر المتعددة، اجعل إحداثي كل سطر من الحل في منتصف السطر الفارغ المخصص للكتابة بالضبط لتظهر الحلول سطراً تلو الآخر بنظافة.
+   - أنواع العرض المسموحة في \`displayType\`:
+     * \`"text"\` لإكمال الفراغات والكلمات القصيرة أو أسطر الكتابة.
+     * \`"checkmark"\` للاختيار من متعدد أو الصح والخطأ (يظهر كدائرة/مربع/خط شفاف فوق الخيار الصحيح).
+     * \`"note_button"\` للأسئلة المفتوحة الطويلة جداً التي لا تتسع لسطر واحد.
+   - ضع \`"audioPin": { "x": ..., "y": ... }\` بجانب عنوان القسم، وإذا احتوى القسم على تمارين أو حلول (\`overlays\`) ضع \`"solutionPin": { "x": ..., "y": ... }\` بجانب أيقونة الاستماع بفارق واضح (مثلاً أصغر بـ 8 درجات في \`x\`) حتى لا يتراكبا.
+5. الشروحات الإضافية للستارة السفلية (\`extraNotes\`): ضع فيها الفروق اللغوية الدقيقة، الأخطاء الشائعة في تمارين هذه الصفحة، وأي تذكير بقاعدة سابقة تعتمد عليها الصفحة.
+6. ضع أي كلمة أو مصطلح إنجليزي داخل النصوص العربية بين أقواس مربعة مثل [Present Perfect] لتظهر بتنسيق مميز.
+
+التزم بهيكل الـ JSON التالي حصراً:
+{
+  "pageTitle": "عنوان الصفحة أو الدرس المستنتج",
+  "pageSummary": "ملخص شامل لفكرة الصفحة وما سيتعلمه الطالب منها في جملتين",
+  "sections": [
+    {
+      "order": 1,
+      "type": "grammar | reading | conversation | exercise | writing",
+      "label": "عنوان القسم بالعربية كما في الصفحة",
+      "questionHeader": "رأس السؤال أو التعليمة الإنجليزية فقط مثل: B. Complete the sentences...",
+      "audioPin": { "x": 90.0, "y": 18.0 },
+      "solutionPin": { "x": 81.5, "y": 18.0 },
+      "items": [
+        { "num": 1, "en": "First clean English sentence or exercise item.", "ar": "الترجمة العربية لهذه الجملة أو الفقرة" }
+      ],
+      "cleanEnglishText": "النص الإنجليزي الصافي لجمل القسم بدون رأس السؤال",
+      "arabicTranslation": "الترجمة العربية السلسة والشاملة للقسم",
+      "explanation": "شرح مبسط وسلس للفكرة أو القاعدة أو طريقة حل هذا القسم",
+      "keyExpressions": [
+        { "en": "expression or word", "ar": "المعنى بالعربية" }
+      ],
+      "overlays": [
+        {
+          "id": "q1",
+          "x": 64.5,
+          "y": 42.0,
+          "displayType": "text",
+          "answerText": "الإجابة الصحيحة",
+          "questionRef": "نص السؤال أو الجملة كما في الكتاب",
+          "why": "سبب اختيار هذه الإجابة بوضوح وبساطة"
+        }
+      ]
+    }
+  ],
+  "extraNotes": {
+    "prerequisiteBridge": {
+      "needed": false,
+      "parentRuleName": "اسم القاعدة الأساسية بالإنجليزية إن وجدت",
+      "quickReminder": "تذكير سريع بالقاعدة الأساسية التي تعتمد عليها الصفحة"
+    },
+    "commonMistakes": [
+      "خطأ شائع يقع فيه المتعلمون في هذه الصفحة وكيفية تجنبه"
+    ],
+    "languageTips": [
+      "ملاحظة إضافية مفيدة حول النطق أو الإملاء أو الفرق بين كلمتين وردتا في الصفحة"
+    ]
+  }
+}`;
+
+  /* ============================================================
+     2. BUILT-IN SAMPLE TEXTBOOK PAGE (SVG Data URL + Matching JSON)
+        Allows immediate full testing without broken external URLs
+     ============================================================ */
+  function createDemoBookSvgDataUrl() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1060" width="800" height="1060">
+      <defs>
+        <linearGradient id="paperBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fcfbf7"/>
+          <stop offset="100%" stop-color="#f3efe4"/>
+        </linearGradient>
+        <linearGradient id="unitBanner" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0f766e"/>
+          <stop offset="100%" stop-color="#0369a1"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="1060" fill="url(#paperBg)" rx="12"/>
+      <rect x="28" y="28" width="744" height="1004" fill="none" stroke="#d6d0c0" stroke-width="2" rx="10"/>
+
+      <!-- Header Banner -->
+      <rect x="48" y="48" width="704" height="78" rx="12" fill="url(#unitBanner)"/>
+      <text x="76" y="84" fill="#a7f3d0" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">UNIT 4  •  EVERYDAY HABITS</text>
+      <text x="76" y="112" fill="#ffffff" font-family="sans-serif" font-size="25" font-weight="800">Daily Routines &amp; Present Simple</text>
+      <text x="720" y="96" fill="#e0f2fe" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="end">Page 34</text>
+
+      <!-- Section 1: Reading -->
+      <rect x="48" y="150" width="704" height="215" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="48" y="150" width="168" height="34" rx="10" fill="#0284c7"/>
+      <text x="132" y="172" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">1. READING</text>
+      <text x="76" y="216" fill="#0f172a" font-family="sans-serif" font-size="19" font-weight="700">A Morning at the Library</text>
+      <text x="76" y="250" fill="#334155" font-family="sans-serif" font-size="17">Nora wakes up at six o'clock every weekday. She always drinks</text>
+      <text x="76" y="278" fill="#334155" font-family="sans-serif" font-size="17">a cup of green tea before she walks to the neighborhood library.</text>
+      <text x="76" y="306" fill="#334155" font-family="sans-serif" font-size="17">She studies English for two hours and takes clear notes. On Fridays,</text>
+      <text x="76" y="334" fill="#334155" font-family="sans-serif" font-size="17">she meets her friends at the park to practice speaking together.</text>
+
+      <!-- Section 2: Grammar Focus -->
+      <rect x="48" y="390" width="704" height="170" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="1.8"/>
+      <rect x="48" y="390" width="210" height="34" rx="10" fill="#ca8a04"/>
+      <text x="153" y="412" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">2. GRAMMAR FOCUS</text>
+      <text x="76" y="454" fill="#713f12" font-family="sans-serif" font-size="18" font-weight="700">Present Simple: Adding -s / -es with He, She, It</text>
+      <text x="76" y="488" fill="#422006" font-family="sans-serif" font-size="16.5">• Use the base verb with I / You / We / They:  They study every evening.</text>
+      <text x="76" y="518" fill="#422006" font-family="sans-serif" font-size="16.5">• Add -s / -es with He / She / It:  She walks to school.  He watches TV.</text>
+      <text x="76" y="546" fill="#422006" font-family="sans-serif" font-size="16.5">• Negative:  He does not (doesn't) drink coffee at night.</text>
+
+      <!-- Section 3: Exercises -->
+      <rect x="48" y="585" width="704" height="255" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="48" y="585" width="180" height="34" rx="10" fill="#059669"/>
+      <text x="138" y="607" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">3. EXERCISES</text>
+
+      <text x="76" y="652" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="700">A. Complete the sentences with the correct form of the verb:</text>
+      <text x="84" y="692" fill="#1e293b" font-family="sans-serif" font-size="18">1. Omar ______________ (read) two pages before sleeping.</text>
+      <text x="84" y="732" fill="#1e293b" font-family="sans-serif" font-size="18">2. My parents ______________ (drink) Arabic coffee in the morning.</text>
+
+      <text x="76" y="776" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="700">B. Choose the correct answer:</text>
+      <text x="84" y="814" fill="#1e293b" font-family="sans-serif" font-size="18">3. Sara ______ to the gym on Mondays.     (a) go      (b) goes      (c) going</text>
+
+      <!-- Section 4: Writing -->
+      <rect x="48" y="864" width="704" height="142" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="48" y="864" width="170" height="34" rx="10" fill="#e11d48"/>
+      <text x="133" y="886" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">4. WRITING</text>
+      <text x="76" y="928" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="700">Write two short sentences about your own morning routine:</text>
+      <line x1="76" y1="964" x2="720" y2="964" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="76" y1="992" x2="720" y2="992" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  const DEMO_PAGE_DATA = {
+    pageTitle: "الروتين اليومي وزمن المضارع البسيط (Unit 4)",
+    pageSummary: "تتناول هذه الصفحة كيفية الحديث عن العادات والروتين اليومي باستخدام زمن [Present Simple]، مع نص قراءة قصير وقاعدة إضافة حرف [s] وتمرين تطبيقي وتمرين كتابة.",
+    sections: [
+      {
+        order: 1,
+        type: "reading",
+        label: "1. القراءة: صباح في المكتبة (A Morning at the Library)",
+        questionHeader: "1. READING — A Morning at the Library",
+        audioPin: { x: 89.5, y: 17 },
+        solutionPin: null,
+        items: [
+          { num: 1, en: "Nora wakes up at six o'clock every weekday.", ar: "تستيقظ نورة الساعة السادسة في كل يوم عمل." },
+          { num: 2, en: "She always drinks a cup of green tea before she walks to the neighborhood library.", ar: "تشرب دائماً كوباً من الشاي الأخضر قبل أن تمشي إلى مكتبة الحي." },
+          { num: 3, en: "She studies English for two hours and takes clear notes.", ar: "تدرس اللغة الإنجليزية لمدة ساعتين وتدوّن ملاحظات واضحة." },
+          { num: 4, en: "On Fridays, she meets her friends at the park to practice speaking together.", ar: "وفي أيام الجمعة، تقابل صديقاتها في الحديقة للتدرب على التحدث معاً." }
+        ],
+        cleanEnglishText: "Nora wakes up at six o'clock every weekday. She always drinks a cup of green tea before she walks to the neighborhood library. She studies English for two hours and takes clear notes. On Fridays, she meets her friends at the park to practice speaking together.",
+        arabicTranslation: "تستيقظ نورة الساعة السادسة في كل يوم عمل. تشرب دائماً كوباً من الشاي الأخضر قبل أن تمشي إلى مكتبة الحي. تدرس اللغة الإنجليزية لمدة ساعتين وتدوّن ملاحظات واضحة. وفي أيام الجمعة، تقابل صديقاتها في الحديقة للتدرب على التحدث معاً.",
+        explanation: "تصف الفقرة روتيناً يتكرر بانتظام؛ لاحظ أن جميع الأفعال أُضيف لها حرف [s] أو [es] مثل [wakes] و [drinks] و [studies] لأن الفاعل مفرد غائب [Nora / She]. كما وردت عبارة [every weekday] للدلالة على التكرار.",
+        keyExpressions: [
+          { en: "wake up", ar: "يستيقظ من النوم" },
+          { en: "every weekday", ar: "في كل يوم من أيام الأسبوع (العمل)" },
+          { en: "take clear notes", ar: "يدوّن ملاحظات واضحة" },
+          { en: "practice speaking", ar: "يتدرب على التحدث" }
+        ],
+        overlays: []
+      },
+      {
+        order: 2,
+        type: "grammar",
+        label: "2. التركيز النحوي: المضارع البسيط (Present Simple)",
+        questionHeader: "2. GRAMMAR FOCUS — Present Simple: Adding -s / -es with He, She, It",
+        audioPin: { x: 89.5, y: 40 },
+        solutionPin: null,
+        items: [
+          { num: 1, en: "Use the base verb with I, You, We, and They: They study every evening.", ar: "استخدم الفعل الأساسي بدون إضافة مع [I / You / We / They]: هم يدرسون كل مساء." },
+          { num: 2, en: "Add -s or -es with He, She, and It: She walks to school. He watches TV.", ar: "أضف [-s] أو [-es] مع [He / She / It]: هي تمشي للمدرسة. هو يشاهد التلفاز." },
+          { num: 3, en: "Negative: He does not (doesn't) drink coffee at night.", ar: "النفي: هو لا يشرب القهوة ليلاً." }
+        ],
+        cleanEnglishText: "Use the base verb with I, You, We, and They: They study every evening. Add -s or -es with He, She, and It: She walks to school. He watches TV. Negative: He does not drink coffee at night.",
+        arabicTranslation: "استخدم الفعل الأساسي بدون إضافة مع [I / You / We / They] مثل: هم يدرسون كل مساء. أضف [-s] أو [-es] مع [He / She / It] مثل: هي تمشي للمدرسة، وهو يشاهد التلفاز. وفي النفي: هو لا يشرب القهوة ليلاً.",
+        explanation: "في زمن [Present Simple] للتعبير عن العادات اليومية، نراقب الفاعل أولاً: إذا كان الفاعل مفرداً غائباً ([He / She / It] أو اسم مفرد) نضيف للفعل [s] أو [es]، أما عند النفي فنستخدم [doesn't] ويعود الفعل بعدها إلى أصله بدون [s].",
+        keyExpressions: [
+          { en: "base verb", ar: "الفعل الأساسي (بدون أي إضافة)" },
+          { en: "doesn't drink", ar: "لا يشرب (نفي المفرد)" }
+        ],
+        overlays: []
+      },
+      {
+        order: 3,
+        type: "exercise",
+        label: "3. التمارين: أكمل الفراغ واختر الإجابة الصحيحة",
+        questionHeader: "A. Complete the sentences with the correct form of the verb. B. Choose the correct answer.",
+        audioPin: { x: 89.5, y: 58 },
+        solutionPin: { x: 81.5, y: 58 },
+        items: [
+          { num: 1, en: "1. Omar reads two pages before sleeping.", ar: "1. عمر يقرأ صفحتين قبل النوم." },
+          { num: 2, en: "2. My parents drink Arabic coffee in the morning.", ar: "2. والداي يشربان القهوة العربية في الصباح." },
+          { num: 3, en: "3. Sara goes to the gym on Mondays.", ar: "3. سارة تذهب إلى النادي أيام الإثنين." }
+        ],
+        cleanEnglishText: "1. Omar reads two pages before sleeping. 2. My parents drink Arabic coffee in the morning. 3. Sara goes to the gym on Mondays.",
+        arabicTranslation: "1. عمر يقرأ صفحتين قبل النوم. 2. والداي يشربان القهوة العربية في الصباح. 3. سارة تذهب إلى النادي أيام الإثنين.",
+        explanation: "لحل هذه التمارين بسهولة، حدد هل الفاعل مفرد أم جمع: الاسم المفرد مثل [Omar] و [Sara] يأخذ [s / es]، أما الجمع مثل [My parents] فيبقى الفعل معه بصورته الأصلية بدون أي إضافة.",
+        keyExpressions: [
+          { en: "before sleeping", ar: "قبل النوم" },
+          { en: "on Mondays", ar: "في أيام الإثنين (عادة متكررة)" }
+        ],
+        overlays: [
+          {
+            id: "q1",
+            x: 31,
+            y: 64.5,
+            displayType: "text",
+            answerText: "reads",
+            questionRef: "1. Omar ______ (read) two pages before sleeping.",
+            why: "الفاعل [Omar] اسم مفرد غائب (يعادل [He])، لذلك نضيف حرف [s] للفعل [read] ليصبح [reads]."
+          },
+          {
+            id: "q2",
+            x: 36.2,
+            y: 68.3,
+            displayType: "text",
+            answerText: "drink",
+            questionRef: "2. My parents ______ (drink) Arabic coffee in the morning.",
+            why: "الفاعل [My parents] جمع (يعادل [They])، لذلك يبقى الفعل [drink] في صورته الأساسية بدون إضافة [s]."
+          },
+          {
+            id: "q3",
+            x: 68.5,
+            y: 76.2,
+            displayType: "checkmark",
+            answerText: "(b) goes",
+            questionRef: "3. Sara ______ to the gym on Mondays. (a) go  (b) goes  (c) going",
+            why: "الفاعل [Sara] مفرد غائب، والفعل [go] ينتهي بالحرف [o] لذلك نضيف له [es] فيصبح [goes]."
+          }
+        ]
+      },
+      {
+        order: 4,
+        type: "writing",
+        label: "4. الكتابة: اكتب جملتين عن روتينك الصباحي",
+        questionHeader: "Write two short sentences about your own morning routine:",
+        audioPin: { x: 89.5, y: 84.5 },
+        solutionPin: { x: 81.5, y: 84.5 },
+        items: [
+          { num: 1, en: "I wake up at seven o'clock every morning.", ar: "أستيقظ الساعة السابعة كل صباح." },
+          { num: 2, en: "I eat a healthy breakfast and read for ten minutes.", ar: "أتناول فطوراً صحياً وأقرأ لمدة عشر دقائق." }
+        ],
+        cleanEnglishText: "I wake up at seven o'clock every morning. I eat a healthy breakfast and read for ten minutes.",
+        arabicTranslation: "نموذج مقترح: أستيقظ الساعة السابعة كل صباح. أتناول فطوراً صحياً وأقرأ لمدة عشر دقائق.",
+        explanation: "عندما تكتب عن نفسك تستخدم الضمير [I]، وقاعدته في المضارع البسيط سهلة جداً: اكتب [I] ثم الفعل بصورته الأساسية مباشرة مثل [I wake up] و [I eat] دون إضافة [s].",
+        keyExpressions: [
+          { en: "healthy breakfast", ar: "فطور صحي" },
+          { en: "for ten minutes", ar: "لمدة عشر دقائق" }
+        ],
+        overlays: [
+          {
+            id: "q4_1",
+            x: 49.5,
+            y: 89.9,
+            displayType: "text",
+            answerText: "I wake up at seven o'clock every morning.",
+            questionRef: "السطر 1 — الجملة الأولى عن الروتين الصباحي:",
+            why: "استخدمنا الضمير [I] متبوعاً بالفعل الأساسي [wake up] بدون [s]، ومع الساعة استخدمنا حرف الجر [at]."
+          },
+          {
+            id: "q4_2",
+            x: 49.5,
+            y: 92.7,
+            displayType: "text",
+            answerText: "I eat a healthy breakfast and read for ten minutes.",
+            questionRef: "السطر 2 — الجملة الثانية عن الروتين الصباحي:",
+            why: "ربطنا فعلين أساسيين [eat] و [read] بحرف العطف [and] مع الضمير [I] للتعبير عن عادة صباحية متكررة."
+          }
+        ]
+      }
+    ],
+    extraNotes: {
+      prerequisiteBridge: {
+        needed: true,
+        parentRuleName: "Present Simple Tense",
+        quickReminder: "يعتمد هذا الدرس بالكامل على التمييز بين ضمائر المفرد [He / She / It] التي تأخذ [s] مع الفعل، وبقية الضمائر [I / You / We / They] التي تأخذ الفعل مجرداً."
+      },
+      commonMistakes: [
+        "إضافة [s] بعد [doesn't] مثل [He doesn't drinks]؛ الصواب حذف الـ [s] من الفعل الرئيسي لتصبح [He doesn't drink].",
+        "نسيان تحويل حرف [y] المسبوق بحرف ساكن إلى [ies] مثل [study] التي تصبح [studies] مع [She] وليس [studys]."
+      ],
+      languageTips: [
+        "نضع حرف الجر [at] مع الساعات مثل [at six o'clock]، وحرف الجر [on] مع أيام الأسبوع مثل [on Fridays].",
+        "الفعل المنتهي بـ [o / ch / sh / s / x] نضيف له [es] مع المفرد مثل [go → goes] و [watch → watches]."
+      ]
+    }
+  };
+
+  /* ============================================================
+     3. APPLICATION STATE
+     ============================================================ */
+  const STORAGE_KEY = "elap_page_decoder_library_v1";
+  const DEMO_IMG_URL = createDemoBookSvgDataUrl();
+
+  function getAllOverlayIds(pageData) {
+    const ids = new Set();
+    if (!pageData || !Array.isArray(pageData.sections)) return ids;
+    pageData.sections.forEach(sec => {
+      if (Array.isArray(sec.overlays)) {
+        sec.overlays.forEach(ov => {
+          if (ov && ov.id) ids.add(ov.id);
+        });
+      }
+    });
+    return ids;
+  }
+
+  const state = {
+    pageData: JSON.parse(JSON.stringify(DEMO_PAGE_DATA)),
+    imageUrl: DEMO_IMG_URL,
+    imageFile: null,
+    imageIsDemo: true,
+    showSolutions: true,
+    visibleOverlayIds: getAllOverlayIds(DEMO_PAGE_DATA),
+    activeReasonOverlay: null, // { sIdx, oIdx, ov }
+    choiceMarkerStyle: "circle", // "circle" | "box" | "underline"
+    overlayOpacity: 88,
+    dragMode: false,
+    rotation: 0,
+    zoom: 1,
+    brightness: 100,
+    contrast: 100,
+    mobileMode: "book", // "book" | "cards" | "split"
+    miniCollapsed: false,
+    allCardsExpanded: true,
+    revealedOverrides: {}, // overlayId -> boolean
+    speechRate: 1.0,
+    availableVoices: [],
+    speech: {
+      queue: [],
+      index: 0,
+      active: false,
+      paused: false,
+      runId: 0
+    },
+    bottomCurtainOpen: false
+  };
+
+  /* ============================================================
+     4. DOM REFERENCES
+     ============================================================ */
+  const els = {
+    voiceSelect: document.getElementById("voiceSelect"),
+    speedBtn: document.getElementById("speedBtn"),
+    sampleVoiceBtn: document.getElementById("sampleVoiceBtn"),
+    openLibraryBtn: document.getElementById("openLibraryBtn"),
+    savedCountBadge: document.getElementById("savedCountBadge"),
+
+    studioCurtain: document.getElementById("inputStudioCurtain"),
+    studioHeaderToggle: document.getElementById("studioHeaderToggle"),
+    studioArrow: document.getElementById("studioArrow"),
+    studioHintBadge: document.getElementById("studioHintBadge"),
+    uploadDropzone: document.getElementById("uploadDropzone"),
+    bookFileInput: document.getElementById("bookFileInput"),
+    uploadPreviewChip: document.getElementById("uploadPreviewChip"),
+    uploadThumbImg: document.getElementById("uploadThumbImg"),
+    uploadFileName: document.getElementById("uploadFileName"),
+    clearImageBtn: document.getElementById("clearImageBtn"),
+    copyPromptBtn: document.getElementById("copyPromptBtn"),
+    copyImageBtn: document.getElementById("copyImageBtn"),
+    jsonInput: document.getElementById("jsonInput"),
+    pasteJsonBtn: document.getElementById("pasteJsonBtn"),
+    clearJsonBtn: document.getElementById("clearJsonBtn"),
+    decodeNowBtn: document.getElementById("decodeNowBtn"),
+    loadDemoBtn: document.getElementById("loadDemoBtn"),
+
+    workspaceGrid: document.getElementById("workspaceGrid"),
+    liveBookPanel: document.getElementById("liveBookPanel"),
+    mobileMiniPreview: document.getElementById("mobileMiniPreview"),
+    miniBookImg: document.getElementById("miniBookImg"),
+    miniOverlaysLayer: document.getElementById("miniOverlaysLayer"),
+    miniExpandBookBtn: document.getElementById("miniExpandBookBtn"),
+    miniToggleCollapseBtn: document.getElementById("miniToggleCollapseBtn"),
+
+    bookStatsLabel: document.getElementById("bookStatsLabel"),
+    readFullPageBtn: document.getElementById("readFullPageBtn"),
+    toggleSolutionsBtn: document.getElementById("toggleSolutionsBtn"),
+    choiceStyleBtn: document.getElementById("choiceStyleBtn"),
+    toggleDragModeBtn: document.getElementById("toggleDragModeBtn"),
+    rotateBtn: document.getElementById("rotateBtn"),
+    zoomOutBtn: document.getElementById("zoomOutBtn"),
+    zoomResetBtn: document.getElementById("zoomResetBtn"),
+    zoomInBtn: document.getElementById("zoomInBtn"),
+    zoomLabel: document.getElementById("zoomLabel"),
+    opacitySlider: document.getElementById("opacitySlider"),
+    opacityVal: document.getElementById("opacityVal"),
+    brightnessSlider: document.getElementById("brightnessSlider"),
+    brightnessVal: document.getElementById("brightnessVal"),
+    contrastSlider: document.getElementById("contrastSlider"),
+    contrastVal: document.getElementById("contrastVal"),
+    resetVisionBtn: document.getElementById("resetVisionBtn"),
+    dragModeBanner: document.getElementById("dragModeBanner"),
+    finishDragBtn: document.getElementById("finishDragBtn"),
+    bookViewport: document.getElementById("bookViewport"),
+    bookCanvasSizer: document.getElementById("bookCanvasSizer"),
+    bookStageInner: document.getElementById("bookStageInner"),
+    bookImage: document.getElementById("bookImage"),
+    overlaysLayer: document.getElementById("overlaysLayer"),
+    stopSpeechBtn: document.getElementById("stopSpeechBtn"),
+
+    miniReasonSheet: document.getElementById("miniReasonSheet"),
+    miniReasonBadge: document.getElementById("miniReasonBadge"),
+    miniReasonJumpBtn: document.getElementById("miniReasonJumpBtn"),
+    miniReasonCloseBtn: document.getElementById("miniReasonCloseBtn"),
+    miniReasonAnswerText: document.getElementById("miniReasonAnswerText"),
+    miniReasonSpeakBtn: document.getElementById("miniReasonSpeakBtn"),
+    miniReasonWhyText: document.getElementById("miniReasonWhyText"),
+
+    popoverBackdrop: document.getElementById("popoverBackdrop"),
+    bookFloatingPopover: document.getElementById("bookFloatingPopover"),
+
+    floatingAudioPlayer: document.getElementById("floatingAudioPlayer"),
+    audioStatusIcon: document.getElementById("audioStatusIcon"),
+    audioNowStatus: document.getElementById("audioNowStatus"),
+    audioQueueProgress: document.getElementById("audioQueueProgress"),
+    audioNowExcerpt: document.getElementById("audioNowExcerpt"),
+    audioPauseResumeBtn: document.getElementById("audioPauseResumeBtn"),
+    audioStopBtn: document.getElementById("audioStopBtn"),
+
+    pageTitleDisplay: document.getElementById("pageTitleDisplay"),
+    pageSummaryDisplay: document.getElementById("pageSummaryDisplay"),
+    savePageBtn: document.getElementById("savePageBtn"),
+    expandAllCardsBtn: document.getElementById("expandAllCardsBtn"),
+    reopenStudioBtn: document.getElementById("reopenStudioBtn"),
+    sectionsList: document.getElementById("sectionsList"),
+
+    curtainBackdrop: document.getElementById("curtainBackdrop"),
+    bottomCurtain: document.getElementById("bottomCurtain"),
+    bottomCurtainHandle: document.getElementById("bottomCurtainHandle"),
+    bottomCurtainArrow: document.getElementById("bottomCurtainArrow"),
+    bottomCurtainStateText: document.getElementById("bottomCurtainStateText"),
+    extraNotesCountBadge: document.getElementById("extraNotesCountBadge"),
+    extraNotesContainer: document.getElementById("extraNotesContainer"),
+    studentQuestionInput: document.getElementById("studentQuestionInput"),
+    copyQuestionWithPageBtn: document.getElementById("copyQuestionWithPageBtn"),
+
+    libraryModal: document.getElementById("libraryModal"),
+    closeLibraryBtn: document.getElementById("closeLibraryBtn"),
+    libraryListContainer: document.getElementById("libraryListContainer"),
+    toast: document.getElementById("toast")
+  };
+
+  /* ============================================================
+     5. UTILITIES (Escaping, Bidi Chips, Toast, Clipboard)
+     ============================================================ */
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatBidiText(str) {
+    if (!str) return "";
+    let safe = escapeHtml(str);
+    safe = safe.replace(/\[([^\]]+)\]/g, (_, inner) => `<bdi dir="ltr" class="en-chip">${inner}</bdi>`);
+    safe = safe.replace(/(<bdi[^>]*>.*?<\/bdi>)|([A-Za-z_][A-Za-z0-9_\s'+\-\/\.,?!]{1,70}[A-Za-z0-9_?!\.])/g, (match, existingBdi, latinPhrase) => {
+      if (existingBdi) return existingBdi;
+      const trimmed = latinPhrase.trim();
+      if (!trimmed) return match;
+      return ` <bdi dir="ltr" class="en-chip">${trimmed}</bdi> `;
+    });
+    return safe;
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(window._elapToastTimer);
+    window._elapToastTimer = setTimeout(() => {
+      els.toast.classList.remove("show");
+    }, 3400);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(successMsg))
+        .catch(() => fallbackCopyText(text, successMsg));
+    } else {
+      fallbackCopyText(text, successMsg);
+    }
+  }
+
+  function fallbackCopyText(text, successMsg) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    } catch {
+      showToast("⚠️ تعذر النسخ التلقائي — يرجى النسخ يدوياً.");
+    }
+  }
+
+  function splitIntoSentences(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return [];
+    const lines = clean.split(/\n+/).map(l => l.trim()).filter(Boolean);
+    const sentences = [];
+    lines.forEach(line => {
+      const matches = line.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
+      if (matches) {
+        matches.forEach(part => {
+          const trimmed = part.trim();
+          if (trimmed) sentences.push(trimmed);
+        });
+      }
+    });
+    return sentences.length ? sentences : [clean];
+  }
+
+  /* ============================================================
+     6. INTEGRATED SPEECH PLAYER (Queue + Pause / Resume / Stop + Full Page)
+     ============================================================ */
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const all = window.speechSynthesis.getVoices();
+    const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    state.availableVoices = enVoices.length ? enVoices : all;
+    const prevVal = els.voiceSelect.value;
+    els.voiceSelect.innerHTML = "";
+    if (!state.availableVoices.length) {
+      const opt = document.createElement("option");
+      opt.textContent = "Default Browser Voice";
+      els.voiceSelect.appendChild(opt);
+      return;
+    }
+    state.availableVoices.forEach((voice, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = `${voice.name} (${voice.lang})`;
+      if (voice.name.includes("Google US English") || voice.name.includes("Natural") || voice.default) {
+        opt.selected = true;
+      }
+      els.voiceSelect.appendChild(opt);
+    });
+    if (prevVal && els.voiceSelect.options[prevVal]) {
+      els.voiceSelect.value = prevVal;
+    }
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function toggleSpeechRate() {
+    const rates = [1.0, 0.8, 0.65];
+    const nextIdx = (rates.indexOf(state.speechRate) + 1) % rates.length;
+    state.speechRate = rates[nextIdx];
+    els.speedBtn.textContent = state.speechRate + "x";
+    showToast(`سرعة النطق: ${state.speechRate}x`);
+  }
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll(".speaking-now").forEach(b => b.classList.remove("speaking-now"));
+  }
+
+  function updateAudioPlayerUI() {
+    const sp = state.speech;
+    if (!sp.active || !sp.queue.length) {
+      els.floatingAudioPlayer.classList.remove("visible");
+      els.stopSpeechBtn.style.display = "none";
+      els.readFullPageBtn.classList.remove("is-active");
+      return;
+    }
+
+    const entry = sp.queue[sp.index] || sp.queue[0];
+    els.floatingAudioPlayer.classList.add("visible");
+    els.stopSpeechBtn.style.display = "inline-flex";
+
+    els.audioStatusIcon.textContent = sp.paused ? "⏸️" : "🔊";
+    els.audioNowStatus.textContent = sp.paused
+      ? `متوقف مؤقتاً — ${entry.label || "القراءة"}`
+      : `يُقرأ الآن: ${entry.label || "القراءة"}`;
+    els.audioQueueProgress.textContent = sp.queue.length > 1 ? `(${sp.index + 1}/${sp.queue.length})` : "";
+    els.audioNowExcerpt.textContent = entry.text || "";
+
+    els.audioPauseResumeBtn.textContent = sp.paused ? "▶️ استئناف" : "⏸️ إيقاف مؤقت";
+    els.audioPauseResumeBtn.classList.toggle("btn-primary", sp.paused);
+    els.audioPauseResumeBtn.classList.toggle("btn-amber", !sp.paused);
+  }
+
+  function stopSpeech() {
+    state.speech.runId++;
+    state.speech.queue = [];
+    state.speech.index = 0;
+    state.speech.active = false;
+    state.speech.paused = false;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeakingHighlights();
+    updateAudioPlayerUI();
+  }
+
+  function pauseOrResumeSpeech() {
+    if (!("speechSynthesis" in window) || !state.speech.active) return;
+
+    if (!state.speech.paused) {
+      state.speech.paused = true;
+      try { window.speechSynthesis.pause(); } catch {}
+      updateAudioPlayerUI();
+      showToast("⏸️ تم إيقاف القراءة مؤقتاً");
+    } else {
+      state.speech.paused = false;
+      updateAudioPlayerUI();
+      if (window.speechSynthesis.paused) {
+        try { window.speechSynthesis.resume(); } catch {}
+      } else if (!window.speechSynthesis.speaking) {
+        // Fallback for mobile browsers that cancel instead of pausing
+        speakCurrentQueueItem(state.speech.runId);
+      }
+      showToast("▶️ تم استئناف القراءة");
+    }
+  }
+
+  function speakCurrentQueueItem(runId) {
+    if (runId !== state.speech.runId) return;
+    const sp = state.speech;
+    if (sp.index >= sp.queue.length) {
+      stopSpeech();
+      return;
+    }
+
+    const entry = sp.queue[sp.index];
+    const cleanText = String(entry.text || "").replace(/\[|\]/g, "").trim();
+    if (!cleanText) {
+      sp.index++;
+      speakCurrentQueueItem(runId);
+      return;
+    }
+
+    clearSpeakingHighlights();
+    if (entry.highlightEl && entry.highlightEl.isConnected) {
+      entry.highlightEl.classList.add("speaking-now");
+    } else if (entry.sIdx !== undefined && entry.itemNum !== undefined) {
+      const row = document.getElementById(`sec-item-${entry.sIdx}-${entry.itemNum}`);
+      if (row) row.classList.add("speaking-now");
+    }
+
+    if (entry.sIdx !== undefined) {
+      document.querySelectorAll(".audio-pin.active-pin").forEach(p => p.classList.remove("active-pin"));
+      document.querySelectorAll(`.audio-pin[data-s-idx="${entry.sIdx}"]`).forEach(p => p.classList.add("active-pin"));
+    }
+
+    updateAudioPlayerUI();
+
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    const chosen = state.availableVoices[Number(els.voiceSelect.value)];
+    if (chosen) utter.voice = chosen;
+    utter.lang = chosen ? chosen.lang : "en-US";
+    utter.rate = state.speechRate;
+
+    utter.onend = () => {
+      if (runId !== state.speech.runId) return;
+      if (state.speech.paused) return;
+      state.speech.index++;
+      if (state.speech.index < state.speech.queue.length) {
+        speakCurrentQueueItem(runId);
+      } else {
+        stopSpeech();
+      }
+    };
+
+    utter.onerror = (ev) => {
+      if (runId !== state.speech.runId) return;
+      if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      state.speech.index++;
+      if (state.speech.index < state.speech.queue.length) {
+        speakCurrentQueueItem(runId);
+      } else {
+        stopSpeech();
+      }
+    };
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function playSpeechQueue(entries) {
+    if (!("speechSynthesis" in window)) {
+      showToast("متصفحك لا يدعم النطق الصوتي.");
+      return;
+    }
+    const valid = (entries || [])
+      .map(e => ({
+        text: String(e.text || "").replace(/\[|\]/g, "").trim(),
+        label: e.label || "استماع",
+        sIdx: e.sIdx,
+        itemNum: e.itemNum,
+        highlightEl: e.highlightEl || null
+      }))
+      .filter(e => e.text.length > 0);
+
+    if (!valid.length) {
+      showToast("لا يوجد نص إنجليزي متاح للقراءة في هذا الجزء.");
+      return;
+    }
+
+    state.speech.runId++;
+    const myRunId = state.speech.runId;
+    window.speechSynthesis.cancel();
+
+    state.speech.queue = valid;
+    state.speech.index = 0;
+    state.speech.active = true;
+    state.speech.paused = false;
+
+    speakCurrentQueueItem(myRunId);
+  }
+
+  function speakEnglish(text, highlightEl, label) {
+    const clean = String(text || "").replace(/\[|\]/g, "").trim();
+    if (!clean) return;
+    playSpeechQueue([{ text: clean, label: label || "استماع", highlightEl }]);
+  }
+
+  function readSectionItems(sIdx, includeHeader) {
+    const sec = state.pageData.sections[sIdx];
+    if (!sec) return;
+    const queue = [];
+    if (includeHeader && sec.questionHeader) {
+      queue.push({ text: sec.questionHeader, label: `رأس القسم ${sec.order}`, sIdx });
+    }
+    if (sec.items && sec.items.length) {
+      sec.items.forEach(item => {
+        queue.push({
+          text: item.en,
+          label: `القسم ${sec.order} — فقرة ${item.num}`,
+          sIdx,
+          itemNum: item.num
+        });
+      });
+    } else if (sec.cleanEnglishText) {
+      splitIntoSentences(sec.cleanEnglishText).forEach((sent, idx) => {
+        queue.push({ text: sent, label: `القسم ${sec.order} — جملة ${idx + 1}`, sIdx });
+      });
+    }
+    if (!queue.length && sec.questionHeader) {
+      queue.push({ text: sec.questionHeader, label: `رأس القسم ${sec.order}`, sIdx });
+    }
+    playSpeechQueue(queue);
+  }
+
+  function readFullPage() {
+    const queue = [];
+    state.pageData.sections.forEach((sec, sIdx) => {
+      if (sec.questionHeader) {
+        queue.push({ text: sec.questionHeader, label: `رأس القسم ${sec.order}`, sIdx });
+      }
+      if (sec.items && sec.items.length) {
+        sec.items.forEach(item => {
+          queue.push({
+            text: item.en,
+            label: `القسم ${sec.order} — فقرة ${item.num}`,
+            sIdx,
+            itemNum: item.num
+          });
+        });
+      } else if (sec.cleanEnglishText) {
+        splitIntoSentences(sec.cleanEnglishText).forEach((sent, idx) => {
+          queue.push({ text: sent, label: `القسم ${sec.order} — جملة ${idx + 1}`, sIdx });
+        });
+      }
+    });
+
+    if (!queue.length) {
+      showToast("لا توجد نصوص إنجليزية في هذه الصفحة للقراءة.");
+      return;
+    }
+    els.readFullPageBtn.classList.add("is-active");
+    playSpeechQueue(queue);
+    showToast("🔊 بدأت قراءة الصفحة كاملة من الأعلى للأسفل");
+  }
+
+  /* ============================================================
+     7. STUDIO CONTROLS (Upload, Copy Image, Paste & Clean JSON)
+     ============================================================ */
+  function toggleStudio(forceOpen) {
+    const shouldOpen = typeof forceOpen === "boolean"
+      ? forceOpen
+      : !els.studioCurtain.classList.contains("open");
+    els.studioCurtain.classList.toggle("open", shouldOpen);
+    els.studioArrow.textContent = shouldOpen ? "▲" : "▼";
+    els.studioHeaderToggle.setAttribute("aria-expanded", String(shouldOpen));
+    els.studioHintBadge.textContent = shouldOpen
+      ? "اضغط لطيّ الاستوديو والتركيز على الصفحة"
+      : "اضغط لفتح الاستوديو وتفكيك صفحة جديدة";
+  }
+
+  function handleLocalImageFile(file) {
+    if (!file || !file.type.startsWith("image/")) {
+      showToast("⚠️ يرجى اختيار ملف صورة صالح (JPG / PNG / WebP).");
+      return;
+    }
+    if (state.imageUrl && state.imageUrl.startsWith("blob:")) {
+      URL.revokeObjectURL(state.imageUrl);
+    }
+    const objUrl = URL.createObjectURL(file);
+    state.imageUrl = objUrl;
+    state.imageFile = file;
+    state.imageIsDemo = false;
+
+    els.uploadThumbImg.src = objUrl;
+    els.uploadFileName.textContent = file.name || "صورة صفحة الكتاب";
+    els.uploadPreviewChip.classList.add("visible");
+
+    applyBookImageSource(objUrl);
+    showToast("📸 تم تحميل صورة الكتاب محلياً بنجاح!");
+  }
+
+  function clearUploadedImage() {
+    if (state.imageUrl && state.imageUrl.startsWith("blob:")) {
+      URL.revokeObjectURL(state.imageUrl);
+    }
+    state.imageFile = null;
+    state.imageUrl = DEMO_IMG_URL;
+    state.imageIsDemo = true;
+    els.bookFileInput.value = "";
+    els.uploadPreviewChip.classList.remove("visible");
+    applyBookImageSource(DEMO_IMG_URL);
+    showToast("تمت العودة للصورة النموذجية.");
+  }
+
+  async function copyCurrentImageToClipboard() {
+    if (state.imageIsDemo && !state.imageFile) {
+      showToast("📸 ارفع صورة صفحتك أولاً، ثم اضغط «نسخ الصورة».");
+      return;
+    }
+    if (!navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof window.ClipboardItem === "undefined") {
+      showToast("📱 متصفح الجوال لا يدعم نسخ الصور مباشرة للحافظة — أرفق الصورة من الاستوديو داخل تطبيق الذكاء الاصطناعي.");
+      return;
+    }
+    try {
+      const img = els.bookImage;
+      if (!img.complete || !img.naturalWidth) {
+        showToast("⏳ انتظر لحظة حتى يكتمل تحميل الصورة ثم حاول مجدداً.");
+        return;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+
+      const pngBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("Blob error"))), "image/png");
+      });
+
+      await navigator.clipboard.write([new window.ClipboardItem({ "image/png": pngBlob })]);
+      showToast("✅ تم نسخ الصورة للحافظة! الصقها مباشرة (Ctrl + V) في الذكاء الاصطناعي.");
+    } catch {
+      showToast("📱 تعذر نسخ الصورة برمجياً في هذا المتصفح — يمكنك إرفاقها مباشرة من معرض الصور في تطبيق الذكاء الاصطناعي.");
+    }
+  }
+
+  function extractAndCleanJson(rawText) {
+    if (!rawText || !rawText.trim()) {
+      throw new Error("الصندوق فارغ! يرجى لصق كود JSON أولاً.");
+    }
+    let text = rawText.trim();
+    const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenceMatch && fenceMatch[1]) {
+      text = fenceMatch[1].trim();
+    }
+    const firstBrace = text.indexOf("{");
+    const lastBrace = text.lastIndexOf("}");
+    if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+      throw new Error("لم يتم العثور على كود JSON صالح (الأقواس { } مفقودة).");
+    }
+    text = text.slice(firstBrace, lastBrace + 1);
+    text = text
+      .replace(/,\s*([}\]])/g, "$1")
+      .replace(/[\u201C\u201D]/g, '"');
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error("صيغة الـ JSON غير مكتملة أو بها خطأ نحوي. تأكد من نسخ الرد كاملاً من الذكاء الاصطناعي.");
+    }
+  }
+
+  function normalizePageData(raw) {
+    const sectionsRaw = Array.isArray(raw.sections) ? raw.sections : [];
+    const sections = sectionsRaw.map((sec, idx) => {
+      const typeVal = String(sec.type || "reading").toLowerCase().trim();
+      const validTypes = ["grammar", "reading", "conversation", "exercise", "writing"];
+      const normalizedType = validTypes.includes(typeVal) ? typeVal : "reading";
+      const pinX = clampPercent(sec.audioPin && sec.audioPin.x, 90);
+      const pinY = clampPercent(sec.audioPin && sec.audioPin.y, Math.min(90, 16 + idx * 20));
+
+      const overlays = Array.isArray(sec.overlays)
+        ? sec.overlays.map((ov, oIdx) => {
+            const dt = String(ov.displayType || "text").toLowerCase().trim();
+            const validDt = ["text", "checkmark", "circle", "box", "underline", "note_button"].includes(dt) ? dt : "text";
+            return {
+              id: String(ov.id || `s${idx + 1}_q${oIdx + 1}`),
+              x: clampPercent(ov.x, 50),
+              y: clampPercent(ov.y, Math.min(95, pinY + 8 + oIdx * 7)),
+              displayType: validDt,
+              answerText: String(ov.answerText || ""),
+              questionRef: String(ov.questionRef || ""),
+              why: String(ov.why || "")
+            };
+          })
+        : [];
+
+      let solutionPin = null;
+      if (overlays.length > 0) {
+        const spX = sec.solutionPin && sec.solutionPin.x !== undefined
+          ? clampPercent(sec.solutionPin.x, Math.max(8, pinX - 8.5))
+          : clampPercent(pinX > 18 ? pinX - 8.5 : pinX + 8.5, 81.5);
+        const spY = sec.solutionPin && sec.solutionPin.y !== undefined
+          ? clampPercent(sec.solutionPin.y, pinY)
+          : pinY;
+        solutionPin = { x: spX, y: spY };
+      }
+
+      const questionHeader = String(sec.questionHeader || "").trim();
+
+      let items = Array.isArray(sec.items)
+        ? sec.items.map((it, itIdx) => ({
+            num: Number(it.num) || (itIdx + 1),
+            en: String(it.en || "").trim(),
+            ar: String(it.ar || "").trim()
+          })).filter(it => it.en || it.ar)
+        : [];
+
+      let cleanEnglishText = String(sec.cleanEnglishText || "").trim();
+      if (!items.length && cleanEnglishText) {
+        items = splitIntoSentences(cleanEnglishText).map((s, sI) => ({
+          num: sI + 1,
+          en: s,
+          ar: ""
+        }));
+      } else if (!cleanEnglishText && items.length) {
+        cleanEnglishText = items.map(it => it.en).filter(Boolean).join(" ");
+      }
+
+      const keyExpressions = Array.isArray(sec.keyExpressions)
+        ? sec.keyExpressions.map(k => ({
+            en: String(k.en || ""),
+            ar: String(k.ar || "")
+          })).filter(k => k.en || k.ar)
+        : [];
+
+      return {
+        order: Number(sec.order) || (idx + 1),
+        type: normalizedType,
+        label: String(sec.label || `القسم ${idx + 1}`),
+        questionHeader,
+        audioPin: { x: pinX, y: pinY },
+        solutionPin,
+        items,
+        cleanEnglishText,
+        arabicTranslation: String(sec.arabicTranslation || ""),
+        explanation: String(sec.explanation || ""),
+        keyExpressions,
+        overlays
+      };
+    }).sort((a, b) => a.order - b.order);
+
+    const extra = raw.extraNotes || {};
+    const pb = extra.prerequisiteBridge || {};
+
+    return {
+      pageTitle: String(raw.pageTitle || "صفحة مفكّكة"),
+      pageSummary: String(raw.pageSummary || ""),
+      sections,
+      extraNotes: {
+        prerequisiteBridge: {
+          needed: Boolean(pb.needed),
+          parentRuleName: String(pb.parentRuleName || ""),
+          quickReminder: String(pb.quickReminder || "")
+        },
+        commonMistakes: Array.isArray(extra.commonMistakes) ? extra.commonMistakes.map(String).filter(Boolean) : [],
+        languageTips: Array.isArray(extra.languageTips) ? extra.languageTips.map(String).filter(Boolean) : []
+      }
+    };
+  }
+
+  function clampPercent(val, fallback) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.max(2, Math.min(97, Number(n.toFixed(1))));
+  }
+
+  /* ============================================================
+     8. BOOK VISION TOOLS (Zoom, Rotate, Brightness, Contrast)
+     ============================================================ */
+  function applyBookImageSource(url) {
+    els.bookImage.src = url;
+    els.miniBookImg.src = url;
+    applyVisionTransforms();
+  }
+
+  function applyVisionTransforms() {
+    els.bookImage.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+    els.miniBookImg.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+    els.brightnessVal.textContent = `${state.brightness}%`;
+    els.contrastVal.textContent = `${state.contrast}%`;
+    els.opacityVal.textContent = `${state.overlayOpacity}%`;
+    const opVal = String((state.overlayOpacity / 100).toFixed(2));
+    els.overlaysLayer.style.setProperty("--overlay-opacity", opVal);
+    els.miniOverlaysLayer.style.setProperty("--overlay-opacity", opVal);
+    els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+
+    els.bookCanvasSizer.style.width = `${state.zoom * 100}%`;
+    els.bookStageInner.style.transform = `rotate(${state.rotation}deg)`;
+
+    // Adjust vertical padding when rotated 90/270 so tall pages never clip
+    if (state.rotation === 90 || state.rotation === 270) {
+      els.bookCanvasSizer.style.padding = "18% 0";
+    } else {
+      els.bookCanvasSizer.style.padding = "0";
+    }
+  }
+
+  /* ============================================================
+     9. RENDER OVERLAYS, SMART PINS (🎧 & ✍️), POPOVERS & DRAG
+     ============================================================ */
+  function renderOverlays() {
+    els.overlaysLayer.innerHTML = "";
+    els.miniOverlaysLayer.innerHTML = "";
+
+    let totalPins = 0;
+    let totalAnswers = 0;
+
+    state.pageData.sections.forEach((sec, sIdx) => {
+      totalPins++;
+      const pinBtn = createAudioPinElement(sec, sIdx, false);
+      els.overlaysLayer.appendChild(pinBtn);
+
+      const miniPin = createAudioPinElement(sec, sIdx, true);
+      els.miniOverlaysLayer.appendChild(miniPin);
+
+      if (sec.overlays.length > 0 && sec.solutionPin) {
+        const solPin = createSolutionPinElement(sec, sIdx, false);
+        els.overlaysLayer.appendChild(solPin);
+
+        const miniSolPin = createSolutionPinElement(sec, sIdx, true);
+        els.miniOverlaysLayer.appendChild(miniSolPin);
+      }
+
+      sec.overlays.forEach((ov, oIdx) => {
+        totalAnswers++;
+        const ovEl = createAnswerOverlayElement(ov, sIdx, oIdx, false);
+        els.overlaysLayer.appendChild(ovEl);
+
+        const miniOv = createAnswerOverlayElement(ov, sIdx, oIdx, true);
+        els.miniOverlaysLayer.appendChild(miniOv);
+      });
+    });
+
+    const visibleCount = state.visibleOverlayIds.size;
+    state.showSolutions = visibleCount > 0;
+
+    els.bookStatsLabel.textContent = `${totalPins} استماع 🎧 · ${visibleCount}/${totalAnswers} حل ظاهر ✍️`;
+    els.bookStageInner.classList.toggle("drag-mode", state.dragMode);
+    els.dragModeBanner.classList.toggle("visible", state.dragMode);
+    els.toggleDragModeBtn.classList.toggle("is-active", state.dragMode);
+    els.toggleDragModeBtn.textContent = state.dragMode ? "✔ إنهاء الضبط" : "✋ ضبط الأماكن";
+
+    els.toggleSolutionsBtn.textContent = visibleCount > 0 ? "🙈 إخفاء كل الحلول" : "👁️ إظهار كل الحلول";
+    els.toggleSolutionsBtn.classList.toggle("is-active", visibleCount === 0 && totalAnswers > 0);
+  }
+
+  function createAudioPinElement(sec, sIdx, isMini) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "audio-pin";
+    btn.style.left = `${sec.audioPin.x}%`;
+    btn.style.top = `${sec.audioPin.y}%`;
+    btn.title = `قائمة الاستماع للقسم ${sec.order}: ${sec.label}`;
+    btn.dataset.kind = "audioPin";
+    btn.dataset.sIdx = String(sIdx);
+    btn.innerHTML = `🎧<span class="audio-pin-order">${sec.order}</span>`;
+
+    if (isMini) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openAudioPopover(sIdx, btn);
+      });
+    } else {
+      attachPinOrOverlayInteraction(btn, () => sec.audioPin, () => openAudioPopover(sIdx, btn));
+    }
+    return btn;
+  }
+
+  function createSolutionPinElement(sec, sIdx, isMini) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const shownInSec = sec.overlays.filter(ov => state.visibleOverlayIds.has(ov.id)).length;
+    btn.className = "solution-pin" + (shownInSec > 0 ? " active-pin" : "");
+    btn.style.left = `${sec.solutionPin.x}%`;
+    btn.style.top = `${sec.solutionPin.y}%`;
+    btn.title = `تحكم بحلول القسم ${sec.order} (${sec.overlays.length} حلول)`;
+    btn.dataset.kind = "solutionPin";
+    btn.dataset.sIdx = String(sIdx);
+    btn.innerHTML = `✍️<span class="solution-pin-count">${sec.overlays.length}</span>`;
+
+    if (isMini) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openSolutionsPopover(sIdx, btn);
+      });
+    } else {
+      attachPinOrOverlayInteraction(btn, () => sec.solutionPin, () => openSolutionsPopover(sIdx, btn));
+    }
+    return btn;
+  }
+
+  function createAnswerOverlayElement(ov, sIdx, oIdx, isMini) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const isChoiceMarker = ["checkmark", "circle", "box", "underline"].includes(ov.displayType);
+    const markerVariant = ["circle", "box", "underline"].includes(ov.displayType)
+      ? ov.displayType
+      : state.choiceMarkerStyle;
+
+    const isVisible = state.dragMode || state.visibleOverlayIds.has(ov.id);
+    const isActiveReason = state.activeReasonOverlay && state.activeReasonOverlay.ov.id === ov.id;
+
+    btn.className = `answer-overlay ${isChoiceMarker ? `overlay-type-checkmark marker-${markerVariant}` : `overlay-type-${ov.displayType}`}`
+      + (isVisible ? "" : " hidden-solution")
+      + (isActiveReason ? " active-overlay" : "");
+    btn.style.left = `${ov.x}%`;
+    btn.style.top = `${ov.y}%`;
+    btn.dataset.kind = "answerOverlay";
+    btn.dataset.sIdx = String(sIdx);
+    btn.dataset.oIdx = String(oIdx);
+    btn.dataset.oid = ov.id;
+
+    if (isChoiceMarker) {
+      btn.innerHTML = `<span class="check-corner-badge" aria-hidden="true">✓</span>`;
+      btn.title = `الخيار الصحيح: ${ov.answerText}`;
+      btn.setAttribute("aria-label", `الخيار الصحيح: ${ov.answerText}`);
+    } else if (ov.displayType === "note_button") {
+      btn.textContent = "📝 الحل";
+      btn.title = "اضغط لعرض الحل والسبب";
+    } else {
+      btn.textContent = ov.answerText || "الحل";
+      btn.title = ov.answerText || "اضغط لعرض التعليل";
+    }
+
+    if (isMini) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerAnswerOverlayAction(sIdx, oIdx, ov);
+      });
+    } else {
+      attachPinOrOverlayInteraction(btn, () => ov, () => triggerAnswerOverlayAction(sIdx, oIdx, ov));
+    }
+    return btn;
+  }
+
+  function attachPinOrOverlayInteraction(el, getCoordObj, onClickAction) {
+    let dragging = false;
+    let moved = false;
+    let startClientX = 0;
+    let startClientY = 0;
+    let startXPercent = 0;
+    let startYPercent = 0;
+
+    el.addEventListener("pointerdown", (e) => {
+      if (!state.dragMode) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      moved = false;
+      startClientX = e.clientX;
+      startClientY = e.clientY;
+      const coord = getCoordObj();
+      startXPercent = coord.x;
+      startYPercent = coord.y;
+      el.classList.add("is-dragging");
+      try { el.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    el.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      const dxScreen = e.clientX - startClientX;
+      const dyScreen = e.clientY - startClientY;
+      if (Math.hypot(dxScreen, dyScreen) > 3) moved = true;
+
+      const stageW = els.bookStageInner.offsetWidth || 1;
+      const stageH = els.bookStageInner.offsetHeight || 1;
+
+      // Rotate pointer delta inversely to match rotated book stage
+      const rad = (-state.rotation * Math.PI) / 180;
+      const dxLocal = dxScreen * Math.cos(rad) - dyScreen * Math.sin(rad);
+      const dyLocal = dxScreen * Math.sin(rad) + dyScreen * Math.cos(rad);
+
+      const newX = clampPercent(startXPercent + (dxLocal / stageW) * 100, startXPercent);
+      const newY = clampPercent(startYPercent + (dyLocal / stageH) * 100, startYPercent);
+
+      const coord = getCoordObj();
+      coord.x = newX;
+      coord.y = newY;
+      el.style.left = `${newX}%`;
+      el.style.top = `${newY}%`;
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      el.classList.remove("is-dragging");
+      try { el.releasePointerCapture(e.pointerId); } catch {}
+      syncMiniOverlayPositions();
+    };
+    el.addEventListener("pointerup", endDrag);
+    el.addEventListener("pointercancel", endDrag);
+
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (state.dragMode || moved) {
+        moved = false;
+        return;
+      }
+      onClickAction();
+    });
+  }
+
+  function syncMiniOverlayPositions() {
+    els.miniOverlaysLayer.querySelectorAll(".audio-pin").forEach(pin => {
+      const sIdx = Number(pin.dataset.sIdx);
+      const sec = state.pageData.sections[sIdx];
+      if (sec) {
+        pin.style.left = `${sec.audioPin.x}%`;
+        pin.style.top = `${sec.audioPin.y}%`;
+      }
+    });
+    els.miniOverlaysLayer.querySelectorAll(".solution-pin").forEach(pin => {
+      const sIdx = Number(pin.dataset.sIdx);
+      const sec = state.pageData.sections[sIdx];
+      if (sec && sec.solutionPin) {
+        pin.style.left = `${sec.solutionPin.x}%`;
+        pin.style.top = `${sec.solutionPin.y}%`;
+      }
+    });
+    els.miniOverlaysLayer.querySelectorAll(".answer-overlay").forEach(ovEl => {
+      const sIdx = Number(ovEl.dataset.sIdx);
+      const oIdx = Number(ovEl.dataset.oIdx);
+      const ov = state.pageData.sections[sIdx]?.overlays[oIdx];
+      if (ov) {
+        ovEl.style.left = `${ov.x}%`;
+        ovEl.style.top = `${ov.y}%`;
+      }
+    });
+  }
+
+  /* ============================================================
+     9B. SMART FLOATING POPOVERS OVER BOOK IMAGE & MINI REASON SHEET
+     ============================================================ */
+  let lastPopoverAnchor = null;
+
+  function closeBookPopover() {
+    els.bookFloatingPopover.classList.remove("open");
+    els.popoverBackdrop.classList.remove("open");
+    els.bookFloatingPopover.innerHTML = "";
+    lastPopoverAnchor = null;
+  }
+
+  function positionFloatingPopover(anchorEl) {
+    lastPopoverAnchor = anchorEl || lastPopoverAnchor;
+    const pop = els.bookFloatingPopover;
+    pop.classList.add("open");
+    els.popoverBackdrop.classList.add("open");
+
+    const rect = lastPopoverAnchor ? lastPopoverAnchor.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, right: window.innerWidth / 2, bottom: window.innerHeight / 2, width: 0, height: 0 };
+    const popW = pop.offsetWidth || 310;
+    const popH = pop.offsetHeight || 220;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const margin = 10;
+    const bottomSafe = 74;
+
+    // Prefer placing right above the tap point; fall back to below if tight at top
+    let top = rect.top - popH - 10;
+    if (top < margin) {
+      top = rect.bottom + 10;
+    }
+    if (top + popH > vh - bottomSafe) {
+      top = Math.max(margin, vh - bottomSafe - popH);
+    }
+
+    let left = rect.left + rect.width / 2 - popW / 2;
+    left = Math.max(margin, Math.min(vw - popW - margin, left));
+
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
+  function openAudioPopover(sIdx, anchorEl) {
+    const sec = state.pageData.sections[sIdx];
+    if (!sec) return;
+
+    document.querySelectorAll(".audio-pin.active-pin").forEach(p => p.classList.remove("active-pin"));
+    document.querySelectorAll(`.audio-pin[data-s-idx="${sIdx}"]`).forEach(p => p.classList.add("active-pin"));
+
+    const items = sec.items || [];
+    const headerBtnHtml = sec.questionHeader
+      ? `<button type="button" class="btn btn-sky" data-pop-action="read-header" data-s-idx="${sIdx}" style="width:100%;">🗣️ رأس السؤال فقط</button>`
+      : "";
+
+    const hasTranslation = Boolean(sec.arabicTranslation || sec.explanation || items.some(it => it.ar));
+    const transToggleHtml = hasTranslation
+      ? `<button type="button" class="btn btn-amber" data-pop-action="toggle-trans" data-s-idx="${sIdx}" style="width:100%;">🌐 عرض الترجمة والشرح</button>`
+      : "";
+
+    const itemsWithAr = items.filter(it => it.ar);
+    const transBodyHtml = itemsWithAr.length
+      ? itemsWithAr.map((it) => {
+          const itemIdx = items.indexOf(it);
+          return `
+            <div class="popover-trans-item">
+              <span class="item-num-badge">${escapeHtml(String(it.num))}</span>
+              <span style="flex:1;">${formatBidiText(it.ar)}</span>
+              <button type="button" class="speak-btn" data-pop-action="read-item-keep" data-s-idx="${sIdx}" data-item-idx="${itemIdx}" style="width:30px; height:30px; font-size:0.85rem;" title="استمع للفقرة ${escapeHtml(String(it.num))}">🔊</button>
+            </div>`;
+        }).join("")
+      : (sec.arabicTranslation ? `<div class="popover-trans-item" style="display:block;">${formatBidiText(sec.arabicTranslation)}</div>` : "");
+
+    const transPanelHtml = hasTranslation
+      ? `<div id="popoverTransPanel" class="popover-trans-panel">
+           <span style="font-family:var(--font-ar-badge); font-size:0.82rem; font-weight:800; color:#6ee7b7;">🌐 الترجمة العربية</span>
+           ${transBodyHtml}
+           ${sec.explanation ? `<div class="popover-trans-expl"><strong style="color:#fde68a;">💡 شرح سريع:</strong> ${formatBidiText(sec.explanation)}</div>` : ""}
+           <button type="button" class="btn btn-sm btn-sky" data-pop-action="jump-card" data-s-idx="${sIdx}" style="width:100%; min-height:36px;">📖 فتح البطاقة الكاملة في الشرح</button>
+         </div>`
+      : "";
+
+    const numberedBtnsHtml = items.length
+      ? `<div>
+           <span class="popover-num-label">أو اختر رقم الجملة / الفقرة للاستماع إليها مع ترجمتها:</span>
+           <div class="popover-num-grid">
+             ${items.map((it, idx) => `
+               <button type="button" class="popover-num-btn" data-pop-action="read-item" data-s-idx="${sIdx}" data-item-idx="${idx}" title="${escapeHtml(it.en)}">
+                 ${escapeHtml(String(it.num))}
+               </button>
+             `).join("")}
+           </div>
+         </div>`
+      : "";
+
+    els.bookFloatingPopover.innerHTML = `
+      <div class="popover-head">
+        <span class="popover-title">🎧 استماع وترجمة — ${formatBidiText(sec.label)}</span>
+        <button type="button" class="btn btn-sm" data-pop-action="close" style="min-height:32px; padding:2px 9px; font-size:0.78rem;">✕</button>
+      </div>
+      <div class="popover-actions-stack">
+        ${headerBtnHtml}
+        <button type="button" class="btn btn-primary" data-pop-action="read-all-items" data-s-idx="${sIdx}" style="width:100%;">🔊 الكل (قراءة القسم / التمرين كاملاً)</button>
+        ${transToggleHtml}
+      </div>
+      ${numberedBtnsHtml}
+      ${transPanelHtml}
+    `;
+
+    positionFloatingPopover(anchorEl);
+  }
+
+  function openSolutionsPopover(sIdx, anchorEl) {
+    const sec = state.pageData.sections[sIdx];
+    if (!sec || !sec.overlays.length) return;
+
+    const numBtnsHtml = sec.overlays.map((ov, oIdx) => {
+      const isShown = state.visibleOverlayIds.has(ov.id);
+      return `
+        <button type="button" class="popover-num-btn ${isShown ? "is-shown" : ""}" data-pop-action="solve-one" data-s-idx="${sIdx}" data-o-idx="${oIdx}">
+          حل ${oIdx + 1}
+        </button>`;
+    }).join("");
+
+    els.bookFloatingPopover.innerHTML = `
+      <div class="popover-head">
+        <span class="popover-title">✍️ حلول — ${formatBidiText(sec.label)}</span>
+        <button type="button" class="btn btn-sm" data-pop-action="close" style="min-height:32px; padding:2px 9px; font-size:0.78rem;">✕</button>
+      </div>
+      <div class="popover-actions-row">
+        <button type="button" class="btn btn-primary" data-pop-action="solve-all" data-s-idx="${sIdx}" style="width:100%;">👁️ حل الكل</button>
+        <button type="button" class="btn btn-danger" data-pop-action="hide-all" data-s-idx="${sIdx}" style="width:100%;">🙈 إخفاء الكل</button>
+      </div>
+      <div>
+        <span class="popover-num-label">أو أظهر حلاً واحداً فقط فوق الصورة مع تعليله:</span>
+        <div class="popover-num-grid">${numBtnsHtml}</div>
+      </div>
+    `;
+
+    positionFloatingPopover(anchorEl);
+  }
+
+  function showMiniReasonSheet(sIdx, oIdx, ov) {
+    const sec = state.pageData.sections[sIdx];
+    if (!sec || !ov) return;
+    state.activeReasonOverlay = { kind: "solution", sIdx, oIdx, ov };
+    els.miniReasonBadge.textContent = `✍️ حل ${oIdx + 1} — ${sec.label}`;
+    els.miniReasonAnswerText.textContent = ov.answerText || "";
+    els.miniReasonWhyText.innerHTML = ov.why
+      ? `<strong style="color:#fde68a;">لماذا؟</strong> ${formatBidiText(ov.why)}`
+      : (ov.questionRef ? formatBidiText(ov.questionRef) : "إجابة صحيحة ومطابقة للقاعدة.");
+    els.miniReasonSheet.classList.add("visible");
+  }
+
+  function showMiniTranslationSheet(sIdx, item) {
+    const sec = state.pageData.sections[sIdx];
+    if (!sec || !item) return;
+    state.activeReasonOverlay = { kind: "item", sIdx, item };
+    els.miniReasonBadge.textContent = `🌐 ترجمة فقرة ${item.num} — ${sec.label}`;
+    els.miniReasonAnswerText.textContent = item.en || "";
+    els.miniReasonWhyText.innerHTML = item.ar
+      ? `<strong style="color:#6ee7b7;">الترجمة:</strong> ${formatBidiText(item.ar)}`
+      : (sec.arabicTranslation ? `<strong style="color:#6ee7b7;">الترجمة:</strong> ${formatBidiText(sec.arabicTranslation)}` : "");
+    els.miniReasonSheet.classList.add("visible");
+  }
+
+  function hideMiniReasonSheet() {
+    state.activeReasonOverlay = null;
+    els.miniReasonSheet.classList.remove("visible");
+    document.querySelectorAll(".answer-overlay.active-overlay").forEach(o => o.classList.remove("active-overlay"));
+  }
+
+  function triggerAnswerOverlayAction(sIdx, oIdx, ov) {
+    document.querySelectorAll(".answer-overlay.active-overlay").forEach(o => o.classList.remove("active-overlay"));
+    document.querySelectorAll(`.answer-overlay[data-s-idx="${sIdx}"][data-o-idx="${oIdx}"]`).forEach(o => o.classList.add("active-overlay"));
+
+    if (ov.answerText) {
+      speakEnglish(ov.answerText, null, `حل ${oIdx + 1}`);
+    }
+
+    state.revealedOverrides[ov.id] = true;
+    showMiniReasonSheet(sIdx, oIdx, ov);
+  }
+
+  function focusSectionCard(sIdx, overlayId) {
+    const card = document.getElementById(`section-card-${sIdx}`);
+    if (!card) return;
+    card.classList.add("open");
+    card.querySelector(".section-card-header")?.setAttribute("aria-expanded", "true");
+
+    document.querySelectorAll(".section-card.highlighted-card").forEach(c => c.classList.remove("highlighted-card"));
+    card.classList.add("highlighted-card");
+
+    if (overlayId) {
+      const qEl = document.getElementById(`question-item-${overlayId}`);
+      if (qEl) {
+        const ansBox = qEl.querySelector(".q-answer-box");
+        const toggleBtn = qEl.querySelector(".q-reveal-btn");
+        if (ansBox) ansBox.classList.remove("spoiler-hidden");
+        if (toggleBtn) toggleBtn.textContent = "🙈 إخفاء الإجابة";
+        document.querySelectorAll(".question-solution-item.highlighted-question").forEach(q => q.classList.remove("highlighted-question"));
+        qEl.classList.add("highlighted-question");
+        qEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+    }
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  /* ============================================================
+     10. RENDER SEQUENTIAL BREAKDOWN CARDS
+     ============================================================ */
+  const TYPE_META = {
+    reading: { label: "📖 قراءة Reading", cls: "type-reading" },
+    conversation: { label: "💬 محادثة Conversation", cls: "type-conversation" },
+    grammar: { label: "📐 قواعد Grammar", cls: "type-grammar" },
+    exercise: { label: "✏️ تمارين Exercises", cls: "type-exercise" },
+    writing: { label: "📝 كتابة Writing", cls: "type-writing" }
+  };
+
+  function renderCardsPanel() {
+    els.pageTitleDisplay.innerHTML = formatBidiText(state.pageData.pageTitle);
+    els.pageSummaryDisplay.innerHTML = formatBidiText(state.pageData.pageSummary);
+
+    if (!state.pageData.sections.length) {
+      els.sectionsList.innerHTML = `<div class="translation-box" style="text-align:center;">لا توجد أقسام لعرضها حالياً. الصق كود JSON في استوديو الإدخال للبدء.</div>`;
+      return;
+    }
+
+    els.sectionsList.innerHTML = state.pageData.sections.map((sec, sIdx) => {
+      const tMeta = TYPE_META[sec.type] || TYPE_META.reading;
+
+      const questionHeaderHtml = sec.questionHeader
+        ? `<div class="question-header-strip">
+             <div style="flex:1; min-width:180px;">
+               <span style="font-family:var(--font-ar-badge); font-size:0.76rem; color:#7dd3fc; display:block; margin-bottom:2px;">📌 رأس السؤال / التعليمة</span>
+               <div class="question-header-en">${escapeHtml(sec.questionHeader)}</div>
+             </div>
+             <button type="button" class="btn btn-sm btn-sky speak-header-btn" data-s-idx="${sIdx}" style="min-height:36px;">🗣️ رأس السؤال</button>
+           </div>`
+        : "";
+
+      const itemsList = sec.items && sec.items.length
+        ? sec.items
+        : splitIntoSentences(sec.cleanEnglishText).map((sent, i) => ({ num: i + 1, en: sent, ar: "" }));
+
+      const itemsHtml = itemsList.length
+        ? `<div class="english-reading-box">
+             <div class="reading-box-top">
+               <span class="sub-block-title">🎧 الجمل والفقرات المرقّمة (${itemsList.length})</span>
+               <button type="button" class="btn btn-sm btn-primary speak-full-section-btn" data-s-idx="${sIdx}">🔊 قراءة الكل بالتتابع</button>
+             </div>
+             <div class="items-list-stack">
+               ${itemsList.map((it, itIdx) => `
+                 <div id="sec-item-${sIdx}-${escapeHtml(String(it.num))}" class="section-item-row">
+                   <span class="item-num-badge">${escapeHtml(String(it.num))}</span>
+                   <div class="item-texts">
+                     <span class="item-en-line">${escapeHtml(it.en)}</span>
+                     ${it.ar ? `<span class="item-ar-line">${formatBidiText(it.ar)}</span>` : ""}
+                   </div>
+                   <button type="button" class="speak-btn speak-single-item-btn" data-s-idx="${sIdx}" data-item-idx="${itIdx}" title="استمع للفقرة ${escapeHtml(String(it.num))}" aria-label="استمع للفقرة ${escapeHtml(String(it.num))}">🔊</button>
+                 </div>
+               `).join("")}
+             </div>
+           </div>`
+        : "";
+
+      const expressionsHtml = sec.keyExpressions.length
+        ? `<div class="expressions-box">
+            <span class="sub-block-title" style="color:#e9d5ff;">🔑 التعابير والمفردات المهمة</span>
+            <div class="expressions-grid">
+              ${sec.keyExpressions.map(expr => `
+                <div class="expr-item">
+                  <div>
+                    <span class="expr-en">${escapeHtml(expr.en)}</span>
+                    <span class="expr-ar">${formatBidiText(expr.ar)}</span>
+                  </div>
+                  <button type="button" class="speak-btn" data-speak-text="${escapeHtml(expr.en)}" title="استمع للنطق" aria-label="استمع للنطق">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>`
+        : "";
+
+      const overlaysHtml = sec.overlays.length
+        ? `<div class="solutions-block">
+            <span class="sub-block-title" style="color:#6ee7b7;">✅ الأسئلة والحلول والتعليل (${sec.overlays.length})</span>
+            ${sec.overlays.map((ov, oIdx) => {
+              const isRevealed = state.revealedOverrides[ov.id] !== undefined
+                ? state.revealedOverrides[ov.id]
+                : state.visibleOverlayIds.has(ov.id);
+              return `
+                <div id="question-item-${escapeHtml(ov.id)}" class="question-solution-item">
+                  <div class="q-item-top">
+                    <div class="q-ref-text">${formatBidiText(ov.questionRef || `السؤال ${oIdx + 1}`)}</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm btn-sky q-locate-btn" data-s-idx="${sIdx}" data-o-idx="${oIdx}" style="min-height:34px; padding:4px 9px; font-size:0.78rem;">📍 على الصورة</button>
+                      <button type="button" class="btn btn-sm btn-amber q-reveal-btn" data-oid="${escapeHtml(ov.id)}" style="min-height:34px; padding:4px 9px; font-size:0.78rem;">${isRevealed ? "🙈 إخفاء الإجابة" : "👁️ إظهار الإجابة"}</button>
+                    </div>
+                  </div>
+                  <div class="q-answer-box ${isRevealed ? "" : "spoiler-hidden"}">
+                    <div class="q-spoiler-content">
+                      <div class="q-answer-row">
+                        <div>
+                          <span style="font-size:0.78rem; color:var(--text-muted); display:block;">الإجابة الصحيحة:</span>
+                          <span class="q-answer-val">${escapeHtml(ov.answerText)}</span>
+                        </div>
+                        <button type="button" class="speak-btn" data-speak-text="${escapeHtml(ov.answerText)}" title="استمع للإجابة" aria-label="استمع للإجابة">🔊</button>
+                      </div>
+                      ${ov.why ? `<div class="q-why-line"><strong style="color:#fde68a;">لماذا اخترنا هذه الإجابة؟</strong> ${formatBidiText(ov.why)}</div>` : ""}
+                    </div>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>`
+        : "";
+
+      return `
+        <article id="section-card-${sIdx}" class="section-card ${state.allCardsExpanded ? "open" : ""}">
+          <button type="button" class="section-card-header" aria-expanded="${state.allCardsExpanded ? "true" : "false"}">
+            <div class="section-head-main">
+              <span class="section-order-num">${sec.order}</span>
+              <span class="section-label-text">${formatBidiText(sec.label)}</span>
+              <span class="type-badge ${tMeta.cls}">${tMeta.label}</span>
+            </div>
+            <span class="section-chevron" aria-hidden="true">▼</span>
+          </button>
+
+          <div class="section-card-body">
+            ${questionHeaderHtml}
+            ${itemsHtml}
+
+            ${sec.arabicTranslation ? `
+              <div class="translation-box">
+                <span class="sub-block-title" style="color:#6ee7b7;">🌐 الترجمة العربية السلسة</span>
+                <p class="body-prose">${formatBidiText(sec.arabicTranslation)}</p>
+              </div>` : ""}
+
+            ${sec.explanation ? `
+              <div class="explanation-box">
+                <span class="sub-block-title" style="color:#fde68a;">💡 الشرح المبسط</span>
+                <p class="body-prose">${formatBidiText(sec.explanation)}</p>
+              </div>` : ""}
+
+            ${expressionsHtml}
+            ${overlaysHtml}
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  /* ============================================================
+     11. RENDER BOTTOM CURTAIN (Extra Notes + Ask Anything)
+     ============================================================ */
+  function renderBottomCurtainNotes() {
+    const extra = state.pageData.extraNotes || {};
+    const pb = extra.prerequisiteBridge || {};
+    const mistakes = extra.commonMistakes || [];
+    const tips = extra.languageTips || [];
+
+    const totalNotes = (pb.needed && pb.quickReminder ? 1 : 0) + mistakes.length + tips.length;
+    els.extraNotesCountBadge.textContent = String(totalNotes);
+
+    const blocks = [];
+
+    if (pb.needed || pb.quickReminder) {
+      blocks.push(`
+        <div class="bridge-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span style="font-family:var(--font-ar-badge); font-weight:800; color:#7dd3fc; font-size:0.95rem;">
+              🌉 جسر تأسيسي سريع ${pb.parentRuleName ? `— <bdi dir="ltr" class="en-chip">${escapeHtml(pb.parentRuleName)}</bdi>` : ""}
+            </span>
+            <a href="https://naifwork.github.io/grammar/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">📐 افتح غرفة القواعد</a>
+          </div>
+          <p style="font-size:0.92rem; color:#ecfdf5; line-height:1.7;">${formatBidiText(pb.quickReminder || "راجع القاعدة التأسيسية في غرفة القواعد لتثبيت الفهم.")}</p>
+        </div>
+      `);
+    }
+
+    if (mistakes.length) {
+      blocks.push(`
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-family:var(--font-ar-badge); font-weight:700; color:#fca5a5; font-size:0.92rem;">⚠️ أخطاء شائعة في تمارين هذه الصفحة:</div>
+          ${mistakes.map(m => `<div class="note-list-card">• ${formatBidiText(m)}</div>`).join("")}
+        </div>
+      `);
+    }
+
+    if (tips.length) {
+      blocks.push(`
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-family:var(--font-ar-badge); font-weight:700; color:#fde68a; font-size:0.92rem;">💡 فروق دقيقة وتنبيهات النطق والإملاء:</div>
+          ${tips.map(t => `<div class="note-list-card tip-card">• ${formatBidiText(t)}</div>`).join("")}
+        </div>
+      `);
+    }
+
+    if (!blocks.length) {
+      blocks.push(`<p style="color:var(--text-secondary); font-size:0.9rem;">لا توجد ملاحظات إضافية مسجلة لهذه الصفحة حالياً. يمكنك استخدام مربع الاستفسار الذكي بجانبه لطرح أي سؤال.</p>`);
+    }
+
+    els.extraNotesContainer.innerHTML = blocks.join("");
+  }
+
+  function setBottomCurtainOpen(isOpen) {
+    state.bottomCurtainOpen = Boolean(isOpen);
+    els.bottomCurtain.classList.toggle("open", state.bottomCurtainOpen);
+    els.curtainBackdrop.classList.toggle("open", state.bottomCurtainOpen);
+    els.bottomCurtainHandle.setAttribute("aria-expanded", String(state.bottomCurtainOpen));
+    els.bottomCurtainArrow.textContent = state.bottomCurtainOpen ? "🔽" : "🔼";
+    els.bottomCurtainStateText.textContent = state.bottomCurtainOpen ? "اسحب لأسفل أو اضغط للإغلاق" : "اسحب أو اضغط للفتح";
+  }
+
+  function copyStudentQuestionWithPage() {
+    const q = els.studentQuestionInput.value.trim() || "اشرح لي هذه الصفحة بشكل أبسط مع أمثلة إضافية.";
+    const extractedTexts = state.pageData.sections
+      .map(s => {
+        const head = s.questionHeader ? `Header: ${s.questionHeader}\n` : "";
+        const body = (s.items && s.items.length)
+          ? s.items.map(it => `${it.num}. ${it.en}`).join("\n")
+          : s.cleanEnglishText;
+        return `[${s.order}. ${s.label}]\n${head}${body}`;
+      })
+      .filter(Boolean)
+      .join("\n\n");
+
+    const combinedPrompt = `أنت معلم لغة إنجليزية خبير ومبسّط للعرب. أنا أدرس حالياً هذه الصفحة من الكتاب:
+- عنوان الصفحة: ${state.pageData.pageTitle}
+- ملخص الصفحة: ${state.pageData.pageSummary}
+
+النص الإنجليزي المستخرج من الصفحة:
+"""
+${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
+"""
+
+سؤالي عن هذه الصفحة:
+"${q}"
+
+أجبني بالعربية بأسلوب مبسط وواضح ومباشر، مع وضع الكلمات الإنجليزية بشكل واضح وأمثلة عملية سهلة.`;
+
+    copyText(combinedPrompt, "✅ تم نسخ سؤالك مع نص الصفحة! الصقه مباشرة في الذكاء الاصطناعي.");
+  }
+
+  /* ============================================================
+     12. MOBILE VIEW SWITCHER & MINI-PREVIEW
+     ============================================================ */
+  function setMobileMode(mode) {
+    state.mobileMode = mode;
+    els.workspaceGrid.setAttribute("data-mobile-view", mode);
+
+    document.querySelectorAll(".switch-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mobileMode === mode);
+    });
+
+    const showMini = mode === "split";
+    els.mobileMiniPreview.classList.toggle("visible", showMini);
+    if (showMini && state.miniCollapsed) {
+      els.mobileMiniPreview.classList.add("collapsed");
+    } else if (showMini) {
+      els.mobileMiniPreview.classList.remove("collapsed");
+    }
+  }
+
+  /* ============================================================
+     13. LOCALSTORAGE LIBRARY (محفوظاتي)
+     ============================================================ */
+  function getSavedPages() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function updateSavedCountBadge() {
+    els.savedCountBadge.textContent = String(getSavedPages().length);
+  }
+
+  function createCompressedImageSnapshot() {
+    if (state.imageIsDemo) return null;
+    try {
+      const img = els.bookImage;
+      if (!img.complete || !img.naturalWidth) return null;
+      const maxDim = 900;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.72);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveCurrentPage() {
+    const list = getSavedPages();
+    const snapshot = createCompressedImageSnapshot();
+    const entry = {
+      id: "page_" + Date.now(),
+      savedAt: new Date().toLocaleDateString("ar-SA"),
+      data: JSON.parse(JSON.stringify(state.pageData)),
+      imageDataUrl: snapshot
+    };
+
+    const existingIdx = list.findIndex(item => item.data && item.data.pageTitle === state.pageData.pageTitle);
+    if (existingIdx > -1) {
+      list[existingIdx] = entry;
+    } else {
+      list.unshift(entry);
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateSavedCountBadge();
+      showToast("💾 تم حفظ الصفحة مع الحلول ومواقعها في محفوظاتك!");
+    } catch {
+      // Retry without embedded image if localStorage quota exceeded
+      entry.imageDataUrl = null;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        updateSavedCountBadge();
+        showToast("💾 تم حفظ نصوص وحلول الصفحة (مساحة المتصفح ممتلئة للصورة — يمكنك إعادة اختيارها عند الفتح).");
+      } catch {
+        showToast("⚠️ مساحة التخزين المحلي ممتلئة — احذف بعض الصفحات القديمة من محفوظاتي.");
+      }
+    }
+  }
+
+  function openLibraryModal() {
+    const list = getSavedPages();
+    if (!list.length) {
+      els.libraryListContainer.innerHTML = `<p style="text-align:center; color:var(--text-secondary); padding:24px;">محفوظاتك فارغة حالياً. فكّك أي صفحة واضغط «حفظ في محفوظاتي» لتعود إليها في أي وقت!</p>`;
+    } else {
+      els.libraryListContainer.innerHTML = list.map((item, idx) => {
+        const d = item.data || {};
+        const secCount = Array.isArray(d.sections) ? d.sections.length : 0;
+        const ansCount = Array.isArray(d.sections)
+          ? d.sections.reduce((acc, s) => acc + (Array.isArray(s.overlays) ? s.overlays.length : 0), 0)
+          : 0;
+        return `
+          <div class="saved-item-card">
+            <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:200px;">
+              ${item.imageDataUrl ? `<img src="${item.imageDataUrl}" class="upload-thumb" alt="مصغّرة الصفحة" />` : `<div class="upload-thumb" style="display:flex; align-items:center; justify-content:center; background:rgba(16,185,129,0.14); font-size:1.3rem;">📖</div>`}
+              <div>
+                <div style="font-weight:800; color:#fff; font-size:0.98rem;">${formatBidiText(d.pageTitle || "صفحة محفوظة")}</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary);">حُفظت في: ${escapeHtml(item.savedAt || "")} · ${secCount} أقسام · ${ansCount} حلول</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm btn-primary lib-open-btn" data-idx="${idx}">📖 فتح</button>
+              <button type="button" class="btn btn-sm btn-danger lib-del-btn" data-idx="${idx}" title="حذف">🗑️</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    els.libraryModal.classList.add("open");
+  }
+
+  function closeLibraryModal() {
+    els.libraryModal.classList.remove("open");
+  }
+
+  function loadSavedPage(idx) {
+    const list = getSavedPages();
+    const item = list[idx];
+    if (!item || !item.data) return;
+
+    stopSpeech();
+    closeBookPopover();
+    hideMiniReasonSheet();
+    state.pageData = normalizePageData(item.data);
+    state.visibleOverlayIds = getAllOverlayIds(state.pageData);
+    state.revealedOverrides = {};
+    state.dragMode = false;
+
+    if (item.imageDataUrl) {
+      state.imageUrl = item.imageDataUrl;
+      state.imageFile = null;
+      state.imageIsDemo = false;
+      applyBookImageSource(item.imageDataUrl);
+    } else if (state.imageIsDemo) {
+      applyBookImageSource(DEMO_IMG_URL);
+    }
+
+    renderAll();
+    closeLibraryModal();
+    toggleStudio(false);
+    showToast("📖 تم استرجاع الصفحة من محفوظاتك!");
+  }
+
+  function deleteSavedPage(idx) {
+    const list = getSavedPages();
+    list.splice(idx, 1);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateSavedCountBadge();
+    openLibraryModal();
+    showToast("🗑️ تم حذف الصفحة من محفوظاتك.");
+  }
+
+  /* ============================================================
+     14. MASTER RENDER & EVENT BINDINGS
+     ============================================================ */
+  function renderAll() {
+    renderOverlays();
+    renderCardsPanel();
+    renderBottomCurtainNotes();
+    updateSavedCountBadge();
+  }
+
+  // Header Voice, Floating Audio Player & Library Events
+  els.speedBtn.addEventListener("click", toggleSpeechRate);
+  els.sampleVoiceBtn.addEventListener("click", () => {
+    speakEnglish("Welcome to Page Decoder! Tap any headphones icon to listen clearly.", null, "عينة صوتية");
+    showToast("🎧 جاري تشغيل العينة الصوتية...");
+  });
+  els.stopSpeechBtn.addEventListener("click", stopSpeech);
+  els.audioPauseResumeBtn.addEventListener("click", pauseOrResumeSpeech);
+  els.audioStopBtn.addEventListener("click", () => {
+    stopSpeech();
+    showToast("⏹️ تم إيقاف القراءة");
+  });
+  els.readFullPageBtn.addEventListener("click", readFullPage);
+
+  els.openLibraryBtn.addEventListener("click", openLibraryModal);
+  els.closeLibraryBtn.addEventListener("click", closeLibraryModal);
+  els.libraryModal.addEventListener("click", (e) => {
+    if (e.target === els.libraryModal) closeLibraryModal();
+  });
+
+  els.libraryListContainer.addEventListener("click", (e) => {
+    const openBtn = e.target.closest(".lib-open-btn");
+    if (openBtn) {
+      loadSavedPage(Number(openBtn.dataset.idx));
+      return;
+    }
+    const delBtn = e.target.closest(".lib-del-btn");
+    if (delBtn) {
+      deleteSavedPage(Number(delBtn.dataset.idx));
+    }
+  });
+
+  // Smart Floating Popover Delegated Events (🎧 Audio & ✍️ Solutions)
+  els.popoverBackdrop.addEventListener("click", closeBookPopover);
+  els.bookFloatingPopover.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pop-action]");
+    if (!btn) return;
+    const action = btn.dataset.popAction;
+    const sIdx = Number(btn.dataset.sIdx);
+    const sec = state.pageData.sections[sIdx];
+
+    if (action === "close") {
+      closeBookPopover();
+      return;
+    }
+
+    if (!sec) return;
+
+    if (action === "read-header") {
+      closeBookPopover();
+      if (sec.questionHeader) {
+        speakEnglish(sec.questionHeader, null, `رأس القسم ${sec.order}`);
+      }
+      return;
+    }
+
+    if (action === "read-all-items") {
+      closeBookPopover();
+      readSectionItems(sIdx, false);
+      return;
+    }
+
+    if (action === "toggle-trans") {
+      const panel = document.getElementById("popoverTransPanel");
+      if (panel) {
+        const nowOpen = !panel.classList.contains("open");
+        panel.classList.toggle("open", nowOpen);
+        btn.textContent = nowOpen ? "🙈 إخفاء الترجمة والشرح" : "🌐 عرض الترجمة والشرح";
+        positionFloatingPopover(lastPopoverAnchor);
+      }
+      return;
+    }
+
+    if (action === "jump-card") {
+      closeBookPopover();
+      if (window.innerWidth < 900 && state.mobileMode === "book") {
+        setMobileMode("split");
+      }
+      focusSectionCard(sIdx);
+      return;
+    }
+
+    if (action === "read-item" || action === "read-item-keep") {
+      const itemIdx = Number(btn.dataset.itemIdx);
+      const it = sec.items && sec.items[itemIdx];
+      if (action === "read-item") {
+        closeBookPopover();
+      }
+      if (it && it.en) {
+        if (it.ar || sec.arabicTranslation) {
+          showMiniTranslationSheet(sIdx, it);
+        }
+        playSpeechQueue([{
+          text: it.en,
+          label: `القسم ${sec.order} — فقرة ${it.num}`,
+          sIdx,
+          itemNum: it.num
+        }]);
+      }
+      return;
+    }
+
+    if (action === "solve-all") {
+      sec.overlays.forEach(ov => {
+        state.visibleOverlayIds.add(ov.id);
+        state.revealedOverrides[ov.id] = true;
+      });
+      closeBookPopover();
+      renderOverlays();
+      renderCardsPanel();
+      showToast(`👁️ تم إظهار جميع حلول القسم ${sec.order}`);
+      return;
+    }
+
+    if (action === "hide-all") {
+      sec.overlays.forEach(ov => {
+        state.visibleOverlayIds.delete(ov.id);
+        state.revealedOverrides[ov.id] = false;
+      });
+      if (state.activeReasonOverlay && state.activeReasonOverlay.sIdx === sIdx) {
+        hideMiniReasonSheet();
+      }
+      closeBookPopover();
+      renderOverlays();
+      renderCardsPanel();
+      showToast(`🙈 تم إخفاء حلول القسم ${sec.order}`);
+      return;
+    }
+
+    if (action === "solve-one") {
+      const oIdx = Number(btn.dataset.oIdx);
+      const ov = sec.overlays[oIdx];
+      if (!ov) return;
+      // Show ONLY this solution in this section over the image for a clean mobile view
+      sec.overlays.forEach(sib => state.visibleOverlayIds.delete(sib.id));
+      state.visibleOverlayIds.add(ov.id);
+      state.revealedOverrides[ov.id] = true;
+      closeBookPopover();
+      showMiniReasonSheet(sIdx, oIdx, ov);
+      renderOverlays();
+      renderCardsPanel();
+      if (ov.answerText) {
+        speakEnglish(ov.answerText, null, `حل ${oIdx + 1}`);
+      }
+      showToast(`✍️ تم إظهار حل ${oIdx + 1} فوق الصورة`);
+    }
+  });
+
+  // Mini Reason / Translation Sheet Controls
+  els.miniReasonCloseBtn.addEventListener("click", hideMiniReasonSheet);
+  els.miniReasonSpeakBtn.addEventListener("click", () => {
+    const active = state.activeReasonOverlay;
+    if (!active) return;
+    if (active.kind === "item" && active.item && active.item.en) {
+      speakEnglish(active.item.en, null, `فقرة ${active.item.num}`);
+    } else if (active.ov && active.ov.answerText) {
+      speakEnglish(active.ov.answerText, null, `حل ${active.oIdx + 1}`);
+    }
+  });
+  els.miniReasonJumpBtn.addEventListener("click", () => {
+    const active = state.activeReasonOverlay;
+    if (!active) return;
+    if (window.innerWidth < 900 && state.mobileMode === "book") {
+      setMobileMode("split");
+    }
+    focusSectionCard(active.sIdx, active.ov ? active.ov.id : undefined);
+  });
+
+  // Input Studio Events
+  els.studioHeaderToggle.addEventListener("click", () => toggleStudio());
+  els.studioHeaderToggle.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleStudio();
+    }
+  });
+  els.reopenStudioBtn.addEventListener("click", () => {
+    toggleStudio(true);
+    els.studioCurtain.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  els.bookFileInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) handleLocalImageFile(file);
+  });
+
+  els.uploadDropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    els.uploadDropzone.classList.add("drag-over");
+  });
+  els.uploadDropzone.addEventListener("dragleave", () => {
+    els.uploadDropzone.classList.remove("drag-over");
+  });
+  els.uploadDropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    els.uploadDropzone.classList.remove("drag-over");
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleLocalImageFile(file);
+  });
+
+  els.clearImageBtn.addEventListener("click", clearUploadedImage);
+
+  els.copyPromptBtn.addEventListener("click", () => {
+    copyText(PAGE_DECODER_PROMPT, "✅ تم نسخ برومبت تفكيك الصفحات المحدّث! الصقه مع الصورة في الذكاء الاصطناعي.");
+  });
+
+  els.copyImageBtn.addEventListener("click", copyCurrentImageToClipboard);
+
+  els.pasteJsonBtn.addEventListener("click", async () => {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text.trim()) {
+          showToast("الحافظة فارغة حالياً.");
+          return;
+        }
+        els.jsonInput.value = text;
+        showToast("📋 تم اللصق من الحافظة! اضغط «فكّك الصفحة الآن».");
+      } catch {
+        els.jsonInput.focus();
+        showToast("اضغط مطولاً داخل المربع واختر «لصق» (المتصفح يتطلب اللصق اليدوي).");
+      }
+    } else {
+      els.jsonInput.focus();
+      showToast("اضغط مطولاً داخل المربع واختر «لصق».");
+    }
+  });
+
+  els.clearJsonBtn.addEventListener("click", () => {
+    els.jsonInput.value = "";
+    els.jsonInput.focus();
+  });
+
+  els.decodeNowBtn.addEventListener("click", () => {
+    try {
+      const parsed = extractAndCleanJson(els.jsonInput.value);
+      stopSpeech();
+      closeBookPopover();
+      hideMiniReasonSheet();
+      state.pageData = normalizePageData(parsed);
+      state.visibleOverlayIds = getAllOverlayIds(state.pageData);
+      state.revealedOverrides = {};
+      state.dragMode = false;
+      state.allCardsExpanded = true;
+      renderAll();
+      toggleStudio(false);
+      showToast("🚀 تم تفكيك الصفحة بنجاح! المس 🎧 للاستماع أو ✍️ للتحكم بالحلول.");
+      els.workspaceGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      showToast("⚠️ " + err.message);
+    }
+  });
+
+  els.loadDemoBtn.addEventListener("click", () => {
+    stopSpeech();
+    closeBookPopover();
+    hideMiniReasonSheet();
+    state.pageData = JSON.parse(JSON.stringify(DEMO_PAGE_DATA));
+    state.visibleOverlayIds = getAllOverlayIds(state.pageData);
+    state.imageUrl = DEMO_IMG_URL;
+    state.imageFile = null;
+    state.imageIsDemo = true;
+    state.revealedOverrides = {};
+    state.dragMode = false;
+    els.uploadPreviewChip.classList.remove("visible");
+    applyBookImageSource(DEMO_IMG_URL);
+    renderAll();
+    toggleStudio(false);
+    showToast("✨ تم تحميل الصفحة التجريبية التفاعلية!");
+  });
+
+  // Mobile Switcher & Mini-Preview Events
+  document.querySelectorAll(".switch-btn").forEach(btn => {
+    btn.addEventListener("click", () => setMobileMode(btn.dataset.mobileMode));
+  });
+
+  els.miniToggleCollapseBtn.addEventListener("click", () => {
+    state.miniCollapsed = !state.miniCollapsed;
+    els.mobileMiniPreview.classList.toggle("collapsed", state.miniCollapsed);
+    els.miniToggleCollapseBtn.textContent = state.miniCollapsed ? "▼ توسيع" : "▲ طيّ";
+  });
+
+  els.miniExpandBookBtn.addEventListener("click", () => {
+    setMobileMode("book");
+    els.liveBookPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Book Toolbar & Vision Events
+  els.toggleSolutionsBtn.addEventListener("click", () => {
+    const allIds = getAllOverlayIds(state.pageData);
+    if (state.visibleOverlayIds.size > 0) {
+      state.visibleOverlayIds = new Set();
+      hideMiniReasonSheet();
+      state.revealedOverrides = {};
+      renderOverlays();
+      renderCardsPanel();
+      showToast("🙈 تم إخفاء كل الحلول — المس ✍️ فوق أي تمرين لكشف حل واحد أو الكل");
+    } else {
+      state.visibleOverlayIds = allIds;
+      state.revealedOverrides = {};
+      renderOverlays();
+      renderCardsPanel();
+      showToast("👁️ تم إظهار جميع الحلول فوق الصورة");
+    }
+  });
+
+  const CHOICE_STYLES = [
+    { key: "circle", label: "⭕ دائرة", toast: "⭕ نمط تحديد الاختيارات: دائرة شفافة" },
+    { key: "box", label: "▭ مربع", toast: "▭ نمط تحديد الاختيارات: مربع شفاف" },
+    { key: "underline", label: "▁ خط", toast: "▁ نمط تحديد الاختيارات: خط تحت الإجابة" }
+  ];
+  els.choiceStyleBtn.addEventListener("click", () => {
+    const curIdx = CHOICE_STYLES.findIndex(s => s.key === state.choiceMarkerStyle);
+    const next = CHOICE_STYLES[(curIdx + 1) % CHOICE_STYLES.length];
+    state.choiceMarkerStyle = next.key;
+    els.choiceStyleBtn.textContent = next.label;
+    renderOverlays();
+    showToast(next.toast);
+  });
+
+  els.toggleDragModeBtn.addEventListener("click", () => {
+    closeBookPopover();
+    state.dragMode = !state.dragMode;
+    renderOverlays();
+    showToast(state.dragMode ? "✋ اسحب أي حل أو أيقونة 🎧 / ✍️ لمكانها الدقيق فوق الصورة" : "✔ تم تثبيت أماكن الشارات بنجاح");
+  });
+
+  els.finishDragBtn.addEventListener("click", () => {
+    state.dragMode = false;
+    renderOverlays();
+    showToast("✔ تم تثبيت أماكن الشارات بنجاح");
+  });
+
+  els.rotateBtn.addEventListener("click", () => {
+    closeBookPopover();
+    state.rotation = (state.rotation + 90) % 360;
+    applyVisionTransforms();
+    showToast(`↻ التدوير: ${state.rotation}°`);
+  });
+
+  els.zoomInBtn.addEventListener("click", () => {
+    closeBookPopover();
+    state.zoom = Math.min(2.4, Number((state.zoom + 0.2).toFixed(2)));
+    applyVisionTransforms();
+  });
+
+  els.zoomOutBtn.addEventListener("click", () => {
+    closeBookPopover();
+    state.zoom = Math.max(0.7, Number((state.zoom - 0.2).toFixed(2)));
+    applyVisionTransforms();
+  });
+
+  els.zoomResetBtn.addEventListener("click", () => {
+    closeBookPopover();
+    state.zoom = 1;
+    state.rotation = 0;
+    applyVisionTransforms();
+  });
+
+  els.opacitySlider.addEventListener("input", (e) => {
+    state.overlayOpacity = Number(e.target.value);
+    applyVisionTransforms();
+  });
+
+  els.brightnessSlider.addEventListener("input", (e) => {
+    state.brightness = Number(e.target.value);
+    applyVisionTransforms();
+  });
+
+  els.contrastSlider.addEventListener("input", (e) => {
+    state.contrast = Number(e.target.value);
+    applyVisionTransforms();
+  });
+
+  els.resetVisionBtn.addEventListener("click", () => {
+    state.overlayOpacity = 88;
+    state.brightness = 100;
+    state.contrast = 100;
+    state.zoom = 1;
+    state.rotation = 0;
+    els.opacitySlider.value = "88";
+    els.brightnessSlider.value = "100";
+    els.contrastSlider.value = "100";
+    applyVisionTransforms();
+    showToast("↺ تمت إعادة إعدادات الرؤية والشفافية للوضع الافتراضي");
+  });
+
+  // Cards Panel Delegated Events
+  els.savePageBtn.addEventListener("click", saveCurrentPage);
+
+  els.expandAllCardsBtn.addEventListener("click", () => {
+    state.allCardsExpanded = !state.allCardsExpanded;
+    document.querySelectorAll(".section-card").forEach(card => {
+      card.classList.toggle("open", state.allCardsExpanded);
+      card.querySelector(".section-card-header")?.setAttribute("aria-expanded", String(state.allCardsExpanded));
+    });
+  });
+
+  els.sectionsList.addEventListener("click", (e) => {
+    // 1. Toggle card accordion
+    const headerBtn = e.target.closest(".section-card-header");
+    if (headerBtn) {
+      const card = headerBtn.closest(".section-card");
+      const nowOpen = !card.classList.contains("open");
+      card.classList.toggle("open", nowOpen);
+      headerBtn.setAttribute("aria-expanded", String(nowOpen));
+      return;
+    }
+
+    // 2. Speak separated questionHeader only
+    const speakHeaderBtn = e.target.closest(".speak-header-btn");
+    if (speakHeaderBtn) {
+      const sIdx = Number(speakHeaderBtn.dataset.sIdx);
+      const sec = state.pageData.sections[sIdx];
+      if (sec && sec.questionHeader) {
+        speakEnglish(sec.questionHeader, null, `رأس القسم ${sec.order}`);
+      }
+      return;
+    }
+
+    // 3. Speak all numbered items of section sequentially
+    const fullBtn = e.target.closest(".speak-full-section-btn");
+    if (fullBtn) {
+      const sIdx = Number(fullBtn.dataset.sIdx);
+      readSectionItems(sIdx, false);
+      return;
+    }
+
+    // 4. Speak single numbered item
+    const singleItemBtn = e.target.closest(".speak-single-item-btn");
+    if (singleItemBtn) {
+      const sIdx = Number(singleItemBtn.dataset.sIdx);
+      const itemIdx = Number(singleItemBtn.dataset.itemIdx);
+      const sec = state.pageData.sections[sIdx];
+      const it = sec && sec.items && sec.items[itemIdx];
+      if (it && it.en) {
+        const rowEl = singleItemBtn.closest(".section-item-row");
+        playSpeechQueue([{
+          text: it.en,
+          label: `القسم ${sec.order} — فقرة ${it.num}`,
+          sIdx,
+          itemNum: it.num,
+          highlightEl: rowEl
+        }]);
+      }
+      return;
+    }
+
+    // 5. Generic speak button (key expressions / answers)
+    const speakBtn = e.target.closest("[data-speak-text]");
+    if (speakBtn) {
+      speakEnglish(speakBtn.dataset.speakText, null, "نطق سريع");
+      return;
+    }
+
+    // 6. Reveal/Hide single question answer
+    const revealBtn = e.target.closest(".q-reveal-btn");
+    if (revealBtn) {
+      const oid = revealBtn.dataset.oid;
+      const item = revealBtn.closest(".question-solution-item");
+      const ansBox = item?.querySelector(".q-answer-box");
+      if (!ansBox) return;
+      const willHide = !ansBox.classList.contains("spoiler-hidden");
+      ansBox.classList.toggle("spoiler-hidden", willHide);
+      state.revealedOverrides[oid] = !willHide;
+      revealBtn.textContent = willHide ? "👁️ إظهار الإجابة" : "🙈 إخفاء الإجابة";
+      return;
+    }
+
+    // 7. Locate overlay on Book Image
+    const locateBtn = e.target.closest(".q-locate-btn");
+    if (locateBtn) {
+      const sIdx = Number(locateBtn.dataset.sIdx);
+      const oIdx = Number(locateBtn.dataset.oIdx);
+      const sec = state.pageData.sections[sIdx];
+      const ov = sec && sec.overlays[oIdx];
+      if (!ov) return;
+      if (window.innerWidth < 900 && state.mobileMode === "cards") {
+        setMobileMode("book");
+      }
+      state.visibleOverlayIds.add(ov.id);
+      showMiniReasonSheet(sIdx, oIdx, ov);
+      renderOverlays();
+      const targetOverlay = els.overlaysLayer.querySelector(`.answer-overlay[data-s-idx="${sIdx}"][data-o-idx="${oIdx}"]`);
+      if (targetOverlay) {
+        targetOverlay.classList.add("active-overlay");
+        targetOverlay.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      els.liveBookPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  // Bottom Curtain Events (Click + Vertical Touch Swipe)
+  let curtainDragStartY = 0;
+  let curtainDragging = false;
+  let curtainSwiped = false;
+
+  els.bottomCurtainHandle.addEventListener("pointerdown", (e) => {
+    curtainDragging = true;
+    curtainSwiped = false;
+    curtainDragStartY = e.clientY;
+    try { els.bottomCurtainHandle.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  els.bottomCurtainHandle.addEventListener("pointermove", (e) => {
+    if (!curtainDragging) return;
+    const dy = e.clientY - curtainDragStartY;
+    if (Math.abs(dy) > 28) {
+      curtainSwiped = true;
+      if (dy < -28 && !state.bottomCurtainOpen) {
+        setBottomCurtainOpen(true);
+        curtainDragging = false;
+      } else if (dy > 28 && state.bottomCurtainOpen) {
+        setBottomCurtainOpen(false);
+        curtainDragging = false;
+      }
+    }
+  });
+
+  const endCurtainDrag = (e) => {
+    if (!curtainDragging) return;
+    curtainDragging = false;
+    try { els.bottomCurtainHandle.releasePointerCapture(e.pointerId); } catch {}
+  };
+  els.bottomCurtainHandle.addEventListener("pointerup", endCurtainDrag);
+  els.bottomCurtainHandle.addEventListener("pointercancel", endCurtainDrag);
+
+  els.bottomCurtainHandle.addEventListener("click", () => {
+    if (curtainSwiped) {
+      curtainSwiped = false;
+      return;
+    }
+    setBottomCurtainOpen(!state.bottomCurtainOpen);
+  });
+
+  els.bottomCurtainHandle.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setBottomCurtainOpen(!state.bottomCurtainOpen);
+    }
+  });
+
+  els.curtainBackdrop.addEventListener("click", () => setBottomCurtainOpen(false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (els.bookFloatingPopover.classList.contains("open")) closeBookPopover();
+      if (state.bottomCurtainOpen) setBottomCurtainOpen(false);
+      if (els.libraryModal.classList.contains("open")) closeLibraryModal();
+    }
+  });
+
+  // Quick Question Preset Chips inside Bottom Curtain
+  document.querySelectorAll(".quick-q-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      els.studentQuestionInput.value = chip.dataset.quickQ || "";
+      els.studentQuestionInput.focus();
+      showToast("تم اختيار السؤال — اضغط «انسخ سؤالي مع نص الصفحة».");
+    });
+  });
+
+  els.copyQuestionWithPageBtn.addEventListener("click", copyStudentQuestionWithPage);
+
+  // Smooth Desktop Sync: Keep Book Viewport Aligned While Scrolling Explanation Cards
+  let lastManualBookScrollAt = 0;
+  let scrollSyncRaf = null;
+  let lastSyncedSectionIdx = -1;
+
+  const markManualBookScroll = () => {
+    lastManualBookScrollAt = Date.now();
+  };
+  els.bookViewport.addEventListener("wheel", markManualBookScroll, { passive: true });
+  els.bookViewport.addEventListener("touchstart", markManualBookScroll, { passive: true });
+  els.bookViewport.addEventListener("pointerdown", markManualBookScroll, { passive: true });
+
+  function syncBookViewportWithActiveCard() {
+    scrollSyncRaf = null;
+    if (window.innerWidth < 900) return;
+    if (state.dragMode || state.rotation !== 0) return;
+    if (Date.now() - lastManualBookScrollAt < 2200) return;
+
+    const vp = els.bookViewport;
+    const stageH = els.bookStageInner.offsetHeight;
+    const vpH = vp.clientHeight;
+    if (!stageH || !vpH || stageH <= vpH + 8) return;
+
+    // If user is near the very top of the page, align book to top
+    if (window.scrollY < 110) {
+      if (lastSyncedSectionIdx !== -2) {
+        lastSyncedSectionIdx = -2;
+        vp.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    const cards = Array.from(document.querySelectorAll(".section-card"));
+    if (!cards.length) return;
+
+    // Pick the card crossing the upper focus line of the viewport
+    const focusY = window.innerHeight * 0.28;
+    let activeIdx = 0;
+    for (let i = 0; i < cards.length; i++) {
+      const rect = cards[i].getBoundingClientRect();
+      if (rect.top <= focusY) {
+        activeIdx = i;
+      } else {
+        break;
+      }
+    }
+
+    if (activeIdx === lastSyncedSectionIdx) return;
+    lastSyncedSectionIdx = activeIdx;
+
+    const sec = state.pageData.sections[activeIdx];
+    if (!sec) return;
+    const pinY = sec.audioPin ? sec.audioPin.y : (activeIdx / Math.max(1, cards.length - 1)) * 85;
+    const targetPx = (pinY / 100) * stageH;
+    const desiredTop = Math.max(0, Math.min(stageH - vpH, targetPx - vpH * 0.16));
+    vp.scrollTo({ top: desiredTop, behavior: "smooth" });
+  }
+
+  window.addEventListener("scroll", () => {
+    if (window.innerWidth < 900) return;
+    if (scrollSyncRaf !== null) return;
+    scrollSyncRaf = window.requestAnimationFrame(syncBookViewportWithActiveCard);
+  }, { passive: true });
+
+  /* ============================================================
+     15. INITIALIZE APP
+     ============================================================ */
+  applyBookImageSource(state.imageUrl);
+  renderAll();
+})();
+</script>
+</body>
+</html>
