@@ -770,23 +770,165 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .slice-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
     .slice-crop-btn {
       font-family: var(--font-ar-badge);
-      min-height: 32px;
-      padding: 3px 9px;
-      border-radius: 9px;
+      min-height: 30px;
+      padding: 2px 8px;
+      border-radius: 8px;
       border: 1px solid rgba(52, 211, 153, 0.32);
       background: rgba(4, 16, 12, 0.72);
       color: var(--text-secondary);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .slice-crop-btn.active {
       background: rgba(251, 191, 36, 0.2);
       border-color: #fbbf24;
       color: #fef3c7;
+    }
+    .slice-reader-btn.active {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+
+    /* Clean Colored Digital Textbook Reader View (Hides Photo, Shows Crisp Color-Coded Text + Solutions) */
+    .slice-reader-box {
+      padding: 13px 12px;
+      background: linear-gradient(165deg, rgba(6, 28, 20, 0.96), rgba(3, 14, 10, 0.98));
+      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .reader-header-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+    .reader-header-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      color: #bae6fd;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .reader-lines-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .reader-line-card {
+      background: rgba(8, 30, 22, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .reader-line-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .reader-en-sentence {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      color: #f0fdfa;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      flex: 1;
+    }
+    .reader-blank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      direction: ltr;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1.5px solid #34d399;
+      color: #fef08a;
+      font-weight: 700;
+      padding: 0 8px;
+      margin: 0 3px;
+      border-radius: 7px;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: 0.16s ease;
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+    .reader-blank-pill:hover {
+      background: rgba(16, 185, 129, 0.4);
+      color: #fff;
+    }
+    .reader-blank-pill.is-masked {
+      background: rgba(251, 191, 36, 0.14);
+      border-style: dashed;
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+    }
+    .reader-choice-win {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.26);
+      border: 1.5px solid #34d399;
+      color: #fef08a;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .reader-ar-line {
+      font-size: 0.9rem;
+      color: #a7f3d0;
+      line-height: 1.65;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(52, 211, 153, 0.16);
+    }
+    .reader-why-line {
+      font-size: 0.85rem;
+      color: #fef3c7;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      border-radius: 9px;
+      padding: 6px 9px;
+      line-height: 1.6;
+    }
+    .reader-expl-strip {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      color: #ecfdf5;
+      line-height: 1.72;
+    }
+    .reader-summary-bar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.12));
+      border: 1px solid var(--border-bright);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
     }
 
     /* Cropped Image Viewport — Exact Pure-CSS Aspect Ratio & Zero Overlay Drift */
@@ -1256,7 +1398,7 @@
       justify-content: center;
     }
 
-    /* Answer Overlays — Translucent & Readable Over Printed Book Paper */
+    /* Answer Overlays — Proportional Book-Ink & Exact Bounding-Box Markers */
     .answer-overlay {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -1265,128 +1407,170 @@
       z-index: 20;
       opacity: var(--overlay-opacity);
       transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, background 0.16s ease;
-      max-width: 82%;
+      max-width: 78%;
       text-align: center;
+      box-sizing: border-box;
     }
     .answer-overlay.hidden-solution {
       opacity: 0 !important;
       pointer-events: none;
     }
 
-    /* Text Fill-in-the-Blank: Translucent highlighter-ink style (shows blank line underneath) */
+    /* Text Fill-in-the-Blank: Proportional Book-Ink Default (Matches Printed Textbook Line Height!) */
     .overlay-type-text {
       font-family: var(--font-en);
       direction: ltr;
       unicode-bidi: isolate;
-      background: rgba(16, 185, 129, 0.16);
-      backdrop-filter: blur(1.2px);
-      -webkit-backdrop-filter: blur(1.2px);
-      border: 1.5px solid rgba(5, 150, 105, 0.68);
-      border-bottom: 2.2px solid rgba(4, 120, 87, 0.9);
-      color: #064e3b;
-      padding: clamp(1px, 0.28cqw, 3px) clamp(5px, 1.05cqw, 10px);
-      border-radius: clamp(4px, 0.9cqw, 8px);
-      font-size: clamp(9.5px, 2.25cqw, 15px);
+      background: rgba(255, 255, 255, 0.68);
+      border: none;
+      border-bottom: clamp(1.2px, 0.22cqw, 2px) solid rgba(5, 150, 105, 0.88);
+      color: #047857;
+      padding: 0 clamp(2.5px, 0.45cqw, 5px);
+      border-radius: 3px;
+      font-size: calc(clamp(7.5px, 1.62cqw, 14px) * var(--answer-font-scale, 0.88) * var(--ov-local-scale, 1));
       font-weight: 700;
-      line-height: 1.22;
+      line-height: 1.12;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 0 6px rgba(255, 255, 255, 0.96), 0 0 2px rgba(255, 255, 255, 0.96);
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.14);
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.98), 0 0 2px rgba(255, 255, 255, 0.98);
+    }
+    /* Optional Badge Style for Text Overlays */
+    .overlays-badge-style .overlay-type-text {
+      background: rgba(16, 185, 129, 0.18);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+      border: 1.2px solid rgba(5, 150, 105, 0.72);
+      border-bottom: 2px solid rgba(4, 120, 87, 0.92);
+      color: #064e3b;
+      padding: clamp(0.5px, 0.2cqw, 2px) clamp(4px, 0.75cqw, 8px);
+      border-radius: clamp(3px, 0.7cqw, 7px);
+      box-shadow: 0 1px 5px rgba(5, 150, 105, 0.14);
     }
     .overlay-type-text:hover, .overlay-type-text.active-overlay {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1.07);
-      background: rgba(16, 185, 129, 0.34);
-      border-color: #059669;
+      z-index: 35;
+      transform: translate(-50%, -50%) scale(1.1);
+      background: rgba(236, 253, 245, 0.95);
       color: #022c22;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.45);
     }
 
-    /* Multiple Choice / True-False: Hollow Transparent Circle, Box, or Underline (Text Underneath Remains 100% Visible!) */
+    /* Multiple Choice / True-False: Exact Proportional Hollow Circle, Box, or Underline */
     .overlay-type-checkmark {
-      min-width: clamp(36px, 11.2cqw, 86px);
-      height: clamp(18px, 4.1cqw, 33px);
-      padding: 0 clamp(4px, 0.9cqw, 8px);
+      min-width: clamp(24px, 7.6cqw, 68px);
+      height: clamp(14px, 2.85cqw, 25px);
+      padding: 0 clamp(2px, 0.5cqw, 5px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       position: absolute;
+    }
+    .overlay-type-checkmark.has-exact-box {
+      min-width: 0;
+      padding: 0;
     }
 
     /* Marker Variant 1: Translucent Circle / Oval Ring (Default) */
     .overlay-type-checkmark.marker-circle {
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.11);
-      border: clamp(1.8px, 0.34cqw, 2.6px) solid rgba(5, 150, 105, 0.92);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 2px 10px rgba(5, 150, 105, 0.22);
+      background: rgba(16, 185, 129, 0.09);
+      border: clamp(1.5px, 0.28cqw, 2.3px) solid rgba(5, 150, 105, 0.92);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 1px 6px rgba(5, 150, 105, 0.2);
     }
 
     /* Marker Variant 2: Translucent Highlight Box */
     .overlay-type-checkmark.marker-box {
-      border-radius: clamp(4px, 0.8cqw, 8px);
-      background: rgba(16, 185, 129, 0.12);
-      border: clamp(1.8px, 0.34cqw, 2.5px) solid rgba(5, 150, 105, 0.92);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 2px 10px rgba(5, 150, 105, 0.2);
+      border-radius: clamp(3px, 0.65cqw, 7px);
+      background: rgba(16, 185, 129, 0.1);
+      border: clamp(1.5px, 0.28cqw, 2.3px) solid rgba(5, 150, 105, 0.92);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 1px 6px rgba(5, 150, 105, 0.18);
     }
 
-    /* Marker Variant 3: Crisp Underline + Subtle Highlight */
+    /* Marker Variant 1 (Default): Centered 60% Crisp Underline (20% trimmed left & right) */
     .overlay-type-checkmark.marker-underline {
-      border-radius: 4px;
-      background: linear-gradient(180deg, transparent 52%, rgba(16, 185, 129, 0.22) 100%);
+      border-radius: 3px;
+      background: transparent;
       border: none;
-      border-bottom: clamp(2.2px, 0.42cqw, 3.2px) solid #059669;
       box-shadow: none;
+    }
+    .overlay-type-checkmark.marker-underline::after {
+      content: "";
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      bottom: 0;
+      height: clamp(2.4px, 0.42cqw, 3.8px);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      box-shadow: 0 1px 4px rgba(5, 150, 105, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+    .overlay-type-checkmark.marker-underline .check-corner-badge {
+      display: none;
     }
 
     .check-corner-badge {
       position: absolute;
-      top: clamp(-7px, -1.1cqw, -5px);
-      right: clamp(-7px, -1.1cqw, -5px);
-      width: clamp(13px, 2.3cqw, 18px);
-      height: clamp(13px, 2.3cqw, 18px);
+      top: clamp(-5px, -0.8cqw, -3px);
+      right: clamp(-5px, -0.8cqw, -3px);
+      width: clamp(10px, 1.75cqw, 15px);
+      height: clamp(10px, 1.75cqw, 15px);
       border-radius: 50%;
       background: rgba(5, 150, 105, 0.94);
-      border: 1.5px solid #ecfdf5;
+      border: 1.2px solid #ecfdf5;
       color: #fff;
-      font-size: clamp(8px, 1.4cqw, 11px);
+      font-size: clamp(6.5px, 1.1cqw, 9.5px);
       font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
       pointer-events: none;
     }
 
     .overlay-type-checkmark:hover, .overlay-type-checkmark.active-overlay {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1.09);
-      background: rgba(16, 185, 129, 0.24);
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.34);
+      z-index: 35;
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.36);
+    }
+    .overlay-type-checkmark.marker-underline:hover,
+    .overlay-type-checkmark.marker-underline.active-overlay {
+      transform: translate(-50%, -50%) scale(1.03);
+      background: rgba(16, 185, 129, 0.12);
+      box-shadow: none;
+    }
+    .overlay-type-checkmark.marker-underline:hover::after,
+    .overlay-type-checkmark.marker-underline.active-overlay::after {
+      height: clamp(3px, 0.52cqw, 4.4px);
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.85);
     }
 
     /* Open-Ended / Writing Note Button: Translucent Amber Glass */
     .overlay-type-note_button {
       font-family: var(--font-ar-badge);
-      background: rgba(245, 158, 11, 0.22);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(217, 119, 6, 0.82);
+      background: rgba(245, 158, 11, 0.2);
+      backdrop-filter: blur(1.5px);
+      -webkit-backdrop-filter: blur(1.5px);
+      border: 1.3px solid rgba(217, 119, 6, 0.85);
       color: #78350f;
-      padding: clamp(1.5px, 0.35cqw, 3.5px) clamp(7px, 1.4cqw, 12px);
+      padding: clamp(1px, 0.24cqw, 2.5px) clamp(5px, 1.05cqw, 10px);
       border-radius: 999px;
-      font-size: clamp(9.5px, 1.95cqw, 13.5px);
+      font-size: calc(clamp(8px, 1.55cqw, 12.5px) * var(--answer-font-scale, 0.88));
       font-weight: 800;
       white-space: nowrap;
-      text-shadow: 0 0 6px rgba(255, 255, 255, 0.94);
-      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.22);
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.96);
+      box-shadow: 0 1px 6px rgba(217, 119, 6, 0.2);
     }
     .overlay-type-note_button:hover, .overlay-type-note_button.active-overlay {
       opacity: 1;
+      z-index: 35;
       transform: translate(-50%, -50%) scale(1.08);
       background: rgba(245, 158, 11, 0.42);
-      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.34);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.34);
     }
 
     /* Drag Mode Styling — Crisp, Tight Guides Without Crowding Neighbors */
@@ -2581,9 +2765,10 @@
         <div style="min-width:0; flex:1;">
           <div id="slicesPageTitle" class="slices-page-title">عنوان الصفحة</div>
         </div>
-        <div style="display:flex; gap:6px; flex-shrink:0;">
-          <button id="slicesSaveBtn" type="button" class="btn btn-sm btn-primary" style="min-height:36px; padding:4px 10px; font-size:0.8rem;">💾 حفظ</button>
-          <button id="slicesExitDesktopBtn" type="button" class="btn btn-sm btn-sky desktop-only-tool" style="min-height:36px; padding:4px 10px; font-size:0.8rem; display:none;">🖥️ عرض العمودين</button>
+        <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap;">
+          <button id="slicesReaderToggleBtn" type="button" class="btn btn-sm btn-amber" style="min-height:36px; padding:4px 10px; font-size:0.78rem;" title="إخفاء صورة الكتاب وعرض الأقسام كنصوص ملونة واضحة">📄 نص ملوّن</button>
+          <button id="slicesSaveBtn" type="button" class="btn btn-sm btn-primary" style="min-height:36px; padding:4px 10px; font-size:0.78rem;">💾 حفظ</button>
+          <button id="slicesExitDesktopBtn" type="button" class="btn btn-sm btn-sky desktop-only-tool" style="min-height:36px; padding:4px 10px; font-size:0.78rem; display:none;">🖥️ عرض العمودين</button>
         </div>
       </div>
       <div id="slicesFeedList" class="slices-feed-list"></div>
@@ -2600,8 +2785,10 @@
       <div class="book-toolbar" aria-label="أدوات صورة الكتاب">
         <button id="readFullPageBtn" type="button" class="btn btn-sm btn-primary" title="قراءة أقسام الصفحة بالتتابع من الأعلى للأسفل">🔊 قراءة الصفحة</button>
         <button id="toggleSolutionsBtn" type="button" class="btn btn-sm btn-amber">👁️ إظهار / إخفاء الكل</button>
+        <button id="bookReaderToggleBtn" type="button" class="btn btn-sm btn-purple" title="إخفاء صورة الكتاب وعرض نص ملوّن مشروح">📄 نص ملوّن</button>
         <button id="mobileBookToolsBtn" type="button" class="btn btn-sm btn-sky mobile-tools-trigger">🛠️ أدوات</button>
-        <button id="choiceStyleBtn" type="button" class="btn btn-sm btn-sky desktop-only-tool" title="تغيير شكل تحديد الخيار الصحيح">⭕ دائرة</button>
+        <button id="overlayStyleBtn" type="button" class="btn btn-sm desktop-only-tool" title="التبديل بين نمط حبر الكتاب والبطاقة">✒️ حبر الكتاب</button>
+        <button id="choiceStyleBtn" type="button" class="btn btn-sm btn-sky desktop-only-tool" title="تغيير شكل تحديد الخيار الصحيح">▁ خط</button>
         <button id="toggleDragModeBtn" type="button" class="btn btn-sm desktop-only-tool">✋ ضبط الأماكن</button>
         <span class="toolbar-divider desktop-only-tool" aria-hidden="true"></span>
         <button id="rotateBtn" type="button" class="btn btn-sm desktop-only-tool" title="تدوير الصورة 90 درجة">↻ تدوير 90°</button>
@@ -2613,7 +2800,12 @@
       <!-- Vision & Transparency Sliders -->
       <div class="vision-sliders-bar" aria-label="تحسين وضوح الصورة والشفافية">
         <label class="slider-group">
-          <span>💧 شفافية الحل</span>
+          <span>🔤 حجم الحل</span>
+          <input id="answerSizeSlider" type="range" min="55" max="135" value="88" />
+          <span id="answerSizeVal" class="slider-val">88%</span>
+        </label>
+        <label class="slider-group">
+          <span>💧 الشفافية</span>
           <input id="opacitySlider" type="range" min="35" max="100" value="88" />
           <span id="opacityVal" class="slider-val">88%</span>
         </label>
@@ -2678,6 +2870,7 @@
         <div class="page-meta-actions">
           <button id="savePageBtn" type="button" class="btn btn-sm btn-primary">💾 حفظ في محفوظاتي</button>
           <button id="desktopSliceToggleBtn" type="button" class="btn btn-sm btn-amber desktop-only-tool">✂️ عرض مجزّأ</button>
+          <button id="desktopReaderToggleBtn" type="button" class="btn btn-sm btn-purple desktop-only-tool">📄 نص ملوّن بدون صورة</button>
           <button id="expandAllCardsBtn" type="button" class="btn btn-sm">📂 فتح / طيّ الكل</button>
           <button id="reopenStudioBtn" type="button" class="btn btn-sm btn-sky">⚡ صفحة جديدة</button>
         </div>
@@ -2781,9 +2974,18 @@
         <div class="settings-group-card">
           <span class="settings-group-title">🎨 شكل الحلول والوضوح</span>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button id="mChoiceStyleBtn" type="button" class="btn btn-sm btn-sky">⭕ دائرة</button>
+            <button id="mOverlayStyleBtn" type="button" class="btn btn-sm btn-primary">✒️ حبر الكتاب</button>
+            <button id="mChoiceStyleBtn" type="button" class="btn btn-sm btn-sky">▁ خط</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="mReaderModeBtn" type="button" class="btn btn-sm btn-purple">📄 وضع النص الملوّن</button>
             <button id="mToggleDragBtn" type="button" class="btn btn-sm">✋ ضبط الأماكن</button>
           </div>
+          <label class="settings-slider-row">
+            <span style="min-width:74px;">🔤 حجم الحل</span>
+            <input id="mAnswerSizeSlider" type="range" min="55" max="135" value="88" />
+            <span id="mAnswerSizeVal" class="slider-val">88%</span>
+          </label>
           <label class="settings-slider-row">
             <span style="min-width:74px;">💧 الشفافية</span>
             <input id="mOpacitySlider" type="range" min="35" max="100" value="88" />
@@ -2866,12 +3068,15 @@
    - ضع أيضاً \`"cleanEnglishText"\` يجمع نص الجمل الإنجليزية الصافية فقط (دون رأس السؤال) كمرجع سريع.
 4. دقة الإحداثيات الصارمة فوق الصورة (\`audioPin\` و \`solutionPin\` و \`overlays\`):
    - قِس الإحداثيات \`x\` و \`y\` (من \`0\` إلى \`100\`) بدقة عالية مقارنة بأبعاد الصورة الكاملة (\`x: 0\` أقصى اليسار، \`x: 100\` أقصى اليمين، \`y: 0\` الحافة العليا، \`y: 100\` الحافة السفلى).
-   - ضع إحداثي كل حل في منتصف الفراغ (\`______\`) أو في منتصف الخيار الصحيح بالضبط، وليس في بداية السطر.
+   - ضع إحداثي كل حل في منتصف الفراغ (\`______\`) أو في منتصف الكلمة/الخيار الصحيح بالضبط، وليس في بداية السطر.
+   - أضف مع كل حل في \`overlays\` أبعاده الدقيقة بالنسبة المئوية للصورة \`"w"\` (العرض) و \`"h"\` (الارتفاع، غالباً \`2.0\` إلى \`3.0\` للسطر الواحد) لكي يظهر الحل بنفس حجم خط الكتاب تماماً دون أن يتراكب مع السطر الذي يليه:
+     * في \`"text"\` (إكمال الفراغات أو الأسطر): ضع \`x, y\` في منتصف الفراغ بالضبط، واجعل \`w\` مساوياً لعرض الفراغ.
+     * في \`"checkmark"\` (الاختيار من متعدد أو الصح والخطأ): ضع \`x, y\` في **المنتصف الدقيق للكلمة أو الخيار الصحيح وحده** (مثل \`(b) goes\`) وليس فوق الفراغ أو بين خيارين، واجعل \`w\` و \`h\` مساويين لحجم الخيار الصحيح فقط حتى يظهر الخط السفلي الوسطي (60% في منتصف الإجابة) تحت الخيار بدقة تامة دون الاقتراب من الخيار المجاور.
+   - احتفظ برمز الفراغ \`______\` في موقعه الحقيقي داخل \`"questionRef"\` (أو اكتب الخيارات كاملة مثل \`(a) go (b) goes (c) going\`) ليتمكن التطبيق من عرض وضع النص الملوّن المشروح بوضوح تام عند إخفاء الصورة.
    - لا تتجاوز القيم \`97%\` ولا تجعل إجابة تتداخل مع سطر آخر.
-   - في تمارين الكتابة المفتوحة ذات الأسطر المتعددة، اجعل إحداثي كل سطر من الحل في منتصف السطر الفارغ المخصص للكتابة بالضبط لتظهر الحلول سطراً تلو الآخر بنظافة.
    - أنواع العرض المسموحة في \`displayType\`:
      * \`"text"\` لإكمال الفراغات والكلمات القصيرة أو أسطر الكتابة.
-     * \`"checkmark"\` للاختيار من متعدد أو الصح والخطأ (يظهر كدائرة/مربع/خط شفاف فوق الخيار الصحيح).
+     * \`"checkmark"\` للاختيار من متعدد أو الصح والخطأ (يظهر كخط وسطي دقيق تحت منتصف الخيار الصحيح أو دائرة/مربع).
      * \`"note_button"\` للأسئلة المفتوحة الطويلة جداً التي لا تتسع لسطر واحد.
    - ضع \`"audioPin": { "x": ..., "y": ... }\` بجانب عنوان القسم، وإذا احتوى القسم على تمارين أو حلول (\`overlays\`) ضع \`"solutionPin": { "x": ..., "y": ... }\` بجانب أيقونة الاستماع بفارق واضح (مثلاً أصغر بـ 8 درجات في \`x\`) حتى لا يتراكبا.
    - حدد لكل قسم نطاق القص العمودي \`"crop": { "top": ..., "bottom": ... }\` (نسبة مئوية من \`0\` إلى \`100\` تمثل بداية القسم من الأعلى ونهايته من الأسفل في الصورة) ليتمكن التطبيق من عرض كل تمرين أو فقرة مقصوصة كبطاقة مستقلة ومريحة للقراءة على الجوال.
@@ -2905,9 +3110,11 @@
           "id": "q1",
           "x": 64.5,
           "y": 42.0,
+          "w": 12.0,
+          "h": 2.4,
           "displayType": "text",
           "answerText": "الإجابة الصحيحة",
-          "questionRef": "نص السؤال أو الجملة كما في الكتاب",
+          "questionRef": "1. Omar ______ (read) two pages before sleeping.",
           "why": "سبب اختيار هذه الإجابة بوضوح وبساطة"
         }
       ]
@@ -2982,7 +3189,10 @@
       <text x="84" y="732" fill="#1e293b" font-family="sans-serif" font-size="18">2. My parents ______________ (drink) Arabic coffee in the morning.</text>
 
       <text x="76" y="776" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="700">B. Choose the correct answer:</text>
-      <text x="84" y="814" fill="#1e293b" font-family="sans-serif" font-size="18">3. Sara ______ to the gym on Mondays.     (a) go      (b) goes      (c) going</text>
+      <text x="84" y="814" fill="#1e293b" font-family="sans-serif" font-size="18">3. Sara ______ to the gym on Mondays.</text>
+      <text x="485" y="814" fill="#1e293b" font-family="sans-serif" font-size="18" text-anchor="middle">(a) go</text>
+      <text x="580" y="814" fill="#1e293b" font-family="sans-serif" font-size="18" text-anchor="middle">(b) goes</text>
+      <text x="680" y="814" fill="#1e293b" font-family="sans-serif" font-size="18" text-anchor="middle">(c) going</text>
 
       <!-- Section 4: Writing -->
       <rect x="48" y="864" width="704" height="142" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
@@ -3071,6 +3281,8 @@
             id: "q1",
             x: 31,
             y: 64.5,
+            w: 15.5,
+            h: 2.5,
             displayType: "text",
             answerText: "reads",
             questionRef: "1. Omar ______ (read) two pages before sleeping.",
@@ -3080,6 +3292,8 @@
             id: "q2",
             x: 36.2,
             y: 68.3,
+            w: 15.5,
+            h: 2.5,
             displayType: "text",
             answerText: "drink",
             questionRef: "2. My parents ______ (drink) Arabic coffee in the morning.",
@@ -3087,8 +3301,10 @@
           },
           {
             id: "q3",
-            x: 68.5,
-            y: 76.2,
+            x: 72.5,
+            y: 76.4,
+            w: 9.5,
+            h: 2.5,
             displayType: "checkmark",
             answerText: "(b) goes",
             questionRef: "3. Sara ______ to the gym on Mondays. (a) go  (b) goes  (c) going",
@@ -3120,18 +3336,22 @@
             id: "q4_1",
             x: 49.5,
             y: 89.9,
+            w: 74,
+            h: 2.4,
             displayType: "text",
             answerText: "I wake up at seven o'clock every morning.",
-            questionRef: "السطر 1 — الجملة الأولى عن الروتين الصباحي:",
+            questionRef: "1. ______",
             why: "استخدمنا الضمير [I] متبوعاً بالفعل الأساسي [wake up] بدون [s]، ومع الساعة استخدمنا حرف الجر [at]."
           },
           {
             id: "q4_2",
             x: 49.5,
             y: 92.7,
+            w: 74,
+            h: 2.4,
             displayType: "text",
             answerText: "I eat a healthy breakfast and read for ten minutes.",
-            questionRef: "السطر 2 — الجملة الثانية عن الروتين الصباحي:",
+            questionRef: "2. ______",
             why: "ربطنا فعلين أساسيين [eat] و [read] بحرف العطف [and] مع الضمير [I] للتعبير عن عادة صباحية متكررة."
           }
         ]
@@ -3181,7 +3401,9 @@
     showSolutions: true,
     visibleOverlayIds: getAllOverlayIds(DEMO_PAGE_DATA),
     activeReasonOverlay: null, // { sIdx, oIdx, ov }
-    choiceMarkerStyle: "circle", // "circle" | "box" | "underline"
+    choiceMarkerStyle: "underline", // "underline" | "circle" | "box"
+    overlayStyle: "ink", // "ink" | "badge"
+    answerFontScale: 88, // 55..135 (%)
     overlayOpacity: 88,
     dragMode: false,
     rotation: 0,
@@ -3190,6 +3412,9 @@
     contrast: 100,
     mobileMode: "slices", // "slices" | "book" | "cards" | "split"
     desktopSlicesMode: false,
+    readerMode: false, // Global Clean Colored Digital Textbook Mode (hides photo)
+    sliceReaderMode: {}, // sIdx -> boolean (per-slice photo/text override)
+    readerMaskedIds: {}, // overlayId -> boolean (tap-to-mask self-test in reader mode)
     imageNaturalW: 800,
     imageNaturalH: 1060,
     openSliceDetails: {}, // sIdx -> boolean
@@ -3246,6 +3471,7 @@
     workspaceGrid: document.getElementById("workspaceGrid"),
     slicesFeedPanel: document.getElementById("slicesFeedPanel"),
     slicesPageTitle: document.getElementById("slicesPageTitle"),
+    slicesReaderToggleBtn: document.getElementById("slicesReaderToggleBtn"),
     slicesSaveBtn: document.getElementById("slicesSaveBtn"),
     slicesExitDesktopBtn: document.getElementById("slicesExitDesktopBtn"),
     slicesFeedList: document.getElementById("slicesFeedList"),
@@ -3260,7 +3486,9 @@
     bookStatsLabel: document.getElementById("bookStatsLabel"),
     readFullPageBtn: document.getElementById("readFullPageBtn"),
     toggleSolutionsBtn: document.getElementById("toggleSolutionsBtn"),
+    bookReaderToggleBtn: document.getElementById("bookReaderToggleBtn"),
     mobileBookToolsBtn: document.getElementById("mobileBookToolsBtn"),
+    overlayStyleBtn: document.getElementById("overlayStyleBtn"),
     choiceStyleBtn: document.getElementById("choiceStyleBtn"),
     toggleDragModeBtn: document.getElementById("toggleDragModeBtn"),
     rotateBtn: document.getElementById("rotateBtn"),
@@ -3268,6 +3496,8 @@
     zoomResetBtn: document.getElementById("zoomResetBtn"),
     zoomInBtn: document.getElementById("zoomInBtn"),
     zoomLabel: document.getElementById("zoomLabel"),
+    answerSizeSlider: document.getElementById("answerSizeSlider"),
+    answerSizeVal: document.getElementById("answerSizeVal"),
     opacitySlider: document.getElementById("opacitySlider"),
     opacityVal: document.getElementById("opacityVal"),
     brightnessSlider: document.getElementById("brightnessSlider"),
@@ -3307,6 +3537,7 @@
     pageSummaryDisplay: document.getElementById("pageSummaryDisplay"),
     savePageBtn: document.getElementById("savePageBtn"),
     desktopSliceToggleBtn: document.getElementById("desktopSliceToggleBtn"),
+    desktopReaderToggleBtn: document.getElementById("desktopReaderToggleBtn"),
     expandAllCardsBtn: document.getElementById("expandAllCardsBtn"),
     reopenStudioBtn: document.getElementById("reopenStudioBtn"),
     sectionsList: document.getElementById("sectionsList"),
@@ -3330,8 +3561,12 @@
     mVoiceSelect: document.getElementById("mVoiceSelect"),
     mSpeedBtn: document.getElementById("mSpeedBtn"),
     mSampleVoiceBtn: document.getElementById("mSampleVoiceBtn"),
+    mOverlayStyleBtn: document.getElementById("mOverlayStyleBtn"),
     mChoiceStyleBtn: document.getElementById("mChoiceStyleBtn"),
+    mReaderModeBtn: document.getElementById("mReaderModeBtn"),
     mToggleDragBtn: document.getElementById("mToggleDragBtn"),
+    mAnswerSizeSlider: document.getElementById("mAnswerSizeSlider"),
+    mAnswerSizeVal: document.getElementById("mAnswerSizeVal"),
     mOpacitySlider: document.getElementById("mOpacitySlider"),
     mOpacityVal: document.getElementById("mOpacityVal"),
     mBrightnessSlider: document.getElementById("mBrightnessSlider"),
@@ -3825,10 +4060,14 @@
         ? sec.overlays.map((ov, oIdx) => {
             const dt = String(ov.displayType || "text").toLowerCase().trim();
             const validDt = ["text", "checkmark", "circle", "box", "underline", "note_button"].includes(dt) ? dt : "text";
+            const rawW = Number(ov.w);
+            const rawH = Number(ov.h);
             return {
               id: String(ov.id || `s${idx + 1}_q${oIdx + 1}`),
               x: clampPercent(ov.x, 50),
               y: clampPercent(ov.y, Math.min(95, pinY + 8 + oIdx * 7)),
+              w: Number.isFinite(rawW) && rawW >= 2.5 ? Math.min(82, Number(rawW.toFixed(1))) : null,
+              h: Number.isFinite(rawH) && rawH >= 1.2 ? Math.min(12, Number(rawH.toFixed(1))) : null,
               displayType: validDt,
               answerText: String(ov.answerText || ""),
               questionRef: String(ov.questionRef || ""),
@@ -3975,9 +4214,11 @@
     els.brightnessVal.textContent = `${state.brightness}%`;
     els.contrastVal.textContent = `${state.contrast}%`;
     els.opacityVal.textContent = `${state.overlayOpacity}%`;
+    if (els.answerSizeVal) els.answerSizeVal.textContent = `${state.answerFontScale}%`;
     els.brightnessSlider.value = String(state.brightness);
     els.contrastSlider.value = String(state.contrast);
     els.opacitySlider.value = String(state.overlayOpacity);
+    if (els.answerSizeSlider) els.answerSizeSlider.value = String(state.answerFontScale);
 
     if (els.mOpacitySlider) {
       els.mOpacitySlider.value = String(state.overlayOpacity);
@@ -3986,14 +4227,27 @@
       els.mBrightnessVal.textContent = `${state.brightness}%`;
       els.mContrastSlider.value = String(state.contrast);
       els.mContrastVal.textContent = `${state.contrast}%`;
+      if (els.mAnswerSizeSlider) {
+        els.mAnswerSizeSlider.value = String(state.answerFontScale);
+        els.mAnswerSizeVal.textContent = `${state.answerFontScale}%`;
+      }
     }
 
     const opVal = String((state.overlayOpacity / 100).toFixed(2));
-    els.overlaysLayer.style.setProperty("--overlay-opacity", opVal);
-    els.miniOverlaysLayer.style.setProperty("--overlay-opacity", opVal);
-    document.querySelectorAll(".slice-overlays-layer").forEach(layer => {
+    const scaleVal = String((state.answerFontScale / 100).toFixed(2));
+    const isBadge = state.overlayStyle === "badge";
+
+    [els.overlaysLayer, els.miniOverlaysLayer, ...document.querySelectorAll(".slice-overlays-layer")].forEach(layer => {
+      if (!layer) return;
       layer.style.setProperty("--overlay-opacity", opVal);
+      layer.style.setProperty("--answer-font-scale", scaleVal);
+      layer.classList.toggle("overlays-badge-style", isBadge);
     });
+
+    const styleLabel = isBadge ? "🏷️ بطاقة" : "✒️ حبر الكتاب";
+    if (els.overlayStyleBtn) els.overlayStyleBtn.textContent = styleLabel;
+    if (els.mOverlayStyleBtn) els.mOverlayStyleBtn.textContent = styleLabel;
+
     els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
 
     els.bookCanvasSizer.style.width = `${state.zoom * 100}%`;
@@ -4033,12 +4287,14 @@
         els.miniOverlaysLayer.appendChild(miniSolPin);
       }
 
+      const secLayout = computeSmartOverlayLayout(sec);
       sec.overlays.forEach((ov, oIdx) => {
         totalAnswers++;
-        const ovEl = createAnswerOverlayElement(ov, sIdx, oIdx, false);
+        const smart = secLayout.get(ov.id);
+        const ovEl = createAnswerOverlayElement(ov, sIdx, oIdx, false, smart);
         els.overlaysLayer.appendChild(ovEl);
 
-        const miniOv = createAnswerOverlayElement(ov, sIdx, oIdx, true);
+        const miniOv = createAnswerOverlayElement(ov, sIdx, oIdx, true, smart);
         els.miniOverlaysLayer.appendChild(miniOv);
       });
     });
@@ -4107,7 +4363,70 @@
     return btn;
   }
 
-  function createAnswerOverlayElement(ov, sIdx, oIdx, isMini) {
+  function computeSmartOverlayLayout(sec) {
+    const list = (sec && Array.isArray(sec.overlays)) ? sec.overlays : [];
+    const layoutMap = new Map();
+    if (!list.length) return layoutMap;
+
+    const nodes = list.map((ov, idx) => {
+      const len = String(ov.answerText || "").length;
+      const estW = ov.w || Math.max(8, Math.min(46, len * 1.12 + 3.5));
+      const estH = ov.h || (len > 28 ? 2.1 : 2.35);
+      return { ov, idx, x: ov.x, y: ov.y, estW, estH, localScale: 1.0 };
+    });
+
+    // Measure vertical density among horizontally overlapping overlays
+    let minTightDy = 99;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i];
+        const b = nodes[j];
+        const xOverlap = Math.abs(a.x - b.x) < (a.estW + b.estW) * 0.48;
+        if (xOverlap) {
+          const dy = Math.abs(a.y - b.y);
+          if (dy < minTightDy) minTightDy = dy;
+        }
+      }
+    }
+
+    const densityScale = minTightDy < 3.4 ? Math.max(0.66, Number((minTightDy / 3.4).toFixed(2))) : 1.0;
+
+    // Gentle de-overlap pass for colliding dense rows without drifting off-line
+    const sorted = [...nodes].sort((a, b) => a.y - b.y);
+    for (let i = 0; i < sorted.length; i++) {
+      const n = sorted[i];
+      const len = String(n.ov.answerText || "").length;
+      let localScale = densityScale;
+      if (n.ov.h && n.ov.h < 2.2) {
+        localScale = Math.min(localScale, Math.max(0.68, n.ov.h / 2.4));
+      }
+      if (len > 26) {
+        localScale = Math.min(localScale, 0.8);
+      } else if (len > 15) {
+        localScale = Math.min(localScale, 0.9);
+      }
+      n.localScale = Number(localScale.toFixed(2));
+
+      for (let j = 0; j < i; j++) {
+        const prev = sorted[j];
+        const xOverlap = Math.abs(n.x - prev.x) < (n.estW + prev.estW) * 0.44;
+        if (xOverlap) {
+          const minSep = Math.max(1.55, 2.05 * n.localScale);
+          if (n.y - prev.y < minSep) {
+            n.y = Math.min(97, Number((prev.y + minSep).toFixed(1)));
+          }
+        }
+      }
+      layoutMap.set(n.ov.id, {
+        renderY: state.dragMode ? n.ov.y : n.y,
+        localScale: n.localScale,
+        maxW: n.ov.w ? Math.max(n.ov.w + 4, 16) : (len > 26 ? 44 : 68)
+      });
+    }
+    return layoutMap;
+  }
+
+  function createAnswerOverlayElement(ov, sIdx, oIdx, isMini, smartLayout) {
     const btn = document.createElement("button");
     btn.type = "button";
     const isChoiceMarker = ["checkmark", "circle", "box", "underline"].includes(ov.displayType);
@@ -4117,18 +4436,30 @@
 
     const isVisible = state.dragMode || state.visibleOverlayIds.has(ov.id);
     const isActiveReason = Boolean(state.activeReasonOverlay && state.activeReasonOverlay.ov && state.activeReasonOverlay.ov.id === ov.id);
+    const hasExactBox = isChoiceMarker && Boolean(ov.w && ov.h);
 
-    btn.className = `answer-overlay ${isChoiceMarker ? `overlay-type-checkmark marker-${markerVariant}` : `overlay-type-${ov.displayType}`}`
+    btn.className = `answer-overlay ${isChoiceMarker ? `overlay-type-checkmark marker-${markerVariant}${hasExactBox ? " has-exact-box" : ""}` : `overlay-type-${ov.displayType}`}`
       + (isVisible ? "" : " hidden-solution")
       + (isActiveReason ? " active-overlay" : "");
     btn.style.left = `${ov.x}%`;
-    btn.style.top = `${ov.y}%`;
+    btn.style.top = `${smartLayout ? smartLayout.renderY : ov.y}%`;
+    if (smartLayout && smartLayout.localScale) {
+      btn.style.setProperty("--ov-local-scale", String(smartLayout.localScale));
+    }
     btn.dataset.kind = "answerOverlay";
     btn.dataset.sIdx = String(sIdx);
     btn.dataset.oIdx = String(oIdx);
     btn.dataset.oid = ov.id;
 
     if (isChoiceMarker) {
+      if (hasExactBox) {
+        btn.style.width = `${ov.w}%`;
+        btn.style.height = `${ov.h}%`;
+      } else if (ov.answerText) {
+        const estChoiceW = Math.max(4.8, Math.min(18, ov.answerText.length * 0.92 + 1.8));
+        btn.style.width = `${estChoiceW.toFixed(1)}%`;
+        btn.classList.add("has-exact-box");
+      }
       btn.innerHTML = `<span class="check-corner-badge" aria-hidden="true">✓</span>`;
       btn.title = `الخيار الصحيح: ${ov.answerText}`;
       btn.setAttribute("aria-label", `الخيار الصحيح: ${ov.answerText}`);
@@ -4136,6 +4467,9 @@
       btn.textContent = "📝 الحل";
       btn.title = "اضغط لعرض الحل والسبب";
     } else {
+      if (smartLayout && smartLayout.maxW) {
+        btn.style.maxWidth = `${smartLayout.maxW}%`;
+      }
       btn.textContent = ov.answerText || "الحل";
       btn.title = ov.answerText || "اضغط لعرض التعليل";
     }
@@ -4470,10 +4804,6 @@
     document.querySelectorAll(".answer-overlay.active-overlay").forEach(o => o.classList.remove("active-overlay"));
     document.querySelectorAll(`.answer-overlay[data-s-idx="${sIdx}"][data-o-idx="${oIdx}"]`).forEach(o => o.classList.add("active-overlay"));
 
-    if (ov.answerText) {
-      speakEnglish(ov.answerText, null, `حل ${oIdx + 1}`);
-    }
-
     state.revealedOverrides[ov.id] = true;
     showMiniReasonSheet(sIdx, oIdx, ov);
   }
@@ -4739,12 +5069,134 @@
     `;
   }
 
+  function formatReaderSentenceWithAnswer(ov, sIdx, oIdx) {
+    const ref = String(ov.questionRef || "").trim();
+    const ans = String(ov.answerText || "").trim();
+    const isMasked = Boolean(state.readerMaskedIds[ov.id]) || !state.visibleOverlayIds.has(ov.id);
+    const pillHtml = `<button type="button" class="reader-blank-pill ${isMasked ? "is-masked" : ""}" data-reader-blank="${escapeHtml(ov.id)}" data-s-idx="${sIdx}" data-o-idx="${oIdx}" title="${isMasked ? "اضغط لكشف الإجابة" : "اضغط لإخفاء الإجابة"}">${isMasked ? "______ 👁️" : escapeHtml(ans)}</button>`;
+
+    if (!ref) return pillHtml;
+
+    const isChoice = ["checkmark", "circle", "box", "underline"].includes(ov.displayType);
+    if (isChoice && ans) {
+      const escapedRef = escapeHtml(ref);
+      const escapedAns = escapeHtml(ans);
+      const idx = escapedRef.toLowerCase().indexOf(escapedAns.toLowerCase());
+      if (idx !== -1) {
+        const before = escapedRef.slice(0, idx);
+        const match = escapedRef.slice(idx, idx + escapedAns.length);
+        const after = escapedRef.slice(idx + escapedAns.length);
+        const highlighted = isMasked
+          ? `<button type="button" class="reader-blank-pill is-masked" data-reader-blank="${escapeHtml(ov.id)}" data-s-idx="${sIdx}" data-o-idx="${oIdx}">${match}</button>`
+          : `<button type="button" class="reader-blank-pill" data-reader-blank="${escapeHtml(ov.id)}" data-s-idx="${sIdx}" data-o-idx="${oIdx}">✓ ${match}</button>`;
+        return `${before}${highlighted}${after}`;
+      }
+    }
+
+    if (/_{2,}/.test(ref)) {
+      const parts = ref.split(/_{2,}/);
+      return escapeHtml(parts[0]) + pillHtml + escapeHtml(parts.slice(1).join("______"));
+    }
+
+    return `${escapeHtml(ref)} ${pillHtml}`;
+  }
+
+  function buildCleanReaderHtml(sec, sIdx) {
+    const headerHtml = sec.questionHeader
+      ? `<div class="reader-header-banner">
+           <div class="reader-header-en">${escapeHtml(sec.questionHeader)}</div>
+           <button type="button" class="speak-btn speak-header-btn" data-s-idx="${sIdx}" style="width:32px; height:32px; font-size:0.85rem;" title="استمع لرأس السؤال">🔊</button>
+         </div>`
+      : "";
+
+    let bodyHtml = "";
+    if (sec.overlays && sec.overlays.length) {
+      bodyHtml = `<div class="reader-lines-stack">
+        ${sec.overlays.map((ov, oIdx) => {
+          const matchedItem = sec.items && sec.items[oIdx];
+          const isMasked = Boolean(state.readerMaskedIds[ov.id]) || !state.visibleOverlayIds.has(ov.id);
+          const speakTarget = (matchedItem && matchedItem.en) ? matchedItem.en : (ov.answerText || ov.questionRef);
+          return `
+            <div class="reader-line-card">
+              <div class="reader-line-top">
+                <span class="item-num-badge">${oIdx + 1}</span>
+                <div class="reader-en-sentence">${formatReaderSentenceWithAnswer(ov, sIdx, oIdx)}</div>
+                <button type="button" class="speak-btn" data-speak-text="${escapeHtml(speakTarget)}" style="width:32px; height:32px; font-size:0.85rem;" title="استمع">🔊</button>
+              </div>
+              ${matchedItem && matchedItem.ar ? `<div class="reader-ar-line">🌐 ${formatBidiText(matchedItem.ar)}</div>` : ""}
+              ${!isMasked && ov.why ? `<div class="reader-why-line"><strong style="color:#fde68a;">💡 لماذا؟</strong> ${formatBidiText(ov.why)}</div>` : ""}
+            </div>`;
+        }).join("")}
+      </div>`;
+    } else {
+      const itemsList = sec.items && sec.items.length
+        ? sec.items
+        : splitIntoSentences(sec.cleanEnglishText).map((sent, i) => ({ num: i + 1, en: sent, ar: "" }));
+      bodyHtml = `<div class="reader-lines-stack">
+        ${itemsList.map((it, itIdx) => `
+          <div class="reader-line-card">
+            <div class="reader-line-top">
+              <span class="item-num-badge">${escapeHtml(String(it.num))}</span>
+              <div class="reader-en-sentence">${escapeHtml(it.en)}</div>
+              <button type="button" class="speak-btn speak-single-item-btn" data-s-idx="${sIdx}" data-item-idx="${itIdx}" style="width:32px; height:32px; font-size:0.85rem;" title="استمع">🔊</button>
+            </div>
+            ${it.ar ? `<div class="reader-ar-line">🌐 ${formatBidiText(it.ar)}</div>` : ""}
+          </div>
+        `).join("")}
+      </div>`;
+    }
+
+    const explHtml = sec.explanation
+      ? `<div class="reader-expl-strip"><strong style="color:#fde68a;">💡 الشرح المبسط:</strong> ${formatBidiText(sec.explanation)}</div>`
+      : "";
+
+    return `<div class="slice-reader-box">${headerHtml}${bodyHtml}${explHtml}</div>`;
+  }
+
+  function syncReaderToggleButtons() {
+    const isReader = state.readerMode;
+    if (els.slicesReaderToggleBtn) {
+      els.slicesReaderToggleBtn.textContent = isReader ? "🖼️ إظهار الصورة" : "📄 نص ملوّن";
+      els.slicesReaderToggleBtn.classList.toggle("btn-primary", isReader);
+      els.slicesReaderToggleBtn.classList.toggle("btn-amber", !isReader);
+    }
+    if (els.bookReaderToggleBtn) {
+      els.bookReaderToggleBtn.textContent = isReader ? "🖼️ إظهار الصورة" : "📄 نص ملوّن";
+      els.bookReaderToggleBtn.classList.toggle("is-active", isReader);
+    }
+    if (els.desktopReaderToggleBtn) {
+      els.desktopReaderToggleBtn.textContent = isReader ? "🖼️ العودة لصورة الكتاب" : "📄 نص ملوّن بدون صورة";
+      els.desktopReaderToggleBtn.classList.toggle("is-active", isReader);
+    }
+    if (els.mReaderModeBtn) {
+      els.mReaderModeBtn.textContent = isReader ? "🖼️ إظهار صورة الكتاب" : "📄 وضع النص الملوّن";
+      els.mReaderModeBtn.classList.toggle("btn-primary", isReader);
+      els.mReaderModeBtn.classList.toggle("btn-purple", !isReader);
+    }
+  }
+
+  function setReaderMode(enabled) {
+    state.readerMode = Boolean(enabled);
+    state.sliceReaderMode = {};
+    if (state.readerMode) {
+      if (window.innerWidth < 900) {
+        setMobileMode("slices");
+      } else {
+        setDesktopSlicesMode(true);
+      }
+    }
+    syncReaderToggleButtons();
+    renderSlicesFeed();
+    showToast(state.readerMode ? "📄 وضع النص الملوّن: تم إخفاء الصورة وعرض الأقسام بوضوح تام" : "🖼️ تم إظهار صورة الكتاب الأصلية");
+  }
+
   function renderSlicesFeed() {
     if (!els.slicesFeedList) return;
     els.slicesPageTitle.innerHTML = formatBidiText(state.pageData.pageTitle);
     if (els.slicesExitDesktopBtn) {
       els.slicesExitDesktopBtn.style.display = state.desktopSlicesMode ? "inline-flex" : "none";
     }
+    syncReaderToggleButtons();
 
     const sections = state.pageData.sections || [];
     if (!sections.length) {
@@ -4756,8 +5208,17 @@
     const natH = state.imageNaturalH || 1060;
     const filterCss = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
     const opVal = String((state.overlayOpacity / 100).toFixed(2));
+    const scaleVal = String((state.answerFontScale / 100).toFixed(2));
+    const isBadge = state.overlayStyle === "badge";
 
     els.slicesFeedList.innerHTML = "";
+
+    if (state.readerMode && state.pageData.pageSummary) {
+      const summaryDiv = document.createElement("div");
+      summaryDiv.className = "reader-summary-bar";
+      summaryDiv.innerHTML = `<strong style="color:#6ee7b7;">📄 وضع النص الملوّن (بدون صورة)</strong> — ${formatBidiText(state.pageData.pageSummary)}`;
+      els.slicesFeedList.appendChild(summaryDiv);
+    }
 
     sections.forEach((sec, sIdx) => {
       const crop = sec.crop || { top: 0, bottom: 100 };
@@ -4766,9 +5227,12 @@
       const canvasHeightPct = ((100 / span) * 100).toFixed(3);
       const canvasTopPct = (-(crop.top / span) * 100).toFixed(3);
 
-      const isTunerOpen = Boolean(state.openCropTuner[sIdx]);
+      const isSliceReader = state.sliceReaderMode[sIdx] !== undefined
+        ? Boolean(state.sliceReaderMode[sIdx])
+        : state.readerMode;
+      const isTunerOpen = !isSliceReader && Boolean(state.openCropTuner[sIdx]);
       const isDetailsOpen = Boolean(state.openSliceDetails[sIdx]);
-      const shownInSec = sec.overlays.filter(ov => state.visibleOverlayIds.has(ov.id)).length;
+      const shownInSec = sec.overlays.filter(ov => state.visibleOverlayIds.has(ov.id) && !state.readerMaskedIds[ov.id]).length;
 
       const card = document.createElement("article");
       card.id = `slice-card-${sIdx}`;
@@ -4778,39 +5242,47 @@
         ? `<button type="button" class="btn btn-sm ${shownInSec > 0 ? "btn-primary" : "btn-amber"}" data-slice-action="solutions" data-s-idx="${sIdx}">✍️ الحلول (${shownInSec}/${sec.overlays.length})</button>`
         : "";
 
+      const bodyMediaHtml = isSliceReader
+        ? buildCleanReaderHtml(sec, sIdx)
+        : `
+          <div class="slice-crop-tuner ${isTunerOpen ? "open" : ""}">
+            <div class="crop-nudge-group">
+              <span>أعلى:</span>
+              <button type="button" class="crop-nudge-btn" data-crop-edge="top" data-crop-delta="-2.5" data-s-idx="${sIdx}" title="توسيع للأعلى">▲+</button>
+              <button type="button" class="crop-nudge-btn" data-crop-edge="top" data-crop-delta="2.5" data-s-idx="${sIdx}" title="تضييق من الأعلى">▼−</button>
+            </div>
+            <span class="en-text" style="font-size:0.74rem; color:#fde68a;">${Math.round(crop.top)}%–${Math.round(crop.bottom)}%</span>
+            <div class="crop-nudge-group">
+              <span>أسفل:</span>
+              <button type="button" class="crop-nudge-btn" data-crop-edge="bottom" data-crop-delta="-2.5" data-s-idx="${sIdx}" title="تضييق من الأسفل">▲−</button>
+              <button type="button" class="crop-nudge-btn" data-crop-edge="bottom" data-crop-delta="2.5" data-s-idx="${sIdx}" title="توسيع للأسفل">▼+</button>
+            </div>
+          </div>
+
+          <div class="slice-img-window" style="aspect-ratio:${natW} / ${aspectH};">
+            <div class="slice-full-canvas" style="height:${canvasHeightPct}%; top:${canvasTopPct}%;">
+              <img class="slice-book-img" src="${escapeHtml(state.imageUrl)}" alt="${escapeHtml(sec.label)}" style="filter:${filterCss};" />
+              <div class="slice-overlays-layer${isBadge ? " overlays-badge-style" : ""}" style="--overlay-opacity:${opVal}; --answer-font-scale:${scaleVal};"></div>
+            </div>
+          </div>`;
+
       card.innerHTML = `
         <div class="slice-card-head">
           <div class="slice-head-title">
             <span class="slice-num-pill">${escapeHtml(String(sec.order))}</span>
             <span class="slice-label-text">${formatBidiText(sec.label)}</span>
           </div>
-          <button type="button" class="slice-crop-btn ${isTunerOpen ? "active" : ""}" data-slice-action="toggle-tuner" data-s-idx="${sIdx}" title="ضبط حدود قص هذا القسم">✂️ قص</button>
-        </div>
-
-        <div class="slice-crop-tuner ${isTunerOpen ? "open" : ""}">
-          <div class="crop-nudge-group">
-            <span>أعلى:</span>
-            <button type="button" class="crop-nudge-btn" data-crop-edge="top" data-crop-delta="-2.5" data-s-idx="${sIdx}" title="توسيع للأعلى">▲+</button>
-            <button type="button" class="crop-nudge-btn" data-crop-edge="top" data-crop-delta="2.5" data-s-idx="${sIdx}" title="تضييق من الأعلى">▼−</button>
-          </div>
-          <span class="en-text" style="font-size:0.74rem; color:#fde68a;">${Math.round(crop.top)}%–${Math.round(crop.bottom)}%</span>
-          <div class="crop-nudge-group">
-            <span>أسفل:</span>
-            <button type="button" class="crop-nudge-btn" data-crop-edge="bottom" data-crop-delta="-2.5" data-s-idx="${sIdx}" title="تضييق من الأسفل">▲−</button>
-            <button type="button" class="crop-nudge-btn" data-crop-edge="bottom" data-crop-delta="2.5" data-s-idx="${sIdx}" title="توسيع للأسفل">▼+</button>
+          <div class="slice-head-actions">
+            <button type="button" class="slice-crop-btn slice-reader-btn ${isSliceReader ? "active" : ""}" data-slice-action="toggle-reader" data-s-idx="${sIdx}" title="${isSliceReader ? "إظهار صورة الكتاب لهذا القسم" : "إخفاء الصورة وعرض نص ملوّن واضح"}">${isSliceReader ? "🖼️ صورة" : "📄 نص"}</button>
+            ${isSliceReader ? "" : `<button type="button" class="slice-crop-btn ${isTunerOpen ? "active" : ""}" data-slice-action="toggle-tuner" data-s-idx="${sIdx}" title="ضبط حدود قص هذا القسم">✂️ قص</button>`}
           </div>
         </div>
 
-        <div class="slice-img-window" style="aspect-ratio:${natW} / ${aspectH};">
-          <div class="slice-full-canvas" style="height:${canvasHeightPct}%; top:${canvasTopPct}%;">
-            <img class="slice-book-img" src="${escapeHtml(state.imageUrl)}" alt="${escapeHtml(sec.label)}" style="filter:${filterCss};" />
-            <div class="slice-overlays-layer" style="--overlay-opacity:${opVal};"></div>
-          </div>
-        </div>
+        ${bodyMediaHtml}
 
         <div class="slice-action-bar">
           <button type="button" class="btn btn-sm btn-sky" data-slice-action="audio" data-s-idx="${sIdx}">🎧 استماع</button>
-          <button type="button" class="btn btn-sm ${isDetailsOpen ? "btn-amber" : ""}" data-slice-action="toggle-details" data-s-idx="${sIdx}">${isDetailsOpen ? "🙈 إخفاء الشرح" : "🌐 ترجمة وشرح"}</button>
+          <button type="button" class="btn btn-sm ${isDetailsOpen ? "btn-amber" : ""}" data-slice-action="toggle-details" data-s-idx="${sIdx}">${isDetailsOpen ? "🙈 إخفاء التفاصيل" : (isSliceReader ? "🔑 مفردات وتفاصيل" : "🌐 ترجمة وشرح")}</button>
           ${solveBtnHtml}
         </div>
 
@@ -4821,11 +5293,14 @@
         </div>
       `;
 
-      const layer = card.querySelector(".slice-overlays-layer");
-      sec.overlays.forEach((ov, oIdx) => {
-        const ovEl = createAnswerOverlayElement(ov, sIdx, oIdx, true);
-        layer.appendChild(ovEl);
-      });
+      if (!isSliceReader) {
+        const layer = card.querySelector(".slice-overlays-layer");
+        const secLayout = computeSmartOverlayLayout(sec);
+        sec.overlays.forEach((ov, oIdx) => {
+          const ovEl = createAnswerOverlayElement(ov, sIdx, oIdx, true, secLayout.get(ov.id));
+          layer.appendChild(ovEl);
+        });
+      }
 
       els.slicesFeedList.appendChild(card);
       if (state.sliceInlineNotes[sIdx]) {
@@ -5103,6 +5578,8 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     state.pageData = normalizePageData(item.data);
     state.visibleOverlayIds = getAllOverlayIds(state.pageData);
     state.revealedOverrides = {};
+    state.readerMaskedIds = {};
+    state.sliceReaderMode = {};
     state.openSliceDetails = {};
     state.openCropTuner = {};
     state.sliceInlineNotes = {};
@@ -5261,6 +5738,7 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       sec.overlays.forEach(ov => {
         state.visibleOverlayIds.add(ov.id);
         state.revealedOverrides[ov.id] = true;
+        state.readerMaskedIds[ov.id] = false;
       });
       closeBookPopover();
       renderOverlays();
@@ -5273,6 +5751,7 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       sec.overlays.forEach(ov => {
         state.visibleOverlayIds.delete(ov.id);
         state.revealedOverrides[ov.id] = false;
+        state.readerMaskedIds[ov.id] = true;
       });
       if (state.activeReasonOverlay && state.activeReasonOverlay.sIdx === sIdx) {
         hideMiniReasonSheet();
@@ -5292,13 +5771,11 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       sec.overlays.forEach(sib => state.visibleOverlayIds.delete(sib.id));
       state.visibleOverlayIds.add(ov.id);
       state.revealedOverrides[ov.id] = true;
+      state.readerMaskedIds[ov.id] = false;
       closeBookPopover();
       showMiniReasonSheet(sIdx, oIdx, ov);
       renderOverlays();
       renderCardsPanel();
-      if (ov.answerText) {
-        speakEnglish(ov.answerText, null, `حل ${oIdx + 1}`);
-      }
       showToast(`✍️ تم إظهار حل ${oIdx + 1} فوق الصورة`);
     }
   });
@@ -5405,6 +5882,8 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       state.pageData = normalizePageData(parsed);
       state.visibleOverlayIds = getAllOverlayIds(state.pageData);
       state.revealedOverrides = {};
+      state.readerMaskedIds = {};
+      state.sliceReaderMode = {};
       state.openSliceDetails = {};
       state.openCropTuner = {};
       state.sliceInlineNotes = {};
@@ -5432,6 +5911,8 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     state.imageNaturalW = 800;
     state.imageNaturalH = 1060;
     state.revealedOverrides = {};
+    state.readerMaskedIds = {};
+    state.sliceReaderMode = {};
     state.openSliceDetails = {};
     state.openCropTuner = {};
     state.sliceInlineNotes = {};
@@ -5467,12 +5948,14 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       state.visibleOverlayIds = new Set();
       hideMiniReasonSheet();
       state.revealedOverrides = {};
+      state.readerMaskedIds = {};
       renderOverlays();
       renderCardsPanel();
       showToast("🙈 تم إخفاء كل الحلول — المس ✍️ فوق أي تمرين لكشف حل واحد أو الكل");
     } else {
       state.visibleOverlayIds = allIds;
       state.revealedOverrides = {};
+      state.readerMaskedIds = {};
       renderOverlays();
       renderCardsPanel();
       showToast("👁️ تم إظهار جميع الحلول فوق الصورة");
@@ -5480,9 +5963,9 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   });
 
   const CHOICE_STYLES = [
+    { key: "underline", label: "▁ خط", toast: "▁ نمط تحديد الاختيارات: خط وسطي (60%) تحت الإجابة" },
     { key: "circle", label: "⭕ دائرة", toast: "⭕ نمط تحديد الاختيارات: دائرة شفافة" },
-    { key: "box", label: "▭ مربع", toast: "▭ نمط تحديد الاختيارات: مربع شفاف" },
-    { key: "underline", label: "▁ خط", toast: "▁ نمط تحديد الاختيارات: خط تحت الإجابة" }
+    { key: "box", label: "▭ مربع", toast: "▭ نمط تحديد الاختيارات: مربع شفاف" }
   ];
   function cycleChoiceStyle() {
     const curIdx = CHOICE_STYLES.findIndex(s => s.key === state.choiceMarkerStyle);
@@ -5535,6 +6018,27 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     applyVisionTransforms();
   });
 
+  function toggleOverlayStyle() {
+    state.overlayStyle = state.overlayStyle === "ink" ? "badge" : "ink";
+    applyVisionTransforms();
+    showToast(state.overlayStyle === "ink" ? "✒️ نمط حبر الكتاب: خط متناسب وبدون تراكب" : "🏷️ نمط البطاقة الشفافة للحلول");
+  }
+  if (els.overlayStyleBtn) els.overlayStyleBtn.addEventListener("click", toggleOverlayStyle);
+  if (els.mOverlayStyleBtn) els.mOverlayStyleBtn.addEventListener("click", toggleOverlayStyle);
+
+  if (els.answerSizeSlider) {
+    els.answerSizeSlider.addEventListener("input", (e) => {
+      state.answerFontScale = Number(e.target.value);
+      applyVisionTransforms();
+    });
+  }
+  if (els.mAnswerSizeSlider) {
+    els.mAnswerSizeSlider.addEventListener("input", (e) => {
+      state.answerFontScale = Number(e.target.value);
+      applyVisionTransforms();
+    });
+  }
+
   els.opacitySlider.addEventListener("input", (e) => {
     state.overlayOpacity = Number(e.target.value);
     applyVisionTransforms();
@@ -5551,13 +6055,15 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
   });
 
   function resetVisionDefaults() {
+    state.answerFontScale = 88;
+    state.overlayStyle = "ink";
     state.overlayOpacity = 88;
     state.brightness = 100;
     state.contrast = 100;
     state.zoom = 1;
     state.rotation = 0;
     applyVisionTransforms();
-    showToast("↺ تمت إعادة إعدادات الرؤية والشفافية للوضع الافتراضي");
+    showToast("↺ تمت إعادة إعدادات الرؤية وحجم الخط للوضع الافتراضي");
   }
   els.resetVisionBtn.addEventListener("click", resetVisionDefaults);
 
@@ -5755,10 +6261,34 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
       return;
     }
 
+    const blankPill = e.target.closest("[data-reader-blank]");
+    if (blankPill) {
+      const oid = blankPill.dataset.readerBlank;
+      const sIdx = Number(blankPill.dataset.sIdx);
+      const oIdx = Number(blankPill.dataset.oIdx);
+      const sec = state.pageData.sections[sIdx];
+      const ov = sec && sec.overlays && sec.overlays[oIdx];
+      const currentlyMasked = Boolean(state.readerMaskedIds[oid]) || !state.visibleOverlayIds.has(oid);
+      if (currentlyMasked) {
+        state.readerMaskedIds[oid] = false;
+        state.visibleOverlayIds.add(oid);
+      } else {
+        state.readerMaskedIds[oid] = true;
+      }
+      renderSlicesFeed();
+      return;
+    }
+
     const sliceActionBtn = e.target.closest("[data-slice-action]");
     if (sliceActionBtn) {
       const action = sliceActionBtn.dataset.sliceAction;
       const sIdx = Number(sliceActionBtn.dataset.sIdx);
+      if (action === "toggle-reader") {
+        const current = state.sliceReaderMode[sIdx] !== undefined ? Boolean(state.sliceReaderMode[sIdx]) : state.readerMode;
+        state.sliceReaderMode[sIdx] = !current;
+        renderSlicesFeed();
+        return;
+      }
       if (action === "toggle-tuner") {
         state.openCropTuner[sIdx] = !state.openCropTuner[sIdx];
         renderSlicesFeed();
@@ -5825,13 +6355,26 @@ ${extractedTexts || "(لا يوجد نص إنجليزي مستخرج)"}
     }
   });
 
-  // Slices Top Bar & Desktop Slices Toggle
+  // Slices Top Bar, Reader Mode Toggles & Desktop Slices Toggle
   if (els.slicesSaveBtn) els.slicesSaveBtn.addEventListener("click", saveCurrentPage);
+  if (els.slicesReaderToggleBtn) els.slicesReaderToggleBtn.addEventListener("click", () => setReaderMode(!state.readerMode));
+  if (els.bookReaderToggleBtn) els.bookReaderToggleBtn.addEventListener("click", () => setReaderMode(!state.readerMode));
+  if (els.desktopReaderToggleBtn) els.desktopReaderToggleBtn.addEventListener("click", () => setReaderMode(!state.readerMode));
+  if (els.mReaderModeBtn) {
+    els.mReaderModeBtn.addEventListener("click", () => {
+      closeMobileSettingsModal();
+      setReaderMode(!state.readerMode);
+    });
+  }
   if (els.desktopSliceToggleBtn) {
     els.desktopSliceToggleBtn.addEventListener("click", () => setDesktopSlicesMode(!state.desktopSlicesMode));
   }
   if (els.slicesExitDesktopBtn) {
-    els.slicesExitDesktopBtn.addEventListener("click", () => setDesktopSlicesMode(false));
+    els.slicesExitDesktopBtn.addEventListener("click", () => {
+      state.readerMode = false;
+      setDesktopSlicesMode(false);
+      syncReaderToggleButtons();
+    });
   }
 
   // Mobile Slim Top Bar & Native Bottom Nav
